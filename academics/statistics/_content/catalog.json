@@ -1,0 +1,473 @@
+{
+  "modules": [
+    {
+      "slug": "01-foundations",
+      "number": "I.1",
+      "course": "Stats I",
+      "title": "The language of probability",
+      "description": "Sets, counting, probability axioms, random variables, and the calculus toolkit.",
+      "prerequisites": "Algebra, differentiation, integration, and basic series.",
+      "keywords": "sample space event combinatorics permutation combination R Taylor summation",
+      "sources": [
+        "MATH_501_TAMUC_S24_part 1.pdf, PDF pp. 2–26 and 35–39; textbook Chapters 1–2.",
+        "Stats_1_Comp_Review.pdf, PDF pp. 1–3.",
+        "Mathematical Statistics with Applications, 7th ed., §§2.3–2.6, printed pp. 23–50 (PDF pp. 48–75)."
+      ]
+    },
+    {
+      "slug": "02-conditioning",
+      "number": "I.2",
+      "course": "Stats I",
+      "title": "Conditioning, independence & Bayes",
+      "description": "Update probabilities by restricting the sample space and decomposing events.",
+      "prerequisites": "Events, set operations, and the probability axioms (I.1).",
+      "keywords": "conditional probability total probability partition diagnostic test",
+      "sources": [
+        "MATH_501_TAMUC_S24_part 1.pdf, PDF pp. 27–34; textbook §2.10.",
+        "Stats_1_Comp_Review.pdf, PDF pp. 4–7.",
+        "Mathematical Statistics with Applications, 7th ed., §§2.7–2.10, printed pp. 51–71 (PDF pp. 76–96)."
+      ]
+    },
+    {
+      "slug": "03-discrete-expectation",
+      "number": "I.3",
+      "course": "Stats I",
+      "title": "Discrete distributions & expectation",
+      "description": "Build a pmf, compute functions of random variables, and derive variance identities.",
+      "prerequisites": "Random variables and finite or infinite sums.",
+      "keywords": "mass function pmf hypergeometric without replacement moments variance LOTUS",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 2a.pdf, PDF pp. 2–14; textbook §§3.1–3.3.",
+        "Stats_1_Comp_Review.pdf, PDF pp. 8–10, 19–21 (sampling without replacement).",
+        "Mathematical Statistics with Applications, 7th ed., §§3.1–3.3, 3.7, printed pp. 86–96, 125–129 (PDF pp. 111–121, 150–154)."
+      ]
+    },
+    {
+      "slug": "04-binomial",
+      "number": "I.4",
+      "course": "Stats I",
+      "title": "Bernoulli trials & binomial counts",
+      "description": "Recognize the model, derive its pmf, and translate probability statements into tails.",
+      "prerequisites": "Discrete expectation and independence.",
+      "keywords": "success failure pbinom dbinom at least at most",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 2a.pdf, PDF pp. 15–32; textbook §3.4.",
+        "Mathematical Statistics with Applications, 7th ed., §§3.4, printed pp. 100–110 (PDF pp. 125–135)."
+      ]
+    },
+    {
+      "slug": "05-moments-mgf",
+      "number": "I.5",
+      "course": "Stats I",
+      "title": "Moments & generating functions",
+      "description": "Use derivatives of an mgf to recover moments and identify distributions.",
+      "prerequisites": "Expectation, Taylor series, product and chain rules.",
+      "keywords": "moment generating function uniqueness raw central variance exponential",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 2b.pdf, PDF pp. 2–10; textbook §3.9.",
+        "MATH_501_TAMUC_S24 Week 3b.pdf, PDF pp. 6–11 and 51–55; textbook §4.9.",
+        "Mathematical Statistics with Applications, 7th ed., §§3.9, 4.9, printed pp. 138–141, 202–205 (PDF pp. 163–166, 227–230)."
+      ]
+    },
+    {
+      "slug": "06-poisson-geometric",
+      "number": "I.6",
+      "course": "Stats I",
+      "title": "Poisson counts, geometric waits & bounds",
+      "description": "Model event arrivals and waiting trials; use Chebyshev when a distribution is unknown.",
+      "prerequisites": "Binomial counts, infinite series, and mgfs.",
+      "keywords": "Poisson process rate rare events approximation geometric memoryless Tchebysheff Chebychev Markov",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 2b.pdf, PDF pp. 11–39; textbook §§3.8, 3.5, 3.11.",
+        "Mathematical Statistics with Applications, 7th ed., §§3.5, 3.8, 3.11, printed pp. 114–117, 131–147 (PDF pp. 139–142, 156–172)."
+      ]
+    },
+    {
+      "slug": "07-continuous",
+      "number": "I.7",
+      "course": "Stats I",
+      "title": "CDFs, densities & continuous expectation",
+      "description": "Move between cumulative probabilities and densities without losing the support.",
+      "prerequisites": "Piecewise functions, derivatives, and improper integrals.",
+      "keywords": "pdf cdf absolute continuity infinite variance normalization quantile",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 3a.pdf, PDF pp. 1–22; textbook §§4.2–4.3.",
+        "Mathematical Statistics with Applications, 7th ed., §§4.2–4.3, printed pp. 158–171 (PDF pp. 183–196)."
+      ]
+    },
+    {
+      "slug": "08-uniform-normal",
+      "number": "I.8",
+      "course": "Stats I",
+      "title": "Uniform & normal models",
+      "description": "Work with interval probabilities, standardization, quantiles, and the normal mgf.",
+      "prerequisites": "Continuous distributions and mgfs.",
+      "keywords": "Gaussian bell curve qnorm pnorm percentiles standard normal completing square",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 3b.pdf, PDF pp. 1–5 and 12–36; textbook §§4.4–4.5.",
+        "Mathematical Statistics with Applications, 7th ed., §§4.4–4.5, 4.9, printed pp. 174–184, 203–205 (PDF pp. 199–209, 228–230)."
+      ]
+    },
+    {
+      "slug": "09-gamma-family",
+      "number": "I.9",
+      "course": "Stats I",
+      "title": "Gamma, exponential & chi-square",
+      "description": "Connect the gamma integral, waiting times, moments, and parameter conventions.",
+      "prerequisites": "Improper integration, mgfs, and continuous expectation.",
+      "keywords": "shape scale rate Euler gamma function chi squared memorylessness",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 3b.pdf, PDF pp. 37–55; textbook §§4.6, 4.9.",
+        "Mathematical Statistics with Applications, 7th ed., §§4.6, 4.9, printed pp. 185–193, 202–205 (PDF pp. 210–218, 227–230)."
+      ]
+    },
+    {
+      "slug": "10-joint-distributions",
+      "number": "I.10",
+      "course": "Stats I",
+      "title": "Joint, marginal & conditional distributions",
+      "description": "Read joint support, integrate over regions, and extract one-variable distributions.",
+      "prerequisites": "Single-variable distributions and double integrals.",
+      "keywords": "bivariate multivariate pmf pdf triangular support conditional density",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 4a.pdf, PDF pp. 1–13 and 21–53; textbook §§5.2, 5.3, 5.5, 5.7.",
+        "Mathematical Statistics with Applications, 7th ed., §§5.2–5.3, 5.5, printed pp. 224–246, 255–257 (PDF pp. 249–271, 280–282)."
+      ]
+    },
+    {
+      "slug": "11-dependence",
+      "number": "I.11",
+      "course": "Stats I",
+      "title": "Independence, covariance & correlation",
+      "description": "Distinguish absence of linear association from independence, including the Gaussian exception.",
+      "prerequisites": "Joint and marginal distributions and second moments.",
+      "keywords": "Pearson rho bivariate normal variance covariance matrix uncorrelated",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 4a.pdf, PDF pp. 14–20 and 35–53.",
+        "MATH_501_TAMUC_S24 Week 4b.pdf, PDF pp. 1–29; textbook §§5.4–5.7.",
+        "Mathematical Statistics with Applications, 7th ed., §§5.4, 5.6–5.7, 5.10, printed pp. 247–267, 283–284 (PDF pp. 272–292, 308–309)."
+      ]
+    },
+    {
+      "slug": "12-linear-combinations",
+      "number": "I.12",
+      "course": "Stats I",
+      "title": "Linear combinations & random samples",
+      "description": "Track covariance terms, understand standard errors, and see how dependence affects averaging.",
+      "prerequisites": "Covariance and linearity of expectation.",
+      "keywords": "sample mean iid equicorrelation compound symmetry variance matrix",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 4b.pdf, PDF pp. 30–37; textbook §5.8.",
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 55–60 (review and normal combinations).",
+        "Mathematical Statistics with Applications, 7th ed., §§5.8, 6.5, printed pp. 270–275, 321–322 (PDF pp. 295–300, 346–347)."
+      ]
+    },
+    {
+      "slug": "13-conditional-moments",
+      "number": "I.13",
+      "course": "Stats I",
+      "title": "Conditional expectation & total variance",
+      "description": "Average in stages and separate within-group uncertainty from between-group variation.",
+      "prerequisites": "Conditional distributions and variance.",
+      "keywords": "tower law iterated expectation total covariance mixture random probability",
+      "sources": [
+        "MATH_501_TAMUC_S24 Week 4b.pdf, PDF pp. 38–50; textbook §5.11.",
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 3–5.",
+        "Mathematical Statistics with Applications, 7th ed., §§5.11, printed pp. 285–289 (PDF pp. 310–314)."
+      ]
+    },
+    {
+      "slug": "14-beta-mixtures",
+      "number": "II.1",
+      "course": "Stats II",
+      "title": "Beta models & mixture distributions",
+      "description": "Integrate out random parameters to obtain beta-binomial counts and Poisson thinning.",
+      "prerequisites": "Gamma function and conditional moments (I.9, I.13).",
+      "keywords": "beta binomial mixture overdispersion thinning latent hierarchical",
+      "sources": [
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 7–18; textbook §§4.7, 5.11.",
+        "Solution_to_HW_1_Math_502_Summer_24.pdf, PDF pp. 1–4.",
+        "Mathematical Statistics with Applications, 7th ed., §§4.7, 5.11, printed pp. 194–196, 285–289 (PDF pp. 219–221, 310–314)."
+      ]
+    },
+    {
+      "slug": "15-cdf-transformations",
+      "number": "II.2",
+      "course": "Stats II",
+      "title": "Transformations through the CDF",
+      "description": "Find a new distribution by translating its event back to the original variable.",
+      "prerequisites": "CDFs, piecewise support, and the chain rule.",
+      "keywords": "square nonmonotone functions distribution function method",
+      "sources": [
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 19–30; textbook §§6.2–6.3.",
+        "Solution_to_HW_1_Math_502_Summer_24.pdf, PDF pp. 1–2.",
+        "Mathematical Statistics with Applications, 7th ed., §§6.2–6.3, printed pp. 297–306 (PDF pp. 322–331)."
+      ]
+    },
+    {
+      "slug": "16-density-transformations",
+      "number": "II.3",
+      "course": "Stats II",
+      "title": "Change of variables for densities",
+      "description": "Use inverse derivatives, handle transformed support, and derive sums and products.",
+      "prerequisites": "CDF transformations and multivariate densities.",
+      "keywords": "Jacobian convolution inverse gamma transformation simulation uniform exponential",
+      "sources": [
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 31–44; textbook §6.4 (general §6.6 Jacobians skipped in the course).",
+        "Solution_to_HW_1_Math_502_Summer_24.pdf, PDF p. 4.",
+        "Mathematical Statistics with Applications, 7th ed., §§6.4, printed pp. 310–316 (PDF pp. 335–341)."
+      ]
+    },
+    {
+      "slug": "17-mgf-sums",
+      "number": "II.4",
+      "course": "Stats II",
+      "title": "MGFs of sums & linear combinations",
+      "description": "Derive exact distributions of independent sums and standardized normal squares.",
+      "prerequisites": "MGF uniqueness and independence.",
+      "keywords": "additivity gamma Poisson normal chi square sample mean",
+      "sources": [
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 45–60; textbook §6.5.",
+        "Mathematical Statistics with Applications, 7th ed., §§6.5, printed pp. 318–322 (PDF pp. 343–347)."
+      ]
+    },
+    {
+      "slug": "18-order-statistics",
+      "number": "II.5",
+      "course": "Stats II",
+      "title": "Order statistics & extremes",
+      "description": "Derive the distributions of minima, maxima, medians, and uniform order statistics.",
+      "prerequisites": "Independent samples, CDFs, and beta distributions.",
+      "keywords": "range sorted ranks joint order statistics series parallel reliability",
+      "sources": [
+        "MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 61–82; textbook §6.7.",
+        "Mathematical Statistics with Applications, 7th ed., §§6.7, printed pp. 333–338 (PDF pp. 358–363)."
+      ]
+    },
+    {
+      "slug": "19-normal-sampling",
+      "number": "II.6",
+      "course": "Stats II",
+      "title": "Normal sampling: chi-square, t & F",
+      "description": "Build the exact sampling distributions used for mean and variance inference.",
+      "prerequisites": "Normal combinations, independent squares, and sample variance.",
+      "keywords": "Student Gosset Fisher Snedecor degrees freedom quantile standard error",
+      "sources": [
+        "MATH_502_Week 2 (1).pdf, PDF pp. 1–46; textbook §§7.1–7.2.",
+        "Solution_to_HW_2_Math_502_Summer_24.pdf, PDF pp. 1–4.",
+        "Mathematical Statistics with Applications, 7th ed., §§7.2, printed pp. 353–364 (PDF pp. 378–389)."
+      ]
+    },
+    {
+      "slug": "20-clt",
+      "number": "II.7",
+      "course": "Stats II",
+      "title": "The central limit theorem",
+      "description": "Approximate sums and averages while distinguishing exact results from asymptotic ones.",
+      "prerequisites": "Random samples and standard errors.",
+      "keywords": "CLT convergence normal approximation continuity correction rounding law large numbers",
+      "sources": [
+        "MATH_502_Week 2 (1).pdf, PDF pp. 47–52; textbook §7.3.",
+        "Solution_to_HW_2_Math_502_Summer_24.pdf, PDF pp. 1–2.",
+        "Stats_1_Comp_Review.pdf, PDF pp. 14–18.",
+        "Mathematical Statistics with Applications, 7th ed., §§7.3, 7.5, printed pp. 370–377, 378–384 (PDF pp. 395–402, 403–409)."
+      ]
+    },
+    {
+      "slug": "21-estimation-risk",
+      "number": "II.8",
+      "course": "Stats II",
+      "title": "Estimators, bias & mean squared error",
+      "description": "Specify the target, derive bias–variance risk, and explain the sample-variance correction.",
+      "prerequisites": "Expectation, variance, normal sampling distributions.",
+      "keywords": "MSE unbiased sample standard deviation c4 Jensen parameter vector",
+      "sources": [
+        "MATH_502_Week 2a (1).pdf, PDF pp. 1–24; textbook §§8.1–8.2.",
+        "Mathematical Statistics with Applications, 7th ed., §§8.1–8.3, printed pp. 390–399 (PDF pp. 415–424)."
+      ]
+    },
+    {
+      "slug": "22-efficiency",
+      "number": "II.9",
+      "course": "Stats II",
+      "title": "Compare estimators by efficiency",
+      "description": "Compare finite-sample risks and learn why unbiasedness alone does not choose an estimator.",
+      "prerequisites": "Bias, MSE, and order statistics.",
+      "keywords": "relative efficiency minimum exponential uniform maximum risk consistency",
+      "sources": [
+        "MATH_502_Week 3a (1).pdf, PDF pp. 1–10; textbook §9.2.",
+        "MATH_502_Week 2a (1).pdf, PDF p. 24.",
+        "Mathematical Statistics with Applications, 7th ed., §§9.2, printed pp. 445–447 (PDF pp. 470–472)."
+      ]
+    },
+    {
+      "slug": "23-mean-intervals",
+      "number": "II.10",
+      "course": "Stats II",
+      "title": "Confidence intervals for means & proportions",
+      "description": "Invert pivots for one or two means, and plan sample size for a target margin of error.",
+      "prerequisites": "Normal, t, and pooled sampling distributions.",
+      "keywords": "confidence interval CI known variance pooled two sample proportion sample size",
+      "sources": [
+        "Solution_to_HW_3_Math_502_Summer_24.pdf, PDF pp. 2–4; textbook Chapter 8 interval estimation.",
+        "Stats_1_Comp_Review.pdf, PDF pp. 17–18.",
+        "Exam 2 MAth 502.pdf, PDF p. 1, question 2.",
+        "Mathematical Statistics with Applications, 7th ed., §§8.5–8.8, printed pp. 406–429 (PDF pp. 431–454)."
+      ]
+    },
+    {
+      "slug": "24-scale-intervals",
+      "number": "II.11",
+      "course": "Stats II",
+      "title": "Pivots for variance & gamma scale",
+      "description": "Invert chi-square inequalities carefully to construct exact scale and variance intervals.",
+      "prerequisites": "Chi-square distributions, gamma sums, confidence coverage.",
+      "keywords": "pivotal quantity variance standard deviation exponential gamma scale confidence interval",
+      "sources": [
+        "Solution_to_HW_3_Math_502_Summer_24.pdf, PDF pp. 1–4.",
+        "Exam 2 MAth 502.pdf, PDF p. 1, questions 1 and 3.",
+        "Mathematical Statistics with Applications, 7th ed., §§8.5, 8.9, printed pp. 407–410, 434–436 (PDF pp. 432–435, 459–461)."
+      ]
+    },
+    {
+      "slug": "25-likelihood-sufficiency",
+      "number": "II.12",
+      "course": "Stats II",
+      "title": "Likelihood & sufficient statistics",
+      "description": "Read the likelihood as a function of the parameter and factor out all relevant data information.",
+      "prerequisites": "Joint densities, indicators, and conditional distributions.",
+      "keywords": "Neyman Fisher factorization sufficient statistic Bernoulli Poisson uniform shifted exponential",
+      "sources": [
+        "MATH_502_Week 3a (1).pdf, PDF pp. 11–21; textbook §9.4.",
+        "Exam 2 MAth 502.pdf, PDF p. 1, question 5.",
+        "Mathematical Statistics with Applications, 7th ed., §§9.4, printed pp. 459–462 (PDF pp. 484–487)."
+      ]
+    },
+    {
+      "slug": "26-method-moments",
+      "number": "II.13",
+      "course": "Stats II",
+      "title": "The method of moments",
+      "description": "Match sample and population moments, solve the equations, and check admissibility.",
+      "prerequisites": "Population moments and parameter spaces.",
+      "keywords": "MoM normal binomial beta moment matching",
+      "sources": [
+        "MATH_502_Week 4 (1).pdf, PDF pp. 1–12; textbook §9.6.",
+        "Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 1 and 4 (visually inspected scans).",
+        "Mathematical Statistics with Applications, 7th ed., §§9.6, printed pp. 472–475 (PDF pp. 497–500)."
+      ]
+    },
+    {
+      "slug": "27-maximum-likelihood",
+      "number": "II.14",
+      "course": "Stats II",
+      "title": "Maximum likelihood estimation",
+      "description": "Maximize the likelihood with attention to boundaries, support, and global optima.",
+      "prerequisites": "Likelihood, differentiation, and parameter restrictions.",
+      "keywords": "MLE score log likelihood constrained normal gamma uniform exponential binomial",
+      "sources": [
+        "MATH_502_Week 4 (1).pdf, PDF pp. 13–25; textbook §9.7.",
+        "Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 2–5.",
+        "Final_MATH_502_Summer_24 (1).pdf, PDF p. 1, questions 1–2.",
+        "Mathematical Statistics with Applications, 7th ed., §§9.7, printed pp. 476–480 (PDF pp. 501–505)."
+      ]
+    },
+    {
+      "slug": "28-testing",
+      "number": "II.15",
+      "course": "Stats II",
+      "title": "Hypothesis tests, errors & p-values",
+      "description": "Define a test precisely, compute its operating characteristics, and interpret the decision.",
+      "prerequisites": "Sampling distributions and parameter spaces.",
+      "keywords": "type I II alpha beta significance power rejection region p value",
+      "sources": [
+        "MATH_502_Week 5 (1).pdf, PDF pp. 1–4; textbook §§10.2, 10.6.",
+        "Final_MATH_502_Summer_24 (1).pdf, PDF p. 1, question 4.",
+        "Mathematical Statistics with Applications, 7th ed., §§10.2, 10.6, printed pp. 489–495, 513–517 (PDF pp. 514–520, 538–542)."
+      ]
+    },
+    {
+      "slug": "29-mean-tests",
+      "number": "II.16",
+      "course": "Stats II",
+      "title": "Tests for population means",
+      "description": "Carry out z and t tests, choose the correct tail, and connect tests to intervals.",
+      "prerequisites": "Hypothesis testing and normal sampling theory.",
+      "keywords": "one sample two sample pooled known unknown sigma p value t test z test",
+      "sources": [
+        "MATH_502_Week 5 (1).pdf, PDF pp. 5–27.",
+        "Stats_1_Comp_Review.pdf, PDF pp. 17–18 (pooled two-sample tests).",
+        "Final_MATH_502_Summer_24 (1).pdf, PDF p. 1, question 3.",
+        "Mathematical Statistics with Applications, 7th ed., §§10.3, 10.5, 10.8, printed pp. 496–506, 511–512, 520–529 (PDF pp. 521–531, 536–537, 545–554)."
+      ]
+    },
+    {
+      "slug": "30-power-neyman-pearson",
+      "number": "II.17",
+      "course": "Stats II",
+      "title": "Power & the Neyman–Pearson lemma",
+      "description": "Design most powerful tests by ranking likelihood ratios and calibrating under the null.",
+      "prerequisites": "Likelihood ratios, test size, and power functions.",
+      "keywords": "NP uniformly most powerful UMP simple composite randomization sample size",
+      "sources": [
+        "MATH_502_Week 5 (1).pdf, PDF pp. 28–33; textbook §10.10.",
+        "Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 8–9.",
+        "Mathematical Statistics with Applications, 7th ed., §§10.4, 10.10, printed pp. 507–510, 540–545 (PDF pp. 532–535, 565–570)."
+      ]
+    },
+    {
+      "slug": "31-likelihood-ratio-tests",
+      "number": "II.18",
+      "course": "Stats II",
+      "title": "Likelihood ratio tests",
+      "description": "Compare constrained and unrestricted fits; derive exact normal tests and qualify Wilks’ approximation.",
+      "prerequisites": "MLEs and hypothesis testing.",
+      "keywords": "LRT Wilks chi square deviance composite regularity unknown variance t test",
+      "sources": [
+        "MATH_502_Week 5 (1).pdf, PDF pp. 34–42; textbook §10.11.",
+        "Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 10–15.",
+        "Mathematical Statistics with Applications, 7th ed., §§10.11, printed pp. 549–555 (PDF pp. 574–580)."
+      ]
+    },
+    {
+      "slug": "reference",
+      "number": "Desk reference",
+      "course": "Reference",
+      "title": "Notation, formulas & R",
+      "description": "A compact guide to model conventions, distribution functions, critical values, and R workflows.",
+      "prerequisites": "Use alongside the topic modules; definitions and assumptions are developed there.",
+      "keywords": "cheat sheet lookup quantile pnorm qnorm d p q r scale rate formula",
+      "sources": [
+        "Cross-references to all 13 lecture PDFs in the course coverage map.",
+        "MATH_501_TAMUC_S24_part 1.pdf, PDF pp. 3–12 (R and notation)."
+      ]
+    },
+    {
+      "slug": "review",
+      "number": "Study workshop",
+      "course": "Reference",
+      "title": "Cumulative practice & study routes",
+      "description": "Rebuild the course through connected problems with expandable worked solutions.",
+      "prerequisites": "Attempt a problem before opening its solution; revisit the linked topic when needed.",
+      "keywords": "review comprehensive exam practice problem solution study plan retrieval",
+      "sources": [
+        "Stats_1_Comp_Review.pdf, PDF pp. 1–21.",
+        "Stats_2_Comp_Review.pdf, PDF pp. 1–15.",
+        "Stats II homework solutions and the scanned Exam 2 and Final; see coverage map."
+      ]
+    },
+    {
+      "slug": "sources",
+      "number": "Source map",
+      "course": "Reference",
+      "title": "Course coverage & corrections",
+      "description": "Trace the notebook to the lecture sequence, homework supplements, and corrected source inconsistencies.",
+      "prerequisites": "No prerequisites; use this page to locate the original material.",
+      "keywords": "attribution source textbook Wackerly Mendenhall Scheaffer Hasan corrections errata coverage",
+      "sources": [
+        "All files in Stats 1/Notes and Stats 2/Material, plus the two comprehensive-review PDFs at the Stats folder root."
+      ]
+    }
+  ],
+  "reviewed": "2026-10-23"
+}

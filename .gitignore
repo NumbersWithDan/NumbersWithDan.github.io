@@ -1,2 +1,5 @@
 scripts/uhi/__pycache__/
 assets/data/dallas-heat/*predictions.npz
+tmp/stats-sources/
+tmp/stats-print/
+scripts/__pycache__/

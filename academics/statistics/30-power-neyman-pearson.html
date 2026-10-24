@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power &amp; the Neyman–Pearson lemma | Statistics | Numbers With Dan</title>
+<meta name="description" content="Design most powerful tests by ranking likelihood ratios and calibrating under the null.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#power">Power is a function of the true parameter</a></li><li><a href="#lemma">Neyman–Pearson ranks evidence by a likelihood ratio</a></li><li><a href="#example">Derive and calibrate a most powerful test</a></li><li><a href="#ump">Most powerful versus uniformly most powerful</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="30-power-neyman-pearson">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.17</p>
+<h1>Power &amp; the Neyman–Pearson lemma</h1><p class="stats-lead">Design most powerful tests by ranking likelihood ratios and calibrating under the null.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Likelihood ratios, test size, and power functions.</p></header>
+<section><h2 id="power">1. Power is a function of the true parameter</h2>
+<p>For rejection region \(R\), \(\pi(\theta)=P_\theta(R)\). On the alternative, Type II error is \(1-\pi(\theta)\). Choosing a larger rejection region usually increases both power and the false-rejection probability, so compare candidate tests at the same level.</p>
+<p>For a right-tail normal mean test with known \(\sigma\), reject when \(\bar X&gt;\mu_0+z_{1-\alpha}\sigma/\sqrt n\). At true mean \(\mu\),</p><div class="equation">\[\pi(\mu)=1-\Phi\left(z_{1-\alpha}-\frac{(\mu-\mu_0)\sqrt n}{\sigma}\right).\]</div>
+<p>Power increases with an effect in the alternative direction and with \(n\), and decreases with noise. To target power \(1-\beta\) at \(\mu_1=\mu_0+\Delta\), \(\Delta&gt;0\), solve for</p><div class="equation">\[n\ge\left[\frac{\sigma(z_{1-\alpha}+z_{1-\beta})}{\Delta}\right]^2.\]</div>
+<p>Round up. This is a one-sided known-variance normal result; a two-sided test has a different power expression involving both tails.</p></section>
+<section><h2 id="lemma">2. Neyman–Pearson ranks evidence by a likelihood ratio</h2>
+<div class="result"><p>For simple \(H_0:f=f_0\) versus simple \(H_1:f=f_1\), a most powerful level-\(\alpha\) test rejects for large \(f_1(x)/f_0(x)\). Choose the cutoff, and if necessary randomization on its boundary, so that the Type I probability is \(\alpha\).</p></div>
+<p>The equivalent lecture ratio \(f_0/f_1\) rejects for small values. Never reverse the rejection direction while switching ratio conventions.</p>
+<p>A short proof explains the result. Let \(\varphi^*\) be the ratio rule and \(\varphi\) another test of no greater size. Pointwise, \((\varphi^*-\varphi)(f_1-kf_0)\ge0\). Integrating gives \(E_1(\varphi^*)-E_1(\varphi)\ge k[E_0(\varphi^*)-E_0(\varphi)]\ge0\). Thus the ratio rule has at least as much power.</p></section>
+<section><h2 id="example">3. Derive and calibrate a most powerful test</h2>
+<div class="example"><h3>One observation from a power density</h3><p>Let \(f(y;\theta)=\theta y^{\theta-1}\), \(0&lt;y&lt;1\). Test \(\theta=2\) against \(\theta=1\). The ratio \(f_1/f_0=1/(2y)\) is largest at small \(y\), so reject for \(Y&lt;c\).</p><div class="equation">\[P_{\theta=2}(Y&lt;c)=\int_0^c2y\,dy=c^2=\alpha,\qquad c=\sqrt\alpha.\]</div><p>At \(\alpha=.05\), \(c\approx .223607\). Its power at \(\theta=1\) is \(P(Y&lt;c)=c\), not .05. More generally the rule’s power is \(c^\theta=\alpha^{\theta/2}\).</p></div>
+<p>For normal observations with known variance, the likelihood ratio for \(\mu_1&gt;\mu_0\) is increasing in \(\sum_iX_i\), so the most powerful test rejects for a large sample mean. Its cutoff is the right-tail z cutoff above.</p></section>
+<section><h2 id="ump">4. Most powerful versus uniformly most powerful</h2>
+<p>Neyman–Pearson addresses a fixed simple alternative. A uniformly most powerful (UMP) test is most powerful against every alternative value in a specified composite set. If the same size-\(\alpha\) region maximizes power for each alternative, it is UMP.</p>
+<p>For the known-variance normal mean and a one-sided alternative \(\mu&gt;\mu_0\), the large-mean rule works for every \(\mu_1&gt;\mu_0\). For a two-sided alternative, the most powerful direction changes between positive and negative shifts, so a general UMP conclusion does not follow. The lecture introduces UMP but skips the harder textbook example; these notes retain that distinction.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>For the same power density, derive the size-.05 most powerful test of \(\theta=3\) against \(\theta=2\), and its power.</p><details data-solution><summary>Reveal solution</summary><p>The alternative-to-null likelihood ratio is \(2/(3y)\), decreasing in \(y\). Reject for \(y&lt;c\). Under the null \(P(Y&lt;c)=c^3=.05\), so \(c=.05^{1/3}\approx .368403\). Power under \(\theta=2\) is \(c^2=.05^{2/3}\approx .135721\).</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 5 (1).pdf, PDF pp. 28–33; textbook §10.10.</li><li>Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 8–9.</li><li>Mathematical Statistics with Applications, 7th ed., §§10.4, 10.10, printed pp. 507–510, 540–545 (PDF pp. 532–535, 565–570).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="29-mean-tests.html"><span>Previous</span>Tests for population means</a><a href="31-likelihood-ratio-tests.html"><span>Next</span>Likelihood ratio tests</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

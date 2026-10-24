@@ -1,0 +1,26 @@
+<section><h2 id="sample">1. An exact toolkit under normal sampling</h2>
+<p>Assume \(X_1,\ldots,X_n\) are i.i.d. \(N(\mu,\sigma^2)\), \(n\ge2\), \(\sigma>0\). Define \(\bar X=n^{-1}\sum_iX_i\) and \(S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2\).</p>
+<div class="result"><div class="equation">\[\bar X\sim N(\mu,\sigma^2/n),\qquad Q=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\qquad \bar X\ \perp\ S^2.\]</div></div>
+<p>The first result follows from normal linear combinations. To understand the second, decompose the sum of standardized squares:</p><div class="equation">\[\sum_i\frac{(X_i-\mu)^2}{\sigma^2}=\sum_i\frac{(X_i-\bar X)^2}{\sigma^2}+\frac{n(\bar X-\mu)^2}{\sigma^2}.\]</div>
+<p>An orthogonal rotation of the standard-normal sample separates its mean direction from \(n-1\) independent residual directions. Their squared lengths give independent \(\chi^2_1\) and \(\chi^2_{n-1}\) components. Estimating the mean removes one residual degree of freedom because \(\sum_i(X_i-\bar X)=0\).</p>
+<div class="pitfall"><p>The variance-unbiasedness identity \(E(S^2)=\sigma^2\) needs finite-variance i.i.d. data. The chi-square law and independence of \(\bar X,S^2\) are stronger, specifically normal-sampling results.</p></div></section>
+<section><h2 id="student">2. Student’s t accounts for estimating scale</h2>
+<p>If \(Z\sim N(0,1)\), \(Q\sim\chi^2_\nu\), and they are independent, then</p><div class="equation">\[T=\frac{Z}{\sqrt{Q/\nu}}\sim t_\nu.\]</div>
+<p>For the normal sample, \(Z=(\bar X-\mu)/(\sigma/\sqrt n)\) and \(Q=(n-1)S^2/\sigma^2\). Substitution cancels \(\sigma\) and gives</p><div class="equation">\[\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.\]</div>
+<p>The t density, symmetric about zero, is</p><div class="equation">\[f_T(t)=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\,\Gamma(\nu/2)}\left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}.\]</div>
+<p>It has heavier tails than \(N(0,1)\). Its mean is zero for \(\nu>1\), and variance \(\nu/(\nu-2)\) for \(\nu>2\); the corresponding finite moments do not exist below those thresholds. As \(\nu\to\infty\), the t distribution approaches standard normal.</p></section>
+<section><h2 id="f">3. F compares independent variance components</h2>
+<p>If \(Q_1\sim\chi^2_{\nu_1}\) and \(Q_2\sim\chi^2_{\nu_2}\) independently, then</p><div class="equation">\[F=\frac{Q_1/\nu_1}{Q_2/\nu_2}\sim F_{\nu_1,\nu_2}.\]</div>
+<p>For independent normal samples with sample variances \(S_1^2,S_2^2\),</p><div class="equation">\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,n_2-1}.\]</div>
+<p>The numerator and denominator degrees of freedom have an order. They switch on taking reciprocals: \(1/F\sim F_{\nu_2,\nu_1}\). Its density is</p><div class="equation">\[f_F(x)=\frac{\Gamma((\nu_1+\nu_2)/2)}{\Gamma(\nu_1/2)\Gamma(\nu_2/2)}
+\left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}
+\frac{x^{\nu_1/2-1}}{(1+\nu_1x/\nu_2)^{(\nu_1+\nu_2)/2}},\quad x>0.\]</div>
+<p>Its mean is \(\nu_2/(\nu_2-2)\) for \(\nu_2>2\). Its variance is \(2\nu_2^2(\nu_1+\nu_2-2)/[\nu_1(\nu_2-2)^2(\nu_2-4)]\) for \(\nu_2>4\). Denominator degrees of freedom control these moment restrictions.</p></section>
+<section><h2 id="quantiles">4. Critical values without notation ambiguity</h2>
+<p>In this notebook, \(q_p(D)\) always means the <strong>lower</strong> \(p\)-quantile of distribution \(D\). An upper-tail \(\alpha\) critical value is \(q_{1-\alpha}(D)\). The textbook often uses subscripts for upper-tail probabilities, so translate by the defining probability, not the letter.</p>
+<pre><code>qchisq(.95, df=9)          # 16.91898: 5% to its right
+qt(.975, df=5)            # 2.57058: central 95% t interval
+qf(.95, df1=5, df2=9)     # 3.481659
+qf(.05, 9, 5)            # reciprocal of the previous value
+pt(2, 5) - pt(-2, 5)      # about .898061</code></pre></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>For independent standard normals \(Z_1,\ldots,Z_9\), identify the laws of \(Z_1/\sqrt{\sum_{i=2}^9Z_i^2/8}\) and \((\sum_{i=1}^3Z_i^2/3)/(\sum_{i=4}^9Z_i^2/6)\).</p><details data-solution><summary>Reveal solution</summary><p>The first is \(t_8\), using an independent normal numerator and chi-square denominator. The second is \(F_{3,6}\), since the sums use disjoint independent normal coordinates. Sharing a squared normal between numerator and denominator would invalidate the required independence.</p></details></section>

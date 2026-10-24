@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypothesis tests, errors &amp; p-values | Statistics | Numbers With Dan</title>
+<meta name="description" content="Define a test precisely, compute its operating characteristics, and interpret the decision.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#setup">A test is a rule for deciding from data</a></li><li><a href="#errors">Define errors under their respective hypotheses</a></li><li><a href="#pvalue">A p-value is a null-tail probability</a></li><li><a href="#operating">A rejection rule can have unexpectedly high size</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="28-testing">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.15</p>
+<h1>Hypothesis tests, errors &amp; p-values</h1><p class="stats-lead">Define a test precisely, compute its operating characteristics, and interpret the decision.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Sampling distributions and parameter spaces.</p></header>
+<section><h2 id="setup">1. A test is a rule for deciding from data</h2>
+<p>A null hypothesis restricts the parameter to \(\Theta_0\), and the alternative to \(\Theta_A\). A simple hypothesis specifies a single distribution; a composite one permits several. In \(N(\mu,\sigma^2)\) with unknown variance, even \(H_0:\mu=\mu_0\) is composite because \(\sigma^2\) remains unspecified.</p>
+<p>A nonrandomized test rejects when the sample falls in a rejection region \(R\). A test statistic compresses the sample for implementing that rule. Specify the hypotheses, statistic, null distribution, rejection rule, and significance level before inspecting the conclusion.</p></section>
+<section><h2 id="errors">2. Define errors under their respective hypotheses</h2>
+<div class="result"><p>A <strong>Type I error</strong> rejects a true null. A <strong>Type II error</strong> fails to reject when a specified alternative is true. The power function is \(\pi(\theta)=P_\theta(X\in R)\).</p><div class="equation">\[\operatorname{size}=\sup_{\theta\in\Theta_0}\pi(\theta),\qquad \beta(\theta)=1-\pi(\theta)\quad(\theta\in\Theta_A).\]</div></div>
+<p>A level-\(\alpha\) test has size at most \(\alpha\). In a simple null, its Type I probability is \(P_{\theta_0}(R)\). In a composite null, calibration must control that probability throughout the null parameter set. Power and Type II error depend on which alternative value is under consideration.</p>
+<p>Failing to reject does not establish that the null is true. Low power, small samples, or high variability may explain a lack of decisive evidence.</p></section>
+<section><h2 id="pvalue">3. A p-value is a null-tail probability</h2>
+<p>For a preselected statistic and direction of evidence, a p-value measures how extreme the observed result is under the null. Validity means \(P_\theta(p(X)\le u)\le u\) under every null value. For the continuous pivotal tests here, reject when \(p\le\alpha\).</p>
+<p>A p-value is not \(P(H_0\mid\text{data})\), not the probability the result happened “by chance,” and not a measure of effect size. Its tail direction comes from the alternative. A negative z statistic supports a left-tail alternative, but provides little evidence for a right-tail one.</p>
+<p>For discrete tests, attainable rejection probabilities occur in steps. A cutoff giving size below the target \(\alpha\) is often used; exact equality can require randomized decisions at a boundary.</p></section>
+<section><h2 id="operating">4. A rejection rule can have unexpectedly high size</h2>
+<div class="example"><h3>Example from the course final</h3><p>Let \(Y\sim\operatorname{Bin}(20,p)\). Consider \(H_0:p=.8\) against \(p&lt;.8\), with the specified rule \(R=\{Y\le18\}\). Its size is</p><div class="equation">\[\alpha=P_{.8}(Y\le18)=1-\left[20(.8)^{19}(.2)+(.8)^{20}\right]\approx .930825.\]</div><p>This is a valid calculation of the given rule’s operating characteristic, but the rule is not a 5% test. At \(p=.6\), failure to reject means \(Y\ge19\), so \(\beta(.6)=20(.6)^{19}(.4)+(.6)^{20}\approx .00052405\).</p><p>Very high power is unsurprising when the rule rejects almost all null samples too. Compare tests at a common size.</p></div>
+<pre><code>pbinom(18, 20, .8)                  # Type I error
+pbinom(18, 20, .6, lower.tail=FALSE) # Type II at p=.6</code></pre></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>A right-tail standard-normal test rejects for \(Z&gt;1.644854\). What is its size under \(H_0\)? If the observed \(z=-1\), what is its p-value?</p><details data-solution><summary>Reveal solution</summary><p>Its size is \(1-\Phi(1.644854)\approx .05\). The observed p-value is \(1-\Phi(-1)\approx .841345\), not \(\Phi(-1)\). A statistic in the opposite direction to the alternative should not produce a small one-sided p-value.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 5 (1).pdf, PDF pp. 1–4; textbook §§10.2, 10.6.</li><li>Final_MATH_502_Summer_24 (1).pdf, PDF p. 1, question 4.</li><li>Mathematical Statistics with Applications, 7th ed., §§10.2, 10.6, printed pp. 489–495, 513–517 (PDF pp. 514–520, 538–542).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="27-maximum-likelihood.html"><span>Previous</span>Maximum likelihood estimation</a><a href="29-mean-tests.html"><span>Next</span>Tests for population means</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

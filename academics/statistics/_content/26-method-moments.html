@@ -1,0 +1,20 @@
+<section><h2 id="method">1. Match theoretical averages to empirical averages</h2>
+<p>For a model indexed by \(s\) unknown parameters \(\theta=(\theta_1,\ldots,\theta_s)\), the \(j\)th population raw moment is \(\mu'_j(\theta)=E_\theta(X^j)\). The corresponding sample moment is \(m'_j=n^{-1}\sum_iX_i^j\).</p>
+<div class="result"><p>The method of moments solves \(m'_j=\mu'_j(\tilde\theta)\), usually for \(j=1,\ldots,s\), to express \(\tilde\theta\) in terms of the data.</p></div>
+<p>If the moment is integrable, \(E(m'_j)=\mu'_j\), motivating the match. But a nonlinear function of unbiased sample moments need not be unbiased for the parameter. Existence, uniqueness, and membership in the parameter space must still be checked.</p>
+<p>Do not confuse \(m'_2=\overline{X^2}\) with \((m'_1)^2=\bar X^2\). Their difference is the sample central second moment with denominator \(n\), not \(S^2\).</p></section>
+<section><h2 id="standard">2. One- and two-parameter examples</h2>
+<p><strong>Poisson mean:</strong> \(E(X)=\lambda\), so \(\tilde\lambda=\bar X\).</p>
+<p><strong>Exponential scale:</strong> \(E(X)=b\), so \(\tilde b=\bar X\).</p>
+<p><strong>Uniform endpoint:</strong> \(X\sim U(0,\theta)\) has \(E(X)=\theta/2\), giving \(\tilde\theta=2\bar X\).</p>
+<p><strong>Normal mean and variance:</strong> \(E(X)=\mu\), \(E(X^2)=\mu^2+\sigma^2\). Solve the pair:</p><div class="equation">\[\tilde\mu=\bar X,\qquad \widetilde{\sigma^2}=m'_2-(m'_1)^2=\frac1n\sum_i(X_i-\bar X)^2.\]</div>
+<p>For observations \(-1,3,4\), \(m'_1=2\), \(m'_2=26/3\), \(m'_3=30\), and \(m'_4=338/3\). The normal moment estimates are \(\tilde\mu=2\), \(\widetilde{\sigma^2}=14/3\). Unbiased sample variance instead equals 7.</p></section>
+<section><h2 id="binomial">3. An algebraic answer may be inadmissible</h2>
+<p>Suppose \(X_i\sim\operatorname{Bin}(m,p)\) with both \(m\) and \(p\) unknown. Let \(v_n=m'_2-(m'_1)^2\). The moment equations are \(m'_1=mp\) and \(v_n=mp(1-p)\), so, when denominators allow,</p><div class="equation">\[\tilde p=1-\frac{v_n}{\bar X},\qquad \tilde m=\frac{\bar X^2}{\bar X-v_n}.\]</div>
+<p>If \(v_n\ge\bar X>0\), these expressions give a zero or negative probability, or an undefined/negative trial count. Even a positive \(\tilde m\) need not be an integer or large enough to contain the observed counts. The unconstrained moment equations do not automatically deliver an estimator in \(\Theta=\{1,2,\ldots\}\times(0,1)\).</p>
+<p>Simply rounding \(\tilde m\) changes the method and may require reconsidering the other equation. Report the limitation instead of presenting a physically impossible estimate as a valid model.</p></section>
+<section><h2 id="beta">4. Solve a nonlinear moment equation</h2>
+<p>For \(f(x;\theta)=(\theta+1)x^\theta\), \(0<x<1,\theta>-1\),</p><div class="equation">\[E(X)=(\theta+1)\int_0^1x^{\theta+1}dx=\frac{\theta+1}{\theta+2}.\]</div>
+<p>Set this equal to \(\bar X\). Rearranging gives \(\bar X(\tilde\theta+2)=\tilde\theta+1\), and hence</p><div class="equation">\[\tilde\theta=\frac{2\bar X-1}{1-\bar X}.\]</div>
+<p>Since \(0<\bar X<1\) almost surely under the model, \(\tilde\theta+1=\bar X/(1-\bar X)>0\); the estimate respects the parameter space. This family is \(\operatorname{Beta}(\theta+1,1)\), connecting the algebra to a familiar distribution.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Derive method-of-moments estimates of both shape \(a\) and scale \(b\) in a gamma model, assuming \(\bar X>0\) and \(v_n>0\).</p><details data-solution><summary>Reveal solution</summary><p>From \(E(X)=ab\) and \(\operatorname{Var}(X)=ab^2\), match \(\bar X=ab\), \(v_n=ab^2\). Dividing yields \(\tilde b=v_n/\bar X\), then \(\tilde a=\bar X^2/v_n\). These are an added application of the same method; they are not the known-shape MLE formula.</p></details></section>

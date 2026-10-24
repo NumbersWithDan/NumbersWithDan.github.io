@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moments &amp; generating functions | Statistics | Numbers With Dan</title>
+<meta name="description" content="Use derivatives of an mgf to recover moments and identify distributions.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#moments">Moments summarize different features</a></li><li><a href="#definition">The mgf is an expectation depending on a parameter</a></li><li><a href="#binomial">A binomial derivation</a></li><li><a href="#uniqueness">Identify laws and transform variables</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="05-moments-mgf">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.5</p>
+<h1>Moments &amp; generating functions</h1><p class="stats-lead">Use derivatives of an mgf to recover moments and identify distributions.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Expectation, Taylor series, product and chain rules.</p></header>
+<section><h2 id="moments">1. Moments summarize different features</h2>
+<p>The \(k\)th raw moment is \(\mu'_k=E(X^k)\). The \(k\)th central moment is \(\mu_k=E[(X-\mu)^k]\), where \(\mu=E(X)\). The first raw moment is the mean, the first central moment is zero, and the second central moment is the variance.</p>
+<p>A finite \(k\)th absolute moment \(E|X|^k\) guarantees the corresponding raw moment is well defined. Infinite-support models require checking convergence. A finite mean does not guarantee a finite variance.</p></section>
+<section><h2 id="definition">2. The mgf is an expectation depending on a parameter</h2>
+<div class="result"><p>The moment-generating function is \(M_X(t)=E(e^{tX})\). In the course’s usage, the mgf <strong>exists</strong> if it is finite on some open interval \((-\varepsilon,\varepsilon)\) containing zero.</p><div class="equation">\[M_X(t)=\sum_xe^{tx}p_X(x)\quad\text{or}\quad M_X(t)=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx.\]</div></div>
+<p>The variable of summation or integration is \(x\); \(t\) is held fixed. Every random variable satisfies \(M_X(0)=1\), but that single fact does not establish existence on a neighborhood. For example, some heavy-tailed models have all positive integer moments but no mgf on any such neighborhood.</p>
+<p>If the mgf is finite near zero, differentiation under the expectation is justified there, and the exponential series yields</p><div class="equation">\[M_X(t)=\sum_{k=0}^{\infty}\frac{E(X^k)t^k}{k!},\qquad M_X^{(k)}(0)=E(X^k).\]</div>
+<div class="pitfall"><p>\(M_X''(0)\) is the second <em>raw</em> moment. Variance is \(M_X''(0)-[M_X'(0)]^2\).</p></div></section>
+<section><h2 id="binomial">3. A binomial derivation</h2>
+<div class="equation">\[\begin{aligned}M_X(t)&amp;=\sum_{x=0}^n e^{tx}\binom nxp^xq^{n-x}\\&amp;=\sum_{x=0}^n\binom nx(pe^t)^xq^{n-x}=(q+pe^t)^n.\end{aligned}\]</div>
+<p>The finite sum exists for every real \(t\). Differentiating once gives \(M'_X(t)=npe^t(q+pe^t)^{n-1}\); hence \(E(X)=np\). Differentiating again at zero gives \(E(X^2)=np+n(n-1)p^2\). Subtracting \(n^2p^2\) gives \(np(1-p)\).</p>
+<p>Alternatively, a Bernoulli variable has mgf \(q+pe^t\); independence makes the mgf of its \(n\)-term sum the product of those factors. <a href="17-mgf-sums.html">Module II.4</a> develops this method systematically.</p></section>
+<section><h2 id="uniqueness">4. Identify laws and transform variables</h2>
+<div class="result"><p><strong>Uniqueness.</strong> If two mgfs are finite and equal on an open neighborhood of zero, the corresponding probability distributions are equal.</p></div>
+<p>Thus \((.7+.3e^t)^8\) identifies a \(\operatorname{Bin}(8,.3)\) distribution, not merely its mean and variance. Equality of a few moments alone does not identify an arbitrary distribution.</p>
+<p>For constants \(a,b\),</p><div class="equation">\[M_{aX+b}(t)=E(e^{t(aX+b)})=e^{bt}M_X(at).\]</div>
+<p>Always transform the domain too. If \(M_X(s)\) is finite for \(s&lt;c\), then using \(s=at\) requires \(at&lt;c\), with the inequality direction handled correctly when \(a&lt;0\).</p>
+<div class="example"><h3>Example: uniform mgf at zero</h3><p>For \(X\sim U(0,\theta)\), integration gives \(M_X(t)=(e^{\theta t}-1)/(\theta t)\) for \(t\ne0\). Its limit at zero is one, so define \(M_X(0)=1\). A removable singularity in a formula does not mean the underlying mgf is undefined.</p></div></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Suppose \(M_X(t)=\exp\{4(e^t-1)\}\). Find \(E(X)\), \(\operatorname{Var}(X)\), and \(M_{2X-3}(t)\).</p><details data-solution><summary>Reveal solution</summary><p>\(M'_X(t)=4e^tM_X(t)\) and \(M''_X(t)=(4e^t+16e^{2t})M_X(t)\). At zero the first two raw moments are 4 and 20, so the variance is 4. The transformed mgf is \(\exp\{-3t+4(e^{2t}-1)\}\). The original law is Poisson with mean 4.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 2b.pdf, PDF pp. 2–10; textbook §3.9.</li><li>MATH_501_TAMUC_S24 Week 3b.pdf, PDF pp. 6–11 and 51–55; textbook §4.9.</li><li>Mathematical Statistics with Applications, 7th ed., §§3.9, 4.9, printed pp. 138–141, 202–205 (PDF pp. 163–166, 227–230).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="04-binomial.html"><span>Previous</span>Bernoulli trials &amp; binomial counts</a><a href="06-poisson-geometric.html"><span>Next</span>Poisson counts, geometric waits &amp; bounds</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

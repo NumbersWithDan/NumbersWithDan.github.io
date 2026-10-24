@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma, exponential &amp; chi-square | Statistics | Numbers With Dan</title>
+<meta name="description" content="Connect the gamma integral, waiting times, moments, and parameter conventions.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#gamma-function">The gamma function generalizes factorials</a></li><li><a href="#gamma">Shape and scale specify the gamma model</a></li><li><a href="#exponential">Exponential waiting times</a></li><li><a href="#chi-square">Chi-square is a gamma special case</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="09-gamma-family">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.9</p>
+<h1>Gamma, exponential &amp; chi-square</h1><p class="stats-lead">Connect the gamma integral, waiting times, moments, and parameter conventions.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Improper integration, mgfs, and continuous expectation.</p></header>
+<section><h2 id="gamma-function">1. The gamma function generalizes factorials</h2>
+<div class="equation">\[\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du,\quad a&gt;0;\qquad \Gamma(a+1)=a\Gamma(a).\]</div>
+<p>Integration by parts proves the recurrence: choose the power as the differentiated factor and the exponential as the integrated factor; the boundary term vanishes for \(a&gt;0\). Since \(\Gamma(1)=1\), \(\Gamma(n)=(n-1)!\) for positive integers. Also \(\Gamma(1/2)=\sqrt\pi\).</p>
+<p>The function \(\Gamma\) is not itself a probability distribution. It supplies normalizing constants for a family of densities.</p></section>
+<section><h2 id="gamma">2. Shape and scale specify the gamma model</h2>
+<div class="result"><p>Throughout this notebook, \(X\sim\operatorname{Gamma}(a,b)\) uses <strong>shape</strong> \(a&gt;0\) and <strong>scale</strong> \(b&gt;0\):</p><div class="equation">\[f_X(x)=\frac{x^{a-1}e^{-x/b}}{\Gamma(a)b^a},\quad x&gt;0.\]</div><div class="equation">\[E(X)=ab,\qquad \operatorname{Var}(X)=ab^2,\qquad M_X(t)=(1-bt)^{-a},\quad t&lt;1/b.\]</div></div>
+<p>To normalize, substitute \(u=x/b\). The integral becomes \(\Gamma(a)/\Gamma(a)\). For real \(r&gt;-a\), the same substitution gives</p><div class="equation">\[E(X^r)=b^r\frac{\Gamma(a+r)}{\Gamma(a)}.\]</div>
+<p>This includes positive and some negative moments. The restriction \(a+r&gt;0\) controls integrability near zero. The mgf derivation combines \(e^{tx}e^{-x/b}=e^{-x(1/b-t)}\) and recognizes another gamma integral; it converges only when \(1/b-t&gt;0\).</p>
+<div class="pitfall"><p>A rate parameter is \(\lambda=1/b\). In rate form the mean is \(a/\lambda\) and variance \(a/\lambda^2\). The exponent tells you the convention: \(e^{-x/b}\) uses scale; \(e^{-\lambda x}\) uses rate. Scale has the units of \(X\); rate has reciprocal units.</p></div>
+<pre><code>pgamma(6, shape=3, scale=2)
+pgamma(6, shape=3, rate=1/2) # same probability</code></pre></section>
+<section><h2 id="exponential">3. Exponential waiting times</h2>
+<p>The exponential model with mean \(b\) is \(\operatorname{Gamma}(1,b)\). It has density \(b^{-1}e^{-x/b}\), CDF \(1-e^{-x/b}\), mean \(b\), and variance \(b^2\), for \(x&gt;0\).</p><div class="equation">\[P(X&gt;s+t\mid X&gt;s)=\frac{e^{-(s+t)/b}}{e^{-s/b}}=e^{-t/b}=P(X&gt;t),\quad s,t\ge0.\]</div>
+<p>This memoryless property makes it suitable for the first arrival time of a homogeneous Poisson process with rate \(1/b\). It is an assumption with substantive consequences: an exponential lifetime does not age in the conditional-survival sense.</p>
+<p>The sum of \(k\) independent exponential waiting times with the same scale \(b\) is gamma with shape \(k\). Thus gamma shapes that are positive integers describe waiting for the \(k\)th Poisson arrival. The gamma density remains defined for noninteger shapes.</p></section>
+<section><h2 id="chi-square">4. Chi-square is a gamma special case</h2>
+<div class="equation">\[W\sim\chi^2_\nu\quad\Longleftrightarrow\quad W\sim\operatorname{Gamma}(\nu/2,2).\]</div>
+<p>Consequently \(E(W)=\nu\), \(\operatorname{Var}(W)=2\nu\), and \(M_W(t)=(1-2t)^{-\nu/2}\). Integer degrees of freedom arise as a sum of \(\nu\) independent squared standard normals. The gamma definition also allows any real \(\nu&gt;0\).</p>
+<p>If \(X\sim\operatorname{Gamma}(a,b)\), then \(2X/b\sim\chi^2_{2a}\). This scaling is the key to exact confidence intervals for gamma scale and exponential means in <a href="24-scale-intervals.html">II.11</a>.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Let \(X\sim\operatorname{Gamma}(3,2)\) in shape–scale form. Compute \(E(X^{-1})\), \(E(X^2)\), and the distribution of \(X\) expressed as a scaled chi-square.</p><details data-solution><summary>Reveal solution</summary><p>\(E(X^{-1})=2^{-1}\Gamma(2)/\Gamma(3)=1/4\). \(E(X^2)=2^2\Gamma(5)/\Gamma(3)=48\). Since \(2X/2=X\), its distribution is \(\chi^2_6\). Its mean 6 and variance 12 agree with both parameterizations.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 3b.pdf, PDF pp. 37–55; textbook §§4.6, 4.9.</li><li>Mathematical Statistics with Applications, 7th ed., §§4.6, 4.9, printed pp. 185–193, 202–205 (PDF pp. 210–218, 227–230).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="08-uniform-normal.html"><span>Previous</span>Uniform &amp; normal models</a><a href="10-joint-distributions.html"><span>Next</span>Joint, marginal &amp; conditional distributions</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

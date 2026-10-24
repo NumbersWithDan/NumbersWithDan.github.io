@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditioning, independence &amp; Bayes | Statistics | Numbers With Dan</title>
+<meta name="description" content="Update probabilities by restricting the sample space and decomposing events.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#conditional">Restrict the experiment</a></li><li><a href="#independence">Independence is a factorization</a></li><li><a href="#total">Average over a partition</a></li><li><a href="#bayes">Reverse the conditioning</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="02-conditioning">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.2</p>
+<h1>Conditioning, independence &amp; Bayes</h1><p class="stats-lead">Update probabilities by restricting the sample space and decomposing events.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Events, set operations, and the probability axioms (I.1).</p></header>
+<section><h2 id="conditional">1. Restrict the experiment</h2>
+<p>Conditioning on \(B\) means treating \(B\) as the universe of possibilities and rescaling its probability to one. This changes the probability measure while retaining all its rules.</p>
+<div class="result"><p>For \(P(B)&gt;0\),</p><div class="equation">\[P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(A\cap B)=P(A\mid B)P(B).\]</div><p>Consequently \(P(A^c\mid B)=1-P(A\mid B)\). The complement is taken in the event being evaluated; the conditioning event stays fixed.</p></div>
+<p>For several stages, apply the multiplication rule repeatedly:</p><div class="equation">\[P(A_1\cap\cdots\cap A_k)=P(A_1)\prod_{j=2}^kP(A_j\mid A_1\cap\cdots\cap A_{j-1}),\]</div><p>whenever the conditioning events have positive probability.</p>
+<div class="example"><h3>Example: drawing without replacement</h3><p>A bag contains three red and five blue chips. The probability of red followed by blue is \((3/8)(5/7)=15/56\). The second denominator is seven because the first draw removes an object. Independence cannot be inserted into a multistage calculation without justification.</p></div></section>
+<section><h2 id="independence">2. Independence is a factorization</h2>
+<div class="result"><p>Events \(A,B\) are independent when \(P(A\cap B)=P(A)P(B)\). If \(P(B)&gt;0\), this is equivalent to \(P(A\mid B)=P(A)\).</p></div>
+<p>Disjointness means the events cannot happen together. Independence means learning one occurred does not change the probability of the other. Disjoint events with positive probabilities are dependent: their intersection has probability zero, while the product of their probabilities is positive.</p>
+<p>For more than two events, <strong>mutual independence</strong> requires product factorization for every subcollection. Pairwise independence checks only pairs and does not imply mutual independence. Complementing either of two independent events preserves independence; this follows by subtracting \(P(A\cap B)\) from \(P(B)\).</p></section>
+<section><h2 id="total">3. Average over a partition</h2>
+<p>A complicated event can be simpler within subpopulations, production lines, or stages. If \(B_1,\ldots,B_k\) partition \(S\), with \(P(B_i)&gt;0\), then \(A\) is a disjoint union of \(A\cap B_i\). Add their probabilities and apply the multiplication rule.</p>
+<div class="equation">\[P(A)=\sum_{i=1}^k P(A\mid B_i)P(B_i).\]</div>
+<p>This is the law of total probability. The weights are subgroup probabilities and must sum to one. For a countable partition the same result holds with a convergent nonnegative series.</p></section>
+<section><h2 id="bayes">4. Reverse the conditioning</h2>
+<div class="result"><p><strong>Bayes’ rule.</strong> For the same partition and \(P(A)&gt;0\),</p><div class="equation">\[P(B_j\mid A)=\frac{P(A\mid B_j)P(B_j)}{\sum_iP(A\mid B_i)P(B_i)}.\]</div></div>
+<p>The numerator is the joint probability of the proposed cause and the observation. The denominator accounts for every way the observation could occur. The prior \(P(B_j)\) becomes the posterior \(P(B_j\mid A)\).</p>
+<div class="example"><h3>Example: classification with an uncommon class</h3><p>Suppose 8% of units belong to class \(D\). A classifier flags 95% of those units and incorrectly flags 1% of the others. With \(A=\{\text{flagged}\}\),</p><div class="equation">\[P(A)=.95(.08)+.01(.92)=.0852,\quad P(D\mid A)=\frac{.076}{.0852}\approx .8920.\]</div><p>The classifier’s sensitivity \(P(A\mid D)=.95\) is a different conditional probability from the posterior .8920. The prevalence enters the latter calculation.</p></div>
+<div class="pitfall"><p><strong>Keep the denominator visible.</strong> \(P(A\mid B)\) and \(P(B\mid A)\) usually differ. Neither can be inferred from the other alone without marginal probabilities.</p></div></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Given \(P(A)=.75\), \(P(B)=.45\), and \(P(A^c\mid B^c)=.35\), find \(P(A^c\cap B^c)\) and \(P(A^c\cup B)\).</p><details data-solution><summary>Reveal solution</summary><p>\(P(A^c\cap B^c)=.35(.55)=.1925\). Since \(P(A^c)=.25\), \(P(A^c\cap B)=.25-.1925=.0575\). Inclusion–exclusion then gives \(.25+.45-.0575=.6425\).</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24_part 1.pdf, PDF pp. 27–34; textbook §2.10.</li><li>Stats_1_Comp_Review.pdf, PDF pp. 4–7.</li><li>Mathematical Statistics with Applications, 7th ed., §§2.7–2.10, printed pp. 51–71 (PDF pp. 76–96).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="01-foundations.html"><span>Previous</span>The language of probability</a><a href="03-discrete-expectation.html"><span>Next</span>Discrete distributions &amp; expectation</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

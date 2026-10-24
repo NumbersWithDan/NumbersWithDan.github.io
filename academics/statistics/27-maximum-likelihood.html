@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum likelihood estimation | Statistics | Numbers With Dan</title>
+<meta name="description" content="Maximize the likelihood with attention to boundaries, support, and global optima.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#method">Maximization includes constraints and endpoints</a></li><li><a href="#gamma">Exponential and known-shape gamma scale</a></li><li><a href="#binomial">Binomial boundary data</a></li><li><a href="#normal">Normal mean, variance, and constraints</a></li><li><a href="#support">Uniform support and endpoint conventions</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="27-maximum-likelihood">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.14</p>
+<h1>Maximum likelihood estimation</h1><p class="stats-lead">Maximize the likelihood with attention to boundaries, support, and global optima.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Likelihood, differentiation, and parameter restrictions.</p></header>
+<section><h2 id="method">1. Maximization includes constraints and endpoints</h2>
+<p>A maximum-likelihood estimator \(\hat\theta\) maximizes \(L(\theta;x)\) over the specified \(\Theta\). Maximizing \(\ell=\log L\) is equivalent where \(L&gt;0\), because log is strictly increasing. The score equation \(\ell'(\theta)=0\) locates interior candidates; it is not the definition of an MLE.</p>
+<ol><li>Write the parameter space and full likelihood, including support.</li><li>Simplify only factors independent of the parameter.</li><li>Solve interior score equations where differentiable.</li><li>Check curvature, boundaries, and limits; establish the global maximum.</li><li>State whether the maximizer exists in the actual parameter space.</li></ol>
+<p>An open parameter space can have an unattained supremum. Passing to its closure changes the model; describe that extension explicitly.</p></section>
+<section><h2 id="gamma">2. Exponential and known-shape gamma scale</h2>
+<p>For i.i.d. \(\operatorname{Gamma}(a,b)\), known \(a&gt;0\), and positive observations, let \(T=\sum_i x_i&gt;0\). Ignoring data-only terms,</p><div class="equation">\[\ell(b)=-na\log b-T/b+C,\quad \ell'(b)=\frac{T-nab}{b^2}.\]</div>
+<p>The derivative is positive below \(T/(na)\) and negative above it, proving a unique global maximum:</p><div class="equation">\[\hat b=\frac{T}{na}=\frac{\bar x}{a}.\]</div>
+<p>At that point \(\ell''(\hat b)=-na/\hat b^2&lt;0\); also \(\ell(b)\to-\infty\) at \(0^+\) and \(+\infty\). The exponential case \(a=1\) gives \(\hat b=\bar x\); the final-exam density with \(a=2\) gives \(\hat b=\bar x/2\).</p></section>
+<section><h2 id="binomial">3. Binomial boundary data</h2>
+<p>If \(X_i\sim\operatorname{Bin}(m,p)\), known \(m\), and \(T=\sum_i x_i\), then \(\ell(p)=T\log p+(nm-T)\log(1-p)+C\).</p>
+<p>For \(0&lt;T&lt;nm\), the score equation gives \(\hat p=T/(nm)\), and strict concavity proves global optimality. If \(T=0\), likelihood decreases on \(0&lt;p&lt;1\); if \(T=nm\), it increases there.</p>
+<div class="pitfall"><p>For the model \(p\in(0,1)\), all-failure or all-success data have no attained MLE. In the extended model \(p\in[0,1]\), the MLE is respectively 0 or 1. A boundary value cannot be silently treated as an allowed point in an open parameter space.</p></div></section>
+<section><h2 id="normal">4. Normal mean, variance, and constraints</h2>
+<p>For known variance \(\sigma^2\), \(\ell(\mu)=C-\sum_i(x_i-\mu)^2/(2\sigma^2)\). The score is \(n(\bar x-\mu)/\sigma^2\), and the second derivative is \(-n/\sigma^2\), so the unrestricted MLE is \(\bar x\).</p>
+<p>If the model requires \(\mu\ge0\), the constrained MLE is \(\max(0,\bar x)\). Equivalently, minimizing the squared-error expression projects the unrestricted estimate onto the feasible interval.</p>
+<p>For unknown \(\mu,\sigma^2&gt;0\) and positive sample residual sum of squares, the joint MLEs are \(\hat\mu=\bar x\), \(\hat\sigma^2=n^{-1}\sum_i(x_i-\bar x)^2\). The denominator is \(n\), not \(n-1\). If all observations coincide, the likelihood diverges as \(\sigma^2\to0^+\), so no finite joint maximizer exists in that nondegenerate model.</p></section>
+<section><h2 id="support">5. Uniform support and endpoint conventions</h2>
+<p>For a chosen density \(f(x;\theta)=\theta^{-1}\mathbf1_{\{0\le x\le\theta\}}\), the likelihood is \(\theta^{-n}\mathbf1_{\{\theta\ge x_{(n)}\}}\) for nonnegative observations. It decreases throughout its feasible region, so \(\hat\theta=x_{(n)}\), the usual uniform-endpoint MLE.</p>
+<p>If instead one insists on a density that excludes the upper endpoint, the likelihood at \(\theta=x_{(n)}\) is zero and the supremum as \(\theta\downarrow x_{(n)}\) is unattained. These densities describe the same fixed-\(\theta\) probability law, but their pointwise likelihood maximization differs at a data-dependent boundary. State the density version or the usual endpoint convention.</p></section>
+<section><h2 id="practice">6. Check your understanding</h2><p>Under the shifted exponential model \(f(x;\theta)=e^{-(x-\theta)}\mathbf1_{\{x\ge\theta\}}\), find the MLE and its bias for i.i.d. data.</p><details data-solution><summary>Reveal solution</summary><p>The likelihood is \(e^{n\theta-\sum x_i}\mathbf1_{\{\theta\le x_{(1)}\}}\). It increases in \(\theta\) over its support, so \(\hat\theta=x_{(1)}\). Since \(X_i=\theta+E_i\), \(E_i\sim\operatorname{Exp}(1)\), the minimum residual has mean \(1/n\). Thus the bias is \(1/n\), and \(X_{(1)}-1/n\) is unbiased.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 4 (1).pdf, PDF pp. 13–25; textbook §9.7.</li><li>Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 2–5.</li><li>Final_MATH_502_Summer_24 (1).pdf, PDF p. 1, questions 1–2.</li><li>Mathematical Statistics with Applications, 7th ed., §§9.7, printed pp. 476–480 (PDF pp. 501–505).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="26-method-moments.html"><span>Previous</span>The method of moments</a><a href="28-testing.html"><span>Next</span>Hypothesis tests, errors &amp; p-values</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

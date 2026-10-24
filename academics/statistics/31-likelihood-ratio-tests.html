@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likelihood ratio tests | Statistics | Numbers With Dan</title>
+<meta name="description" content="Compare constrained and unrestricted fits; derive exact normal tests and qualify Wilks’ approximation.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#definition">Compare the best null fit with the best overall fit</a></li><li><a href="#known">Normal mean with known variance: an exact result</a></li><li><a href="#unknown">Unknown variance leads to the t test</a></li><li><a href="#wilks">Wilks’ theorem is asymptotic and conditional</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="31-likelihood-ratio-tests">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.18</p>
+<h1>Likelihood ratio tests</h1><p class="stats-lead">Compare constrained and unrestricted fits; derive exact normal tests and qualify Wilks’ approximation.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> MLEs and hypothesis testing.</p></header>
+<section><h2 id="definition">1. Compare the best null fit with the best overall fit</h2>
+<div class="result"><p>For \(\Theta_0\subseteq\Theta\), define</p><div class="equation">\[\Lambda(x)=\frac{\sup_{\theta\in\Theta_0}L(\theta;x)}{\sup_{\theta\in\Theta}L(\theta;x)},\qquad 0\le\Lambda\le1.\]</div><p>A likelihood ratio test rejects for small \(\Lambda\), or equivalently large \(D=-2\log\Lambda\).</p></div>
+<p>A small ratio means the null’s best fit is much worse than the full model’s best fit. The denominator is optimized over the full parameter space, including the null. It is not restricted to the alternative alone.</p>
+<p>Write both optimization problems explicitly, including nuisance parameters. Then simplify the ratio to a statistic whose null distribution can be derived or approximated.</p></section>
+<section><h2 id="known">2. Normal mean with known variance: an exact result</h2>
+<p>For i.i.d. \(N(\mu,\sigma^2)\), known \(\sigma^2\), test \(\mu=\mu_0\) against \(\mu\ne\mu_0\). The unrestricted MLE is \(\bar x\); the null fixes \(\mu_0\). Use</p><div class="equation">\[\sum_i(x_i-\mu_0)^2=\sum_i(x_i-\bar x)^2+n(\bar x-\mu_0)^2.\]</div>
+<p>The common likelihood constants and residual terms cancel, leaving</p><div class="equation">\[\Lambda=\exp\left[-\frac{n(\bar x-\mu_0)^2}{2\sigma^2}\right],\qquad D=\frac{n(\bar x-\mu_0)^2}{\sigma^2}=Z^2.\]</div>
+<p>Under \(H_0\), \(D\sim\chi^2_1\) exactly, so reject when \(D&gt;q_{1-\alpha}(\chi^2_1)\), equivalent to \(|Z|&gt;z_{1-\alpha/2}\). For the lecture’s \(\mu_0=162,\sigma^2=5,\alpha=.05\), reject when \(n(\bar x-162)^2/5&gt;3.841459\).</p></section>
+<section><h2 id="unknown">3. Unknown variance leads to the t test</h2>
+<p>Let both \(\mu\) and \(\sigma^2\) be unknown, and let \(\mathrm{RSS}=\sum_i(x_i-\bar x)^2&gt;0\). The unrestricted variance MLE is \(\mathrm{RSS}/n\); under \(\mu=\mu_0\), it is \([\mathrm{RSS}+n(\bar x-\mu_0)^2]/n\).</p>
+<div class="equation">\[\Lambda=\left[\frac{\mathrm{RSS}}{\mathrm{RSS}+n(\bar x-\mu_0)^2}\right]^{n/2}=\left(1+\frac{T^2}{n-1}\right)^{-n/2},\]</div>
+<p>where \(T=(\bar x-\mu_0)/(S/\sqrt n)\). Since this ratio decreases as \(T^2\) increases, the exact LRT rejects for large \(|T|\), using the \(t_{n-1}\) cutoff. The derivation requires maximizing variance separately under each model; using \(S^2\) with denominator \(n-1\) as an MLE would give the wrong likelihood values.</p></section>
+<section><h2 id="wilks">4. Wilks’ theorem is asymptotic and conditional</h2>
+<div class="result"><p>Under suitable regularity conditions and a true null parameter in the appropriate interior, a full model of dimension \(r\) and a smooth null submodel of dimension \(r_0\) satisfy</p><div class="equation">\[-2\log\Lambda\ \xrightarrow{d}\ \chi^2_{r-r_0}.\]</div></div>
+<p>The degrees of freedom count independent restrictions, not the sample size. The supplied seventh-edition textbook prints \(r_0-r\) in Theorem 10.2 (printed p. 553, PDF p. 578); with its stated definitions this order is a typographical error. The correct difference is \(r-r_0\), as also used in the lecture.</p>
+<p>Conditions include identifiable parameters, sufficient smoothness, nonsingular information, and compatible support behavior. Boundary parameters, unidentified nuisance parameters, or support depending on the parameter can invalidate the usual chi-square approximation.</p>
+<p>The known-variance normal example has an exact chi-square law for every \(n\), which is stronger than Wilks’ result. For unknown variance, the exact t calibration remains available and is preferable to treating a small sample as asymptotic.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>In the normal model with both mean and variance unknown, test a specified mean. What are \(r,r_0\), and why is the variance still estimated under the null?</p><details data-solution><summary>Reveal solution</summary><p>The full model has two free parameters, \(r=2\). The null fixes only the mean and leaves variance free, so \(r_0=1\). The difference is one restriction. The variance is a nuisance parameter rather than a known constant; it must be optimized under both hypotheses. Exact finite-sample calibration uses \(t_{n-1}\), while Wilks gives an asymptotic \(\chi^2_1\) law for \(D\).</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 5 (1).pdf, PDF pp. 34–42; textbook §10.11.</li><li>Solution_to_HW_4_Math_502_Summer_24.pdf, PDF pp. 10–15.</li><li>Mathematical Statistics with Applications, 7th ed., §§10.11, printed pp. 549–555 (PDF pp. 574–580).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="30-power-neyman-pearson.html"><span>Previous</span>Power &amp; the Neyman–Pearson lemma</a><a href="reference.html"><span>Next</span>Notation, formulas &amp; R</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

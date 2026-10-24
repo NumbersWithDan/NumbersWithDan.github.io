@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal sampling: chi-square, t &amp; F | Statistics | Numbers With Dan</title>
+<meta name="description" content="Build the exact sampling distributions used for mean and variance inference.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#sample">An exact toolkit under normal sampling</a></li><li><a href="#student">Student’s t accounts for estimating scale</a></li><li><a href="#f">F compares independent variance components</a></li><li><a href="#quantiles">Critical values without notation ambiguity</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="19-normal-sampling">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.6</p>
+<h1>Normal sampling: chi-square, t &amp; F</h1><p class="stats-lead">Build the exact sampling distributions used for mean and variance inference.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Normal combinations, independent squares, and sample variance.</p></header>
+<section><h2 id="sample">1. An exact toolkit under normal sampling</h2>
+<p>Assume \(X_1,\ldots,X_n\) are i.i.d. \(N(\mu,\sigma^2)\), \(n\ge2\), \(\sigma&gt;0\). Define \(\bar X=n^{-1}\sum_iX_i\) and \(S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2\).</p>
+<div class="result"><div class="equation">\[\bar X\sim N(\mu,\sigma^2/n),\qquad Q=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\qquad \bar X\ \perp\ S^2.\]</div></div>
+<p>The first result follows from normal linear combinations. To understand the second, decompose the sum of standardized squares:</p><div class="equation">\[\sum_i\frac{(X_i-\mu)^2}{\sigma^2}=\sum_i\frac{(X_i-\bar X)^2}{\sigma^2}+\frac{n(\bar X-\mu)^2}{\sigma^2}.\]</div>
+<p>An orthogonal rotation of the standard-normal sample separates its mean direction from \(n-1\) independent residual directions. Their squared lengths give independent \(\chi^2_1\) and \(\chi^2_{n-1}\) components. Estimating the mean removes one residual degree of freedom because \(\sum_i(X_i-\bar X)=0\).</p>
+<div class="pitfall"><p>The variance-unbiasedness identity \(E(S^2)=\sigma^2\) needs finite-variance i.i.d. data. The chi-square law and independence of \(\bar X,S^2\) are stronger, specifically normal-sampling results.</p></div></section>
+<section><h2 id="student">2. Student’s t accounts for estimating scale</h2>
+<p>If \(Z\sim N(0,1)\), \(Q\sim\chi^2_\nu\), and they are independent, then</p><div class="equation">\[T=\frac{Z}{\sqrt{Q/\nu}}\sim t_\nu.\]</div>
+<p>For the normal sample, \(Z=(\bar X-\mu)/(\sigma/\sqrt n)\) and \(Q=(n-1)S^2/\sigma^2\). Substitution cancels \(\sigma\) and gives</p><div class="equation">\[\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.\]</div>
+<p>The t density, symmetric about zero, is</p><div class="equation">\[f_T(t)=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\,\Gamma(\nu/2)}\left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}.\]</div>
+<p>It has heavier tails than \(N(0,1)\). Its mean is zero for \(\nu&gt;1\), and variance \(\nu/(\nu-2)\) for \(\nu&gt;2\); the corresponding finite moments do not exist below those thresholds. As \(\nu\to\infty\), the t distribution approaches standard normal.</p></section>
+<section><h2 id="f">3. F compares independent variance components</h2>
+<p>If \(Q_1\sim\chi^2_{\nu_1}\) and \(Q_2\sim\chi^2_{\nu_2}\) independently, then</p><div class="equation">\[F=\frac{Q_1/\nu_1}{Q_2/\nu_2}\sim F_{\nu_1,\nu_2}.\]</div>
+<p>For independent normal samples with sample variances \(S_1^2,S_2^2\),</p><div class="equation">\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,n_2-1}.\]</div>
+<p>The numerator and denominator degrees of freedom have an order. They switch on taking reciprocals: \(1/F\sim F_{\nu_2,\nu_1}\). Its density is</p><div class="equation">\[f_F(x)=\frac{\Gamma((\nu_1+\nu_2)/2)}{\Gamma(\nu_1/2)\Gamma(\nu_2/2)}
+\left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}
+\frac{x^{\nu_1/2-1}}{(1+\nu_1x/\nu_2)^{(\nu_1+\nu_2)/2}},\quad x&gt;0.\]</div>
+<p>Its mean is \(\nu_2/(\nu_2-2)\) for \(\nu_2&gt;2\). Its variance is \(2\nu_2^2(\nu_1+\nu_2-2)/[\nu_1(\nu_2-2)^2(\nu_2-4)]\) for \(\nu_2&gt;4\). Denominator degrees of freedom control these moment restrictions.</p></section>
+<section><h2 id="quantiles">4. Critical values without notation ambiguity</h2>
+<p>In this notebook, \(q_p(D)\) always means the <strong>lower</strong> \(p\)-quantile of distribution \(D\). An upper-tail \(\alpha\) critical value is \(q_{1-\alpha}(D)\). The textbook often uses subscripts for upper-tail probabilities, so translate by the defining probability, not the letter.</p>
+<pre><code>qchisq(.95, df=9)          # 16.91898: 5% to its right
+qt(.975, df=5)            # 2.57058: central 95% t interval
+qf(.95, df1=5, df2=9)     # 3.481659
+qf(.05, 9, 5)            # reciprocal of the previous value
+pt(2, 5) - pt(-2, 5)      # about .898061</code></pre></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>For independent standard normals \(Z_1,\ldots,Z_9\), identify the laws of \(Z_1/\sqrt{\sum_{i=2}^9Z_i^2/8}\) and \((\sum_{i=1}^3Z_i^2/3)/(\sum_{i=4}^9Z_i^2/6)\).</p><details data-solution><summary>Reveal solution</summary><p>The first is \(t_8\), using an independent normal numerator and chi-square denominator. The second is \(F_{3,6}\), since the sums use disjoint independent normal coordinates. Sharing a squared normal between numerator and denominator would invalidate the required independence.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 2 (1).pdf, PDF pp. 1–46; textbook §§7.1–7.2.</li><li>Solution_to_HW_2_Math_502_Summer_24.pdf, PDF pp. 1–4.</li><li>Mathematical Statistics with Applications, 7th ed., §§7.2, printed pp. 353–364 (PDF pp. 378–389).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="18-order-statistics.html"><span>Previous</span>Order statistics &amp; extremes</a><a href="20-clt.html"><span>Next</span>The central limit theorem</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

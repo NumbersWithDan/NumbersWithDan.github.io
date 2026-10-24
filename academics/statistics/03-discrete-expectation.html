@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete distributions &amp; expectation | Statistics | Numbers With Dan</title>
+<meta name="description" content="Build a pmf, compute functions of random variables, and derive variance identities.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#pmf">Build and validate a mass function</a></li><li><a href="#hypergeometric">Sampling without replacement</a></li><li><a href="#expectation">Expectation averages values, not outcomes</a></li><li><a href="#variance">Variance and a reusable derivation</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="03-discrete-expectation">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.3</p>
+<h1>Discrete distributions &amp; expectation</h1><p class="stats-lead">Build a pmf, compute functions of random variables, and derive variance identities.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Random variables and finite or infinite sums.</p></header>
+<section><h2 id="pmf">1. Build and validate a mass function</h2>
+<p>A discrete random variable takes values in a finite or countably infinite set \(\mathcal X\). Its probability mass function is \(p_X(x)=P(X=x)\), extended by zero outside \(\mathcal X\). A proposed pmf must be nonnegative and sum to one.</p>
+<div class="equation">\[\sum_{x\in\mathcal X}p_X(x)=1,\qquad P(X\in A)=\sum_{x\in A\cap\mathcal X}p_X(x).\]</div>
+<p>Its CDF \(F_X(t)=\sum_{x\le t}p_X(x)\) is a right-continuous step function. The jump at \(x\) equals \(p_X(x)\); the CDF is defined at every real argument, including values outside the support.</p></section>
+<section><h2 id="hypergeometric">2. Sampling without replacement</h2>
+<p>Choose \(n\) objects uniformly without replacement from \(N\), of which \(K\) are marked. Let \(X\) count marked objects. Count favorable unordered samples by choosing the marked and unmarked objects separately.</p>
+<div class="result"><p><strong>Hypergeometric distribution.</strong></p><div class="equation">\[P(X=x)=\frac{\binom Kx\binom{N-K}{n-x}}{\binom Nn},\qquad \max(0,n-N+K)\le x\le\min(n,K),\]</div><p>for integer \(x\), and zero elsewhere. For \(N&gt;1\), writing \(p=K/N\),</p><div class="equation">\[E(X)=np,\qquad \operatorname{Var}(X)=np(1-p)\frac{N-n}{N-1}.\]</div></div>
+<p>The final factor accounts for dependence between draws. It is close to one when the sampling fraction is small, which explains a binomial approximation. For \(N=7,K=2,n=3\), the probabilities at \(0,1,2\) are \(2/7,4/7,1/7\).</p></section>
+<section><h2 id="expectation">3. Expectation averages values, not outcomes</h2>
+<div class="result"><p>For an integrable function \(g(X)\),</p><div class="equation">\[E[g(X)]=\sum_x g(x)p_X(x),\qquad \sum_x|g(x)|p_X(x)&lt;\infty.\]</div></div>
+<p>This formula is sometimes called LOTUS. It avoids deriving the entire distribution of \(g(X)\). To derive it, group all values of \(x\) producing the same value of \(g(x)\), then interchange absolutely convergent sums. Finite support makes the integrability condition automatic for finite-valued \(g\).</p>
+<p>Expectation is linear: \(E[aX+bY+c]=aE(X)+bE(Y)+c\), when the expectations are finite. Independence is unnecessary. Nonlinear functions generally cannot move outside an expectation: \(E(X^2)\) need not equal \(E(X)^2\).</p>
+<div class="example"><h3>Example: a nonlinear function</h3><p>Suppose \(P(X=1,2,3,4)=(.4,.3,.2,.1)\). Then \(E(X)=2\), \(E(X^2)=5\), and \(E(1/X)=.4+.15+.2/3+.025=77/120\). This last value differs from \(1/E(X)=1/2\).</p></div></section>
+<section><h2 id="variance">4. Variance and a reusable derivation</h2>
+<p>With finite second moment, \(\mu=E(X)\) and</p><div class="equation">\[\operatorname{Var}(X)=E[(X-\mu)^2]=E(X^2)-\mu^2.\]</div>
+<p>Expand the square inside the expectation: \(E(X^2)-2\mu E(X)+\mu^2=E(X^2)-\mu^2\). Variance is nonnegative and has squared units; standard deviation has the original units. For constants \(a,b\),</p><div class="equation">\[\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).\]</div>
+<p>For a nonlinear \(W=g(X)\), compute \(E[g(X)]\) and \(E[g(X)^2]\), then subtract the square of the first. In particular,</p><div class="equation">\[\operatorname{Var}(X^2)=E(X^4)-[E(X^2)]^2.\]</div>
+<div class="pitfall"><p>The square in the subtraction is essential. The expression \(E(X^4)-E(X^2)\) is not the variance of \(X^2\).</p></div></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Let \(p_Y(y)=c(3|y|+y+1)\) on \(\{-2,-1,0,1,2\}\). Find \(c\), \(E(Y^2)\), and \(\operatorname{Var}(Y^2)\).</p>
+<details data-solution><summary>Reveal solution</summary><p>The weights are \(5,3,1,5,9\), so \(c=1/23\). Then \(E(Y^2)=64/23\) and \(E(Y^4)=232/23\). Thus \(\operatorname{Var}(Y^2)=232/23-(64/23)^2=1240/529\). No transformed pmf is needed, although it would put masses \(1/23,8/23,14/23\) at \(0,1,4\).</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 2a.pdf, PDF pp. 2–14; textbook §§3.1–3.3.</li><li>Stats_1_Comp_Review.pdf, PDF pp. 8–10, 19–21 (sampling without replacement).</li><li>Mathematical Statistics with Applications, 7th ed., §§3.1–3.3, 3.7, printed pp. 86–96, 125–129 (PDF pp. 111–121, 150–154).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="02-conditioning.html"><span>Previous</span>Conditioning, independence &amp; Bayes</a><a href="04-binomial.html"><span>Next</span>Bernoulli trials &amp; binomial counts</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

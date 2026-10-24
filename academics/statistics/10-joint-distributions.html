@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint, marginal &amp; conditional distributions | Statistics | Numbers With Dan</title>
+<meta name="description" content="Read joint support, integrate over regions, and extract one-variable distributions.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#joint">Start with the joint support</a></li><li><a href="#marginals">Marginalize by removing a coordinate</a></li><li><a href="#conditional">A conditional distribution is a normalized slice</a></li><li><a href="#expectations">Compute functions from the joint law</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="10-joint-distributions">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.10</p>
+<h1>Joint, marginal &amp; conditional distributions</h1><p class="stats-lead">Read joint support, integrate over regions, and extract one-variable distributions.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Single-variable distributions and double integrals.</p></header>
+<section><h2 id="joint">1. Start with the joint support</h2>
+<p>A joint law describes which combinations of variables can occur and how probability is distributed over them. A bivariate pmf is \(p_{X,Y}(x,y)=P(X=x,Y=y)\), with nonnegative masses summing to one. A bivariate density is a nonnegative function integrating to one over the plane.</p>
+<div class="equation">\[P((X,Y)\in A)=\iint_A f_{X,Y}(x,y)\,dx\,dy.\]</div>
+<p>The joint CDF is \(F_{X,Y}(x,y)=P(X\le x,Y\le y)\). A rectangle probability comes from four CDF terms:</p><div class="equation">\[P(a&lt;X\le b,c&lt;Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).\]</div>
+<p>These ideas extend to random vectors of any finite dimension, with multiple sums or integrals.</p></section>
+<section><h2 id="marginals">2. Marginalize by removing a coordinate</h2>
+<div class="result"><div class="equation">\[p_X(x)=\sum_y p_{X,Y}(x,y),\qquad f_X(x)=\int_{\mathbb R}f_{X,Y}(x,y)\,dy.\]</div><p>Integrate or sum over the other variable, holding the retained variable fixed.</p></div>
+<p>The limits depend on the support. Sketching the region is often more valuable than beginning with an antiderivative. A triangular support produces coordinate-dependent limits; it cannot be treated as a rectangle.</p>
+<div class="example"><h3>Example: uniform density on a triangle</h3><p>Let \(f_{X,Y}(x,y)=2\) for \(0&lt;x&lt;y&lt;1\). The support has area \(1/2\), so the density is normalized. Vertical and horizontal slices give</p><div class="equation">\[f_X(x)=\int_x^1 2\,dy=2(1-x),\quad f_Y(y)=\int_0^y2\,dx=2y,\qquad 0&lt;x,y&lt;1.\]</div><p>For \(P(X&lt;Y/2)\), the integration region has \(0&lt;y&lt;1\) and \(0&lt;x&lt;y/2\). Its probability is \(\int_0^1\int_0^{y/2}2\,dx\,dy=1/2\).</p></div></section>
+<section><h2 id="conditional">3. A conditional distribution is a normalized slice</h2>
+<div class="equation">\[p_{X\mid Y}(x\mid y)=\frac{p_{X,Y}(x,y)}{p_Y(y)}\quad[p_Y(y)&gt;0],\qquad f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}\quad[f_Y(y)&gt;0].\]</div>
+<p>For the triangle example, \(f_{X\mid Y}(x\mid y)=1/y\) on \(0&lt;x&lt;y\). Thus \(X\mid Y=y\sim U(0,y)\). With \(y=.8\), \(P(X&lt;.2\mid Y=.8)=.2/.8=.25\).</p>
+<p>For continuous \(Y\), the event \(\{Y=y\}\) has probability zero. The conditional-density formula defines a regular conditional law through densities; it is not a direct application of a positive-event ratio \(P(A\cap B)/P(B)\). Values where \(f_Y(y)=0\) need not have a uniquely specified conditional law.</p></section>
+<section><h2 id="expectations">4. Compute functions from the joint law</h2>
+<div class="equation">\[E[g(X,Y)]=\sum_x\sum_y g(x,y)p_{X,Y}(x,y)\quad\text{or}\quad \iint g(x,y)f_{X,Y}(x,y)\,dx\,dy,\]</div>
+<p>provided \(E|g(X,Y)|&lt;\infty\). This includes \(E(XY)\), \(E(X^2+Y^2)\), and moments of marginal variables without first finding their marginal density.</p>
+<p>For the triangle, \(E(X)=1/3\), \(E(Y)=2/3\), and</p><div class="equation">\[E(XY)=\int_0^1\int_0^y2xy\,dx\,dy=\int_0^1y^3dy=\frac14.\]</div>
+<p>Compare that last value with \(E(X)E(Y)=2/9\). Their difference, \(1/36\), is the covariance; it records the positive linear association induced by the shared support.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>In the triangular model, find \(f_{Y\mid X}(y\mid x)\) and \(E(Y\mid X=x)\).</p><details data-solution><summary>Reveal solution</summary><p>For \(0&lt;x&lt;1\), divide the joint density by \(f_X(x)=2(1-x)\). The result is \(1/(1-x)\) on \(x&lt;y&lt;1\): a uniform distribution on \((x,1)\). Its mean is \((x+1)/2\). The conditional support changes with \(x\), an immediate clue that the variables are dependent.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 4a.pdf, PDF pp. 1–13 and 21–53; textbook §§5.2, 5.3, 5.5, 5.7.</li><li>Mathematical Statistics with Applications, 7th ed., §§5.2–5.3, 5.5, printed pp. 224–246, 255–257 (PDF pp. 249–271, 280–282).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="09-gamma-family.html"><span>Previous</span>Gamma, exponential &amp; chi-square</a><a href="11-dependence.html"><span>Next</span>Independence, covariance &amp; correlation</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

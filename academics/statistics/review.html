@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative practice &amp; study routes | Statistics | Numbers With Dan</title>
+<meta name="description" content="Rebuild the course through connected problems with expandable worked solutions.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Reference</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#routes">Choose a route through the material</a></li><li><a href="#probability">Probability and distributions</a></li><li><a href="#dependence">Dependence and transformations</a></li><li><a href="#inference">Estimation and inference</a></li><li><a href="#testing">Test construction</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="review">
+<header class="stats-title"><p class="stats-eyebrow">Reference · Study workshop</p>
+<h1>Cumulative practice &amp; study routes</h1><p class="stats-lead">Rebuild the course through connected problems with expandable worked solutions.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Attempt a problem before opening its solution; revisit the linked topic when needed.</p></header>
+<section><h2 id="routes">1. Choose a route through the material</h2>
+<p><strong>Full return to the course:</strong> work through Stats I in order, then Stats II. At each page, explain the formal result in your own words, reconstruct one derivation, and attempt the exercise before revealing the solution.</p>
+<p><strong>Probability repair:</strong> revisit <a href="02-conditioning.html">conditioning</a>, <a href="07-continuous.html">CDFs and densities</a>, <a href="10-joint-distributions.html">joint support</a>, and <a href="13-conditional-moments.html">conditional moments</a>. These are common dependencies for later inference.</p>
+<p><strong>Inference review:</strong> begin with <a href="19-normal-sampling.html">normal sampling</a>, then <a href="21-estimation-risk.html">estimator risk</a>, the two confidence-interval modules, <a href="25-likelihood-sufficiency.html">sufficiency</a>, <a href="27-maximum-likelihood.html">MLE</a>, and testing through <a href="31-likelihood-ratio-tests.html">likelihood ratios</a>.</p>
+<p>Use the problems below as connected retrieval practice. The scope is the supplied courses and supplements, rather than every chapter in the textbook. Each regular module also has its own worked exercise.</p></section>
+<section><h2 id="probability">2. Probability and distributions</h2>
+<h3>Problem A: Bayes with a negative observation</h3><p>A class has prevalence .07. A classifier has false-negative probability .10 and false-positive probability .05. Given a negative result, what is the probability the unit is in the class?</p>
+<details data-solution><summary>Reveal solution A</summary><p>With \(D\) the class and \(N\) a negative result, \(P(N)=.10(.07)+.95(.93)=.8905\). Thus \(P(D\mid N)=.007/.8905\approx .00786075\). The denominator includes both genuinely negative and missed-positive units. See <a href="02-conditioning.html">I.2</a>.</p></details>
+<h3>Problem B: normalize before calculating moments</h3><p>A proposed density is \(cx^2\) on \(0&lt;x&lt;4\). Find \(c\), the mean, and variance.</p>
+<details data-solution><summary>Reveal solution B</summary><p>\(1=c(4^3/3)\), so \(c=3/64\). Then \(E(X)=(3/64)(4^4/4)=3\), \(E(X^2)=(3/64)(4^5/5)=48/5\), and variance \(48/5-9=3/5\). The \(3/16\) coefficient appearing in the review sheet integrates to 4, so it cannot be the density on this support. See <a href="07-continuous.html">I.7</a>.</p></details>
+<h3>Problem C: finite-population counting</h3><p>Choose two computers without replacement from ten, three of which are defective. Find the pmf, mean, and variance of the defective count.</p>
+<details data-solution><summary>Reveal solution C</summary><p>\(p(x)=\binom3x\binom7{2-x}/\binom{10}2\), \(x=0,1,2\). Its masses are \(7/15,7/15,1/15\). The mean is \(2(.3)=.6\) and variance \(2(.3)(.7)(8/9)=28/75\). See <a href="03-discrete-expectation.html">I.3</a>.</p></details></section>
+<section><h2 id="dependence">3. Dependence and transformations</h2>
+<h3>Problem D: conditional moments without a marginal pmf</h3><p>Let \(P\sim\operatorname{Beta}(2,2)\) and \(X\mid P\sim\operatorname{Bin}(8,P)\). Find \(E(X)\), \(\operatorname{Var}(X)\), and the covariance of two success indicators sharing the same \(P\).</p>
+<details data-solution><summary>Reveal solution D</summary><p>\(E(P)=1/2\), \(\operatorname{Var}(P)=1/20\). Thus \(E(X)=4\), \(\operatorname{Var}(X)=8(1/4)+8(7)/20=4.8\). Two conditional-independent indicators have marginal covariance \(1/20\). See <a href="14-beta-mixtures.html">II.1</a>.</p></details>
+<h3>Problem E: an extreme becomes a scale estimator</h3><p>For i.i.d. exponential observations with mean \(\theta\), derive the minimum’s law, an unbiased estimator using only that minimum, and its efficiency relative to \(\bar X\).</p>
+<details data-solution><summary>Reveal solution E</summary><p>\(P(X_{(1)}&gt;x)=e^{-nx/\theta}\), so the minimum is exponential with mean \(\theta/n\). Thus \(nX_{(1)}\) is unbiased with variance \(\theta^2\); \(\bar X\) has variance \(\theta^2/n\). Under the course’s ratio convention, the first estimator’s relative efficiency is \(1/n\). See <a href="18-order-statistics.html">II.5</a> and <a href="22-efficiency.html">II.9</a>.</p></details>
+<h3>Problem F: square an asymmetric variable</h3><p>Let \(f_Y(y)=2(y+1)/9\) on \((-1,2)\). Find the pdf of \(U=Y^2\), and explain where it changes form.</p>
+<details data-solution><summary>Reveal solution F</summary><p>For \(0&lt;u&lt;1\), both \(\pm\sqrt u\) are in the support, giving \(2/(9\sqrt u)\). For \(1&lt;u&lt;4\), only \(+\sqrt u\) remains, giving \((1+1/\sqrt u)/9\). Outside \((0,4)\) the density is zero. See <a href="15-cdf-transformations.html">II.2</a>.</p></details></section>
+<section><h2 id="inference">4. Estimation and inference</h2>
+<h3>Problem G: independent engine means</h3><p>Engine A has \(n_A=50,\bar x_A=36,\sigma_A=6\); engine B has \(n_B=75,\bar x_B=42,\sigma_B=8\). Under independent normal sampling, find a 96% interval for \(\mu_B-\mu_A\).</p>
+<details data-solution><summary>Reveal solution G</summary><p>The point estimate is 6 and \(\mathrm{SE}=\sqrt{64/75+36/50}=\sqrt{1.5733333}\approx1.254326\). With \(z_{.98}=2.053749\), the interval is approximately \((3.42393,8.57607)\). The known population SDs determine the z calibration. See <a href="23-mean-intervals.html">II.10</a>.</p></details>
+<h3>Problem H: known-shape gamma model</h3><p>For i.i.d. \(\operatorname{Gamma}(2,b)\), derive a sufficient statistic, the MLE, and a 95% interval for \(b\).</p>
+<details data-solution><summary>Reveal solution H</summary><p>The likelihood factors through \(T=\sum_iX_i\), which is sufficient. Differentiating \(-2n\log b-T/b\) gives \(\hat b=T/(2n)\); the score changes from positive to negative there. The pivot \(2T/b\sim\chi^2_{4n}\) gives interval \([2T/q_{.975}(\chi^2_{4n}),2T/q_{.025}(\chi^2_{4n})]\). See <a href="24-scale-intervals.html">II.11</a>, <a href="25-likelihood-sufficiency.html">II.12</a>, and <a href="27-maximum-likelihood.html">II.14</a>.</p></details>
+<h3>Problem I: compare two unbiased estimators</h3><p>For three i.i.d. exponential observations of mean \(\theta\), compare \(T_1=(X_1+2X_2)/3\) and \(T_2=\bar X\).</p>
+<details data-solution><summary>Reveal solution I</summary><p>Both expectations equal \(\theta\). Their variances are \(5\theta^2/9\) and \(\theta^2/3\). Thus \(\operatorname{eff}(T_1,T_2)=3/5\). The data-only weights and independence make the computation immediate. See <a href="22-efficiency.html">II.9</a>.</p></details></section>
+<section><h2 id="testing">5. Test construction</h2>
+<h3>Problem J: fixed rejection region</h3><p>For \(Y\sim\operatorname{Bin}(20,p)\), reject \(p=.8\) for \(Y\le18\). Calculate Type I error and Type II error at \(p=.6\), and assess whether this is a 5% test.</p>
+<details data-solution><summary>Reveal solution J</summary><p>Type I error is \(P_{.8}(Y\le18)\approx.930825\). Type II error at .6 is \(P_{.6}(Y\ge19)\approx.00052405\). The rule rejects far too often under the null to be a 5% test. High power alone is not evidence of a well-calibrated test. See <a href="28-testing.html">II.15</a>.</p></details>
+<h3>Problem K: derive rather than recognize an LRT</h3><p>For i.i.d. \(N(\mu,\sigma^2)\) observations with known \(\sigma^2\), derive the LRT for \(\mu=\mu_0\) against \(\mu\ne\mu_0\).</p>
+<details data-solution><summary>Reveal solution K</summary><p>Maximize likelihood at \(\bar x\) unrestricted and at \(\mu_0\) under the null. The ratio is \(\exp[-n(\bar x-\mu_0)^2/(2\sigma^2)]\). Thus \(-2\log\Lambda=Z^2\sim\chi^2_1\) exactly under the null. Reject for \(Z^2&gt;q_{1-\alpha}(\chi^2_1)\). See <a href="31-likelihood-ratio-tests.html">II.18</a>.</p></details>
+<h3>Before moving on</h3><p>For each solution, identify the model assumptions, the target, the support, and whether the result is exact or approximate. Then reproduce the reasoning without looking. A correct final formula without those connections is harder to reuse on a changed problem.</p></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>Stats_1_Comp_Review.pdf, PDF pp. 1–21.</li><li>Stats_2_Comp_Review.pdf, PDF pp. 1–15.</li><li>Stats II homework solutions and the scanned Exam 2 and Final; see coverage map.</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="reference.html"><span>Previous</span>Notation, formulas &amp; R</a><a href="sources.html"><span>Next</span>Course coverage &amp; corrections</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

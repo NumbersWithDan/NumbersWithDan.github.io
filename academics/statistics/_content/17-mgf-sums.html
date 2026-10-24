@@ -1,0 +1,18 @@
+<section><h2 id="product">1. Independence converts a sum to a product</h2>
+<div class="result"><p>For mutually independent \(X_1,\ldots,X_n\) whose mgfs are finite near zero,</p><div class="equation">\[M_{\sum_iX_i}(t)=\prod_iM_{X_i}(t),\qquad M_{\sum_i(a_iX_i+b_i)}(t)=e^{t\sum_i b_i}\prod_iM_{X_i}(a_it).\]</div></div>
+<p>Exponentiating a sum gives a product; independence factors its expectation. Use a common neighborhood of zero on which every factor is finite. Pairwise independence alone is insufficient for arbitrary \(n\)-fold factorization.</p>
+<p>For an i.i.d. sample with common mgf \(M_X\), \(M_{\bar X}(t)=[M_X(t/n)]^n\). The \(t/n\) substitution reflects averaging; using \([M_X(t)]^n/n\) does not.</p></section>
+<section><h2 id="families">2. Identify exact sum distributions</h2>
+<p><strong>Poisson:</strong> multiplying \(\exp\{\lambda_i(e^t-1)\}\) gives \(\exp\{(\sum_i\lambda_i)(e^t-1)\}\). Hence independent Poisson counts add with their means.</p>
+<p><strong>Gamma:</strong> if \(X_i\sim\operatorname{Gamma}(a_i,b)\) with a shared scale \(b\), then</p><div class="equation">\[\prod_i(1-bt)^{-a_i}=(1-bt)^{-\sum_i a_i},\quad \sum_iX_i\sim\operatorname{Gamma}\!\left(\sum_i a_i,b\right).\]</div>
+<p>The common scale matters. Gamma variables with different scales do not generally have a gamma sum.</p>
+<p><strong>Normal:</strong> if independent \(X_i\sim N(\mu_i,\sigma_i^2)\), then</p><div class="equation">\[M_{\sum_i a_iX_i}(t)=\exp\!\left[t\sum_i a_i\mu_i+\frac{t^2}2\sum_i a_i^2\sigma_i^2\right].\]</div>
+<p>Uniqueness identifies a normal distribution with precisely those moments. At least one nonzero coefficient gives positive variance when each \(\sigma_i^2>0\).</p></section>
+<section><h2 id="normal-squares">3. Standard normal squares produce chi-square</h2>
+<p>For \(Z\sim N(0,1)\), compute the mgf of \(W=Z^2\) directly:</p><div class="equation">\[M_W(t)=\frac1{\sqrt{2\pi}}\int_{\mathbb R}e^{-(1-2t)z^2/2}\,dz=(1-2t)^{-1/2},\quad t<1/2.\]</div>
+<p>The Gaussian integral converges when \(1-2t>0\). This is the mgf of \(\operatorname{Gamma}(1/2,2)=\chi^2_1\). For independent standard normals \(Z_i\), multiplication yields</p><div class="equation">\[\sum_{i=1}^\nu Z_i^2\sim\chi^2_\nu.\]</div>
+<p>If \(X_i\sim N(\mu_i,\sigma_i^2)\) independently, use \(Z_i=(X_i-\mu_i)/\sigma_i\) before squaring. Replacing true means by an estimated sample mean changes the degrees of freedom, as developed in <a href="19-normal-sampling.html">II.6</a>.</p></section>
+<section><h2 id="scaling">4. Scale the argument to identify a pivot</h2>
+<div class="example"><h3>Example: exponential sum</h3><p>If \(X_i\) are i.i.d. exponential with mean \(\theta\), the sum has mgf \((1-\theta t)^{-n}\). For \(Q=2\sum_iX_i/\theta\), substitute \(2t/\theta\):</p><div class="equation">\[M_Q(t)=(1-\theta(2t/\theta))^{-n}=(1-2t)^{-n}.\]</div><p>Thus \(Q\sim\chi^2_{2n}\). Its distribution no longer contains \(\theta\); this makes it a pivotal quantity for inference.</p></div>
+<p>A recognizable expression must be accompanied by its domain and uniqueness argument. Matching only the first two derivatives would establish moments, not the full law.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>For independent \(X\sim\operatorname{Gamma}(2,3)\), \(Y\sim\operatorname{Gamma}(4,3)\), identify \(X+Y\), \(2(X+Y)/3\), and \((X+Y)/6\).</p><details data-solution><summary>Reveal solution</summary><p>The sum is \(\operatorname{Gamma}(6,3)\). Scaling by \(2/3\) gives \(\operatorname{Gamma}(6,2)=\chi^2_{12}\). Dividing the sum by 6 gives \(\operatorname{Gamma}(6,1/2)\), with mean 3 and variance \(3/2\). Positive scaling multiplies the scale parameter, not the shape.</p></details></section>

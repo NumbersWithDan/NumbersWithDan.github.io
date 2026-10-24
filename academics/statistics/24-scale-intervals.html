@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivots for variance &amp; gamma scale | Statistics | Numbers With Dan</title>
+<meta name="description" content="Invert chi-square inequalities carefully to construct exact scale and variance intervals.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#inversion">Reciprocal pivots reverse endpoint roles</a></li><li><a href="#variance">Exact normal variance and SD intervals</a></li><li><a href="#gamma">Gamma scale and exponential mean intervals</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="24-scale-intervals">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.11</p>
+<h1>Pivots for variance &amp; gamma scale</h1><p class="stats-lead">Invert chi-square inequalities carefully to construct exact scale and variance intervals.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Chi-square distributions, gamma sums, confidence coverage.</p></header>
+<section><h2 id="inversion">1. Reciprocal pivots reverse endpoint roles</h2>
+<p>Let \(Q=A(X)/\theta\) have a known positive continuous distribution, and suppose \(A(X)&gt;0,\theta&gt;0\). Write its lower quantiles as \(q_p\). Then</p><div class="equation">\[P\left(q_{\alpha/2}\le\frac{A(X)}{\theta}\le q_{1-\alpha/2}\right)=1-\alpha.\]</div>
+<p>Solving the left inequality gives an upper bound for \(\theta\); solving the right gives a lower bound:</p><div class="equation">\[\theta\in\left[\frac{A(X)}{q_{1-\alpha/2}},\frac{A(X)}{q_{\alpha/2}}\right].\]</div>
+<div class="pitfall"><p>The larger quantile goes in the lower endpoint’s denominator. Writing the defining probability first prevents the upper-tail/lower-tail notation ambiguity in the original homework sheets.</p></div></section>
+<section><h2 id="variance">2. Exact normal variance and SD intervals</h2>
+<p>For an i.i.d. normal sample with \(n\ge2\), the pivot \(Q=(n-1)S^2/\sigma^2\sim\chi^2_{n-1}\) gives</p><div class="equation">\[\sigma^2\in\left[\frac{(n-1)S^2}{q_{1-\alpha/2}(\chi^2_{n-1})},\frac{(n-1)S^2}{q_{\alpha/2}(\chi^2_{n-1})}\right].\]</div>
+<p>To get an interval for \(\sigma\), take square roots of both endpoints. This preserves coverage because square root is increasing. The interval is asymmetric; no symmetric “estimate ± margin” shortcut generally represents it.</p>
+<div class="example"><h3>Example: variability of laboratory readings</h3><p>For \(9.54,9.61,9.32,9.48,9.70,9.26\), the unrounded sample variance is \(s^2=.02855\), with five degrees of freedom. A 90% variance interval is</p><div class="equation">\[\left[\frac{5s^2}{q_{.95}(\chi^2_5)},\frac{5s^2}{q_{.05}(\chi^2_5)}\right]\approx(.0128946,.1246207).\]</div><p>Its SD interval is approximately \((.113555,.353017)\), in the original measurement units.</p></div>
+<p>Normality matters strongly for variance inference: the exact chi-square pivot does not follow just from finite variance.</p></section>
+<section><h2 id="gamma">3. Gamma scale and exponential mean intervals</h2>
+<p>If \(X_i\) are i.i.d. \(\operatorname{Gamma}(a,b)\), with known shape \(a&gt;0\) and unknown scale \(b&gt;0\), their sum is \(\operatorname{Gamma}(na,b)\). Hence</p><div class="equation">\[Q=\frac{2\sum_iX_i}{b}\sim\chi^2_{2na}.\]</div>
+<p>The exact equal-tail interval is</p><div class="equation">\[b\in\left[\frac{2\sum_iX_i}{q_{1-\alpha/2}(\chi^2_{2na})},\frac{2\sum_iX_i}{q_{\alpha/2}(\chi^2_{2na})}\right].\]</div>
+<p>The known-shape condition is essential; estimating shape and substituting it in the degrees of freedom does not preserve this exact pivot. Exponential sampling is the special case \(a=1,b=\theta\), so the degrees of freedom are \(2n\). For the course’s \(a=2\) example, they are \(4n\).</p>
+<div class="example"><h3>Example: exponential mean</h3><p>With \(n=7\), \(\bar x=4.77\), the numerator is \(2n\bar x=66.78\). The 95% interval is \(66.78/[q_{.975}(\chi^2_{14}),q_{.025}(\chi^2_{14})]\), with division understood endpoint by endpoint, approximately \((2.55676,11.86414)\).</p></div>
+<pre><code>n &lt;- 7
+total &lt;- n * 4.77
+c(2*total/qchisq(.975, 2*n),
+  2*total/qchisq(.025, 2*n))</code></pre></section>
+<section><h2 id="practice">4. Check your understanding</h2><p>A single observation \(Y\sim\operatorname{Gamma}(2,b)\) is observed as \(y\). Derive a 90% interval for \(b\). Why can one observation still give a valid interval?</p><details data-solution><summary>Reveal solution</summary><p>\(2Y/b\sim\chi^2_4\). Using \(q_{.05}=.710723\) and \(q_{.95}=9.487729\), the interval is \([2y/9.487729,2y/.710723]\). Its coverage follows from an exact distributional identity for any sample size; it is simply very wide. A large-sample argument is unnecessary.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>Solution_to_HW_3_Math_502_Summer_24.pdf, PDF pp. 1–4.</li><li>Exam 2 MAth 502.pdf, PDF p. 1, questions 1 and 3.</li><li>Mathematical Statistics with Applications, 7th ed., §§8.5, 8.9, printed pp. 407–410, 434–436 (PDF pp. 432–435, 459–461).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="23-mean-intervals.html"><span>Previous</span>Confidence intervals for means &amp; proportions</a><a href="25-likelihood-sufficiency.html"><span>Next</span>Likelihood &amp; sufficient statistics</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

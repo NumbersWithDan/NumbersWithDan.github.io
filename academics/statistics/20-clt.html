@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The central limit theorem | Statistics | Numbers With Dan</title>
+<meta name="description" content="Approximate sums and averages while distinguishing exact results from asymptotic ones.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#theorem">The central limit theorem standardizes sampling fluctuation</a></li><li><a href="#workflow">A dependable approximation workflow</a></li><li><a href="#limits">“Thirty observations” is not a theorem</a></li><li><a href="#corrections">Lattice and recording corrections</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="20-clt">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.7</p>
+<h1>The central limit theorem</h1><p class="stats-lead">Approximate sums and averages while distinguishing exact results from asymptotic ones.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Random samples and standard errors.</p></header>
+<section><h2 id="theorem">1. The central limit theorem standardizes sampling fluctuation</h2>
+<div class="result"><p>For i.i.d. \(X_i\) with \(E(X_i)=\mu\) and \(0&lt;\operatorname{Var}(X_i)=\sigma^2&lt;\infty\),</p><div class="equation">\[\frac{\sum_{i=1}^nX_i-n\mu}{\sigma\sqrt n}
+=\frac{\bar X_n-\mu}{\sigma/\sqrt n}\ \xrightarrow{d}\ N(0,1).\]</div></div>
+<p>Convergence in distribution means the CDF of the standardized quantity approaches \(\Phi(z)\) for every real \(z\). The theorem concerns the distribution of a sum or average, not the shape of the original observations. It does not state that the unscaled \(\bar X_n\) converges to a standard normal.</p>
+<p>The law of large numbers describes concentration of \(\bar X_n\) near \(\mu\); the CLT describes its fluctuations on the \(1/\sqrt n\) scale. They answer different questions.</p></section>
+<section><h2 id="workflow">2. A dependable approximation workflow</h2>
+<ol><li>Identify the random quantity: a single observation, a sum, or a mean.</li><li>Calculate its mean and standard deviation using the sample assumptions.</li><li>Translate the event, including any measurement rounding.</li><li>Standardize its bounds and use the normal CDF.</li><li>Label the result an approximation unless the model supplies an exact normal law.</li></ol>
+<div class="equation">\[\bar X_n\ \mathrel{\dot\sim}\ N(\mu,\sigma^2/n),\qquad \sum_iX_i\ \mathrel{\dot\sim}\ N(n\mu,n\sigma^2).\]</div>
+<div class="example"><h3>Example: average travel time</h3><p>Independent travel times have mean 28 minutes and standard deviation 5 minutes. For 40 trips, the standard error of the average is \(5/\sqrt{40}\), so</p><div class="equation">\[P(\bar X&gt;30)\approx1-\Phi\left(\frac{30-28}{5/\sqrt{40}}\right)\approx .00570602.\]</div><p>Using 5 instead of \(5/\sqrt{40}\) would answer a single-trip probability, not the sampling question.</p></div>
+<div class="example"><h3>Example: total service time</h3><p>One hundred independent service times have mean 1.5 minutes and variance 1 minute squared. Their sum has mean 150 and standard deviation 10. Completing them within 120 minutes has approximate probability \(\Phi((120-150)/10)=\Phi(-3)\approx .00134990\).</p></div></section>
+<section><h2 id="limits">3. “Thirty observations” is not a theorem</h2>
+<p>The course uses \(n\ge30\) as a practical heuristic. Accuracy depends on skewness, tails, the event’s distance into a tail, and the precision needed. Strong skewness can require much larger samples. Infinite variance violates the classical theorem. Dependence requires a different limit theorem or a correctly modeled covariance structure.</p>
+<p>If the population is normal, the sample mean is exactly normal for every \(n\). If the variance is estimated consistently, replacing \(\sigma\) by \(S\) yields an asymptotic standard-normal result under the stated i.i.d. finite-variance conditions; it does not make a finite-sample t law exact for arbitrary populations.</p></section>
+<section><h2 id="corrections">4. Lattice and recording corrections</h2>
+<p>When a unit-spaced integer count is approximated by a continuous normal variable, an interval of integer values can be represented by boundaries half a unit outside them. For \(P(a\le X\le b)\), use \(a-.5\) and \(b+.5\). Strict inequalities require first identifying the included integers.</p>
+<p>Rounding a <em>recorded mean</em> is a different issue. If the mean is recorded to the nearest tenth, a reported value strictly between 4.1 and 4.4 means reported 4.2 or 4.3; the unrounded mean lies approximately in \([4.15,4.35)\). A mean from discrete observations may itself lie on a lattice, so an exact calculation should respect that attainable grid.</p>
+<div class="pitfall"><p>Continuity corrections apply to the scale of the statistic being approximated. Adding .5 to a sample mean is usually inappropriate when .5 refers to the underlying integer sum.</p></div></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Independent observations have mean 10 and variance 9. Approximate \(P(9.5&lt;\bar X&lt;10.5)\) for \(n=36\), and explain what makes the answer exact or approximate.</p><details data-solution><summary>Reveal solution</summary><p>The standard error is \(3/6=.5\), giving bounds \(-1,1\) after standardization. The probability is approximately \(\Phi(1)-\Phi(-1)=.682689\). It is exact if the observations are normal. Finite mean and variance alone provide the CLT approximation, not exact finite-\(n\) normality.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 2 (1).pdf, PDF pp. 47–52; textbook §7.3.</li><li>Solution_to_HW_2_Math_502_Summer_24.pdf, PDF pp. 1–2.</li><li>Stats_1_Comp_Review.pdf, PDF pp. 14–18.</li><li>Mathematical Statistics with Applications, 7th ed., §§7.3, 7.5, printed pp. 370–377, 378–384 (PDF pp. 395–402, 403–409).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="19-normal-sampling.html"><span>Previous</span>Normal sampling: chi-square, t &amp; F</a><a href="21-estimation-risk.html"><span>Next</span>Estimators, bias &amp; mean squared error</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

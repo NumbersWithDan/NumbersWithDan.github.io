@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independence, covariance &amp; correlation | Statistics | Numbers With Dan</title>
+<meta name="description" content="Distinguish absence of linear association from independence, including the Gaussian exception.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#factorization">Independence concerns the entire joint law</a></li><li><a href="#covariance">Covariance measures linear co-movement</a></li><li><a href="#counterexample">Zero covariance does not establish independence</a></li><li><a href="#gaussian">The jointly normal exception</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="11-dependence">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.11</p>
+<h1>Independence, covariance &amp; correlation</h1><p class="stats-lead">Distinguish absence of linear association from independence, including the Gaussian exception.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Joint and marginal distributions and second moments.</p></header>
+<section><h2 id="factorization">1. Independence concerns the entire joint law</h2>
+<div class="result"><p>\(X\) and \(Y\) are independent if \(P(X\in A,Y\in B)=P(X\in A)P(Y\in B)\) for all measurable sets \(A,B\). Equivalently, their joint CDF factors. In the discrete and density cases:</p><div class="equation">\[p_{X,Y}(x,y)=p_X(x)p_Y(y),\quad\text{or}\quad f_{X,Y}(x,y)=f_X(x)f_Y(y)\ \text{almost everywhere}.\]</div></div>
+<p>To prove independence by density factorization, account for support. An expression such as \(e^{-x}e^{-y}\) factors algebraically, but restricting it to \(0&lt;x&lt;y\) couples the variables. A product on a rectangular support is a useful sufficient setup. Individual zero-density points do not matter; equality of densities is an almost-everywhere statement.</p>
+<p>Functions of separate independent variables remain independent: \(g(X)\) and \(h(Y)\) are independent. If they are integrable, then \(E[g(X)h(Y)]=E[g(X)]E[h(Y)]\), by factoring the joint integral or sum.</p></section>
+<section><h2 id="covariance">2. Covariance measures linear co-movement</h2>
+<div class="equation">\[\operatorname{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]=E(XY)-\mu_X\mu_Y.\]</div>
+<p>Finite second moments guarantee the required product is integrable by Cauchy–Schwarz. Covariance is symmetric and bilinear; \(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\). Adding constants changes no covariance, and multiplying either variable multiplies its covariance by that factor.</p>
+<div class="equation">\[\rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y},\qquad -1\le\rho_{X,Y}\le1,\]</div>
+<p>provided both variances are finite and positive. The bound follows from Cauchy–Schwarz. Correlation is dimensionless; covariance retains the product of the two variables’ units. A correlation of \(1\) or \(-1\) means the centered variables are proportional almost surely.</p></section>
+<section><h2 id="counterexample">3. Zero covariance does not establish independence</h2>
+<p>Independence implies zero covariance when second moments exist. The converse fails.</p>
+<div class="example"><h3>A symmetric nonlinear relationship</h3><p>Let \(X\sim U(-1,1)\) and \(Y=X^2\). Symmetry gives \(E(X)=E(X^3)=0\), so \(\operatorname{Cov}(X,Y)=E(X^3)-E(X)E(X^2)=0\). Yet knowing \(X\) determines \(Y\), so they are dependent.</p><p>A direct event check confirms it: \(\{Y\le1/4\}=\{|X|\le1/2\}\), with probability \(1/2\). Their intersection has probability \(1/2\), rather than the independent product \(1/4\).</p></div>
+<p>Similarly, \(E(XY)=E(X)E(Y)\) only tests one product moment; independence requires factorization for a much larger collection of events or functions.</p></section>
+<section><h2 id="gaussian">4. The jointly normal exception</h2>
+<p>For a nonsingular bivariate normal distribution, put \(z_x=(x-\mu_X)/\sigma_X\), \(z_y=(y-\mu_Y)/\sigma_Y\). Its joint density is</p><div class="equation">\[f(x,y)=\frac{\exp[-(z_x^2-2\rho z_xz_y+z_y^2)/(2(1-\rho^2))]}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}},\qquad |\rho|&lt;1.\]</div>
+<p>Its mean vector is \((\mu_X,\mu_Y)^\mathsf T\) and covariance matrix is</p><div class="equation">\[\Sigma=\begin{pmatrix}\sigma_X^2&amp;\rho\sigma_X\sigma_Y\\\rho\sigma_X\sigma_Y&amp;\sigma_Y^2\end{pmatrix}.\]</div>
+<p>If \(\rho=0\), the density factors into its two normal marginals, proving independence. In the reverse direction, independence forces covariance zero. Thus jointly normal variables are independent exactly when their covariance is zero. Having two normal marginal distributions alone is insufficient: joint normality is the condition.</p>
+<p>At \(|\rho|=1\) the joint law is singular and has no two-dimensional density of this form. The variables lie on a line.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Let \(U=X+Y\) and \(V=X-Y\), where \(X,Y\) are independent with equal finite variances. Are \(U,V\) independent?</p><details data-solution><summary>Reveal solution</summary><p>\(\operatorname{Cov}(U,V)=\operatorname{Var}(X)-\operatorname{Var}(Y)=0\). This proves only that they are uncorrelated. If \(X,Y\) are normal, then \(U,V\) are jointly normal and hence independent. For independent symmetric two-point variables, they are dependent: a nonzero \(U\) forces \(V=0\).</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 4a.pdf, PDF pp. 14–20 and 35–53.</li><li>MATH_501_TAMUC_S24 Week 4b.pdf, PDF pp. 1–29; textbook §§5.4–5.7.</li><li>Mathematical Statistics with Applications, 7th ed., §§5.4, 5.6–5.7, 5.10, printed pp. 247–267, 283–284 (PDF pp. 272–292, 308–309).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="10-joint-distributions.html"><span>Previous</span>Joint, marginal &amp; conditional distributions</a><a href="12-linear-combinations.html"><span>Next</span>Linear combinations &amp; random samples</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

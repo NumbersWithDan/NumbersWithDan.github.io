@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course coverage &amp; corrections | Statistics | Numbers With Dan</title>
+<meta name="description" content="Trace the notebook to the lecture sequence, homework supplements, and corrected source inconsistencies.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Reference</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#scope">What this notebook covers</a></li><li><a href="#stats-one">Stats I coverage</a></li><li><a href="#stats-two">Stats II coverage</a></li><li><a href="#corrections">Corrections and clarifications retained</a></li><li><a href="#boundaries">Deliberate course boundaries</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="sources">
+<header class="stats-title"><p class="stats-eyebrow">Reference · Source map</p>
+<h1>Course coverage &amp; corrections</h1><p class="stats-lead">Trace the notebook to the lecture sequence, homework supplements, and corrected source inconsistencies.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> No prerequisites; use this page to locate the original material.</p></header>
+<section><h2 id="scope">1. What this notebook covers</h2>
+<p>The course is Dr. Nahid Hasan’s MATH 501/502 Mathematical Statistics I–II at Texas A&amp;M University–Commerce. The supplied textbook is Dennis D. Wackerly, William Mendenhall III, and Richard L. Scheaffer, <em>Mathematical Statistics with Applications</em>, seventh edition (2008). The notebook follows the supplied lectures, rather than attempting to replace the entire textbook.</p>
+<p>Primary inputs are all seven PDFs in <code>Stats 1/Notes</code> and all twelve PDFs in <code>Stats 2/Material</code>: six lectures, four homework solutions, and two exams. The two comprehensive review PDFs in the parent Stats directory supply cross-checks and cumulative problem coverage. Personal submitted assignments outside these folders are not reproduced.</p>
+<p>The textbook and original course PDFs remain in the local course folder. This website contains rewritten explanations and reworked mathematics, with source filenames and page locations; it does not distribute those PDFs. Every module has its own source trail.</p></section>
+<section><h2 id="stats-one">2. Stats I coverage</h2>
+<ul>
+<li><strong>Part 1, PDF pp. 2–39:</strong> prerequisite calculus, summation notation, R, sets, probability, conditioning, Bayes, random variables → <a href="01-foundations.html">I.1</a> and <a href="02-conditioning.html">I.2</a>.</li>
+<li><strong>Week 2a, PDF pp. 2–32:</strong> discrete laws, functions and expectation, variance, Bernoulli and binomial → <a href="03-discrete-expectation.html">I.3–I.4</a>.</li>
+<li><strong>Week 2b, PDF pp. 2–39:</strong> moments and mgfs, Poisson process and approximation, geometric variables, Chebyshev → <a href="05-moments-mgf.html">I.5–I.6</a>.</li>
+<li><strong>Week 3a, PDF pp. 1–22:</strong> general CDFs, density models, piecewise integration, expectations and divergent moments → <a href="07-continuous.html">I.7</a>.</li>
+<li><strong>Week 3b, PDF pp. 1–55:</strong> uniform, continuous moments and mgfs, normal model and quantiles, gamma function and gamma family → <a href="05-moments-mgf.html">I.5</a>, <a href="08-uniform-normal.html">I.8–I.9</a>.</li>
+<li><strong>Week 4a, PDF pp. 1–53:</strong> discrete and continuous joint laws, marginals, conditional distributions, covariance and correlation → <a href="10-joint-distributions.html">I.10–I.11</a>.</li>
+<li><strong>Week 4b, PDF pp. 1–50:</strong> independence, bivariate normal example, joint expectations, linear combinations, random samples, conditional moments → <a href="11-dependence.html">I.11–I.13</a>.</li>
+</ul>
+<p>Hypergeometric sampling appears in the homework/review coverage and is developed in I.3. Stats I review material on normal sampling, intervals, and tests is placed with the corresponding Stats II topics to avoid duplicating it.</p></section>
+<section><h2 id="stats-two">3. Stats II coverage</h2>
+<ul>
+<li><strong>Week 1, PDF pp. 3–18:</strong> nested binomial counts, beta functions and distributions, beta-binomial mixtures, independence → <a href="13-conditional-moments.html">I.13</a>, <a href="14-beta-mixtures.html">II.1</a>.</li>
+<li><strong>Week 1, PDF pp. 19–60:</strong> distribution-function, density-transformation, and mgf methods; inverse gamma; sums, products, normal combinations and squares → <a href="15-cdf-transformations.html">II.2–II.4</a>.</li>
+<li><strong>Week 1, PDF pp. 61–82:</strong> minima, maxima, arbitrary ranks, uniform ranks, joint order-statistic densities → <a href="18-order-statistics.html">II.5</a>.</li>
+<li><strong>Week 2, PDF pp. 1–52:</strong> normal sampling, chi-square, t, F, upper/lower quantiles, CLT → <a href="19-normal-sampling.html">II.6–II.7</a>.</li>
+<li><strong>Week 2a, PDF pp. 1–24:</strong> estimands, bias, MSE, sample variance and standard deviation → <a href="21-estimation-risk.html">II.8</a>.</li>
+<li><strong>Week 3a, PDF pp. 1–21:</strong> relative efficiency, likelihood, factorization and sufficiency → <a href="22-efficiency.html">II.9</a>, <a href="25-likelihood-sufficiency.html">II.12</a>.</li>
+<li><strong>Week 4, PDF pp. 1–25:</strong> method of moments, likelihood optimization, boundary cases, restricted mean → <a href="26-method-moments.html">II.13–II.14</a>.</li>
+<li><strong>Week 5, PDF pp. 1–42:</strong> test errors and p-values, known/unknown-variance mean tests, power, Neyman–Pearson, UMP introduction, LRT → <a href="28-testing.html">II.15–II.18</a>.</li>
+<li><strong>Homework 1:</strong> Poisson thinning, asymmetric square transformation, mgf sums, logarithmic transform, extremes → II.1–II.5.</li>
+<li><strong>Homework 2:</strong> rounded-mean probabilities, sum CLT, normal squares, quantiles, variance ratios → II.6–II.7.</li>
+<li><strong>Homework 3:</strong> gamma/exponential pivots, one/two-mean intervals, pooled variance, proportion sample size, normal variance intervals → <a href="23-mean-intervals.html">II.10–II.11</a>. These modules preserve substantial material absent from the lecture PDFs.</li>
+<li><strong>Homework 4:</strong> scanned solution pages on moments, gamma scale MLE/sufficiency, uniform endpoint, tests, Neyman–Pearson and LRT → II.12–II.18.</li>
+<li><strong>Exam 2 and Final:</strong> scanned prompts checked against coverage; connected problems appear in the <a href="review.html">study workshop</a>.</li>
+</ul></section>
+<section><h2 id="corrections">4. Corrections and clarifications retained</h2>
+<ul>
+<li><strong>Quantiles:</strong> lower \(q_p\) is used consistently. The homework alternates tail conventions; every reciprocal-pivot interval is derived from a defining probability.</li>
+<li><strong>Variance of a square:</strong> \(E(Y^4)-[E(Y^2)]^2\), correcting the missing square in the Week 2a display.</li>
+<li><strong>Geometric survival:</strong> surviving two full trials means \(T&gt;2\), not \(T\ge2\); the numerical .9604 example is retained with the correct event.</li>
+<li><strong>Normal sampling example:</strong> the 95th percentile of \(\chi^2_9\) is 16.91898, correcting the 6.9190 transcription in Week 2.</li>
+<li><strong>F quantiles:</strong> reciprocal identities include the reciprocal and swapped degrees of freedom.</li>
+<li><strong>Pool weights:</strong> the two-sample interval uses \(n_2-1=15\), not 16, for the second residual variance; the target is a 99% interval centered at \(-2\).</li>
+<li><strong>Mean-test arithmetic:</strong> \((7.8-8)/(.5/\sqrt{50})=-2.82843\), not \(-5.66\) in the review sheet.</li>
+<li><strong>Density normalization:</strong> a quadratic density on \((0,4)\) needs coefficient \(3/64\), not \(3/16\); corrected moments are mean 3 and variance .6.</li>
+<li><strong>Constrained MLE:</strong> the unrestricted normal likelihood is larger at \(\bar x\) than at zero when \(\bar x&gt;0\), correcting the reversed concluding inequality in Week 4.</li>
+<li><strong>Regularity:</strong> absolute continuity, moment existence, equicorrelation feasibility, open parameter spaces, endpoint density versions, and Wilks’ conditions are made explicit where terse statements in the sources could mislead.</li>
+<li><strong>Textbook typo verified visually:</strong> Theorem 10.2 on printed p. 553 (PDF p. 578) reverses the dimension difference. With \(r\) the full-model dimension and \(r_0\) the null dimension, the correct Wilks degrees of freedom are \(r-r_0\).</li>
+<li><strong>Recalculation from raw data:</strong> the six laboratory readings give \(s^2=.02855\); their 90% variance interval is approximately \((.0128946,.1246207)\). The ten pH readings give \(s\approx .0440328\); using the exam’s rounded \(s=.044\) gives two-sided p-value .00334027.</li>
+</ul></section>
+<section><h2 id="boundaries">5. Deliberate course boundaries</h2>
+<p>General multivariable Jacobian theory is skipped in the lectures; the notes show the taught two-stage sum/product method and label the general determinant idea as an extension. The course introduces UMP without developing the hardest example. General asymptotic efficiency, Rao–Blackwell theory, regression, ANOVA, and later textbook chapters are outside the supplied lecture scope.</p>
+<p>Added derivation details and examples support the same mathematics rather than implying those additional topics were lectured. This is a study resource, not a transcription of every slide or an answer archive for every submitted assignment.</p></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>All files in Stats 1/Notes and Stats 2/Material, plus the two comprehensive-review PDFs at the Stats folder root.</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="review.html"><span>Previous</span>Cumulative practice &amp; study routes</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

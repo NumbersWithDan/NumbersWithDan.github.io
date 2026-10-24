@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order statistics &amp; extremes | Statistics | Numbers With Dan</title>
+<meta name="description" content="Derive the distributions of minima, maxima, medians, and uniform order statistics.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#ordering">Order the values, not the labels</a></li><li><a href="#extremes">Derive minimum and maximum from events</a></li><li><a href="#rank">General ranks come from a binomial count</a></li><li><a href="#uniform">Uniform order statistics are beta</a></li><li><a href="#joint">Joint order statistics and sample range</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="18-order-statistics">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.5</p>
+<h1>Order statistics &amp; extremes</h1><p class="stats-lead">Derive the distributions of minima, maxima, medians, and uniform order statistics.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Independent samples, CDFs, and beta distributions.</p></header>
+<section><h2 id="ordering">1. Order the values, not the labels</h2>
+<p>For \(X_1,\ldots,X_n\), the order statistics satisfy \(X_{(1)}\le\cdots\le X_{(n)}\). Parentheses distinguish rank from observation label. The minimum is \(X_{(1)}\), maximum \(X_{(n)}\), and range \(R=X_{(n)}-X_{(1)}\).</p>
+<p>For odd \(n\), the sample median is \(X_{((n+1)/2)}\); for even \(n\), it is the average of the two middle order statistics. The sample median is random; a population median is a feature of the underlying distribution.</p></section>
+<section><h2 id="extremes">2. Derive minimum and maximum from events</h2>
+<p>Assume an i.i.d. sample from a continuous law with CDF \(F\) and pdf \(f\). The maximum is at most \(x\) precisely when every observation is at most \(x\). The minimum exceeds \(x\) precisely when every observation exceeds \(x\).</p>
+<div class="equation">\[\begin{aligned}F_{X_{(n)}}(x)&amp;=F(x)^n,&amp;f_{X_{(n)}}(x)&amp;=nF(x)^{n-1}f(x),\\F_{X_{(1)}}(x)&amp;=1-[1-F(x)]^n,&amp;f_{X_{(1)}}(x)&amp;=n[1-F(x)]^{n-1}f(x).\end{aligned}\]</div>
+<p>The CDF identities also hold for i.i.d. discrete observations, but the density formulas do not. Discrete extremes require extracting CDF jumps.</p>
+<div class="example"><h3>Reliability: series and parallel systems</h3><p>For independent exponential lifetimes with mean \(b\), a series system of \(n\) components fails at the minimum. Its survival is \(e^{-nx/b}\), so its mean lifetime is \(b/n\). A parallel system that works until the last component fails has maximum CDF \((1-e^{-x/b})^n\), \(x&gt;0\).</p></div></section>
+<section><h2 id="rank">3. General ranks come from a binomial count</h2>
+<p>For fixed \(x\), count observations at or below \(x\): \(N_x=\sum_i\mathbf1_{\{X_i\le x\}}\sim\operatorname{Bin}(n,F(x))\). The event \(X_{(j)}\le x\) occurs exactly when \(N_x\ge j\). Therefore</p><div class="equation">\[F_{X_{(j)}}(x)=\sum_{k=j}^n\binom nkF(x)^k[1-F(x)]^{n-k}.\]</div>
+<p>Differentiation makes adjacent terms cancel, leaving</p><div class="equation">\[f_{X_{(j)}}(x)=\frac{n!}{(j-1)!(n-j)!}F(x)^{j-1}[1-F(x)]^{n-j}f(x).\]</div>
+<p>The factors also admit a local interpretation: \(j-1\) observations are below \(x\), one lies in a short interval at \(x\), and \(n-j\) are above it. The combinatorial coefficient counts assignments of labels.</p></section>
+<section><h2 id="uniform">4. Uniform order statistics are beta</h2>
+<p>For \(X_i\sim U(0,1)\), substitute \(F(x)=x\), \(f(x)=1\):</p><div class="equation">\[X_{(j)}\sim\operatorname{Beta}(j,n+1-j),\quad E(X_{(j)})=\frac j{n+1},\quad \operatorname{Var}(X_{(j)})=\frac{j(n+1-j)}{(n+1)^2(n+2)}.\]</div>
+<p>For \(U(0,\theta)\), multiply the mean by \(\theta\) and variance by \(\theta^2\). In particular, \(E(X_{(n)})=n\theta/(n+1)\); the maximum tends to underestimate the unknown upper endpoint.</p></section>
+<section><h2 id="joint">5. Joint order statistics and sample range</h2>
+<p>For an i.i.d. continuous sample, ties have probability zero. Each ordered arrangement corresponds to \(n!\) label permutations, giving joint density</p><div class="equation">\[f_{(1),\ldots,(n)}(x_1,\ldots,x_n)=n!\prod_{i=1}^nf(x_i),\quad x_1&lt;\cdots&lt;x_n.\]</div>
+<p>For two ranks \(1\le i&lt;j\le n\), split the other observations into those below \(u\), between \(u,v\), and above \(v\). Their counts are \(i-1,j-i-1,n-j\). The joint density is</p>
+<div class="equation">\[\begin{aligned}
+f_{X_{(i)},X_{(j)}}(u,v)&amp;=\frac{n!f(u)f(v)}{(i-1)!(j-i-1)!(n-j)!}\\
+&amp;\quad{}\times F(u)^{i-1}[F(v)-F(u)]^{j-i-1}[1-F(v)]^{n-j},\quad u&lt;v.
+\end{aligned}\]</div>
+<p>For five \(U(0,1)\) observations, the second and fourth ranks have joint density \(120u(v-u)(1-v)\), \(0&lt;u&lt;v&lt;1\). Setting \(i=1,j=n\) gives</p><div class="equation">\[f_{X_{(1)},X_{(n)}}(u,v)=n(n-1)[F(v)-F(u)]^{n-2}f(u)f(v),\quad u&lt;v.\]</div>
+<p>The range density can then be obtained by setting \(v=u+r\) and integrating over admissible \(u\). For \(U(0,1)\),</p><div class="equation">\[f_R(r)=n(n-1)r^{n-2}(1-r),\quad 0&lt;r&lt;1.\]</div>
+<p>The extremes and the other order statistics are generally dependent, even when the original observations were independent.</p></section>
+<section><h2 id="practice">6. Check your understanding</h2><p>For five i.i.d. \(U(0,1)\) observations, find the distribution of the median and \(E(R)\).</p><details data-solution><summary>Reveal solution</summary><p>The median \(X_{(3)}\sim\operatorname{Beta}(3,3)\), with mean \(1/2\) and variance \(1/28\). By linearity, \(E(R)=E(X_{(5)})-E(X_{(1)})=5/6-1/6=2/3\). Independence of the extremes is unnecessary for this mean calculation.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 61–82; textbook §6.7.</li><li>Mathematical Statistics with Applications, 7th ed., §§6.7, printed pp. 333–338 (PDF pp. 358–363).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="17-mgf-sums.html"><span>Previous</span>MGFs of sums &amp; linear combinations</a><a href="19-normal-sampling.html"><span>Next</span>Normal sampling: chi-square, t &amp; F</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimators, bias &amp; mean squared error | Statistics | Numbers With Dan</title>
+<meta name="description" content="Specify the target, derive bias–variance risk, and explain the sample-variance correction.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#target">Specify the model and the target</a></li><li><a href="#risk">Bias and mean squared error are properties under a model</a></li><li><a href="#sample-variance">Why sample variance divides by n minus one</a></li><li><a href="#standard-deviation">An unbiased variance does not imply an unbiased SD</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="21-estimation-risk">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.8</p>
+<h1>Estimators, bias &amp; mean squared error</h1><p class="stats-lead">Specify the target, derive bias–variance risk, and explain the sample-variance correction.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Expectation, variance, normal sampling distributions.</p></header>
+<section><h2 id="target">1. Specify the model and the target</h2>
+<p>A parameter vector \(\theta\in\Theta\) indexes the possible data distributions. The inferential target may be a scalar function \(\eta(\theta)\), such as \(\mu\), \(\sigma\), or \(\mu^2+\sigma^2\) in a normal model. Known constants do not belong among the unknown parameter coordinates.</p>
+<p>A statistic \(T=T(X_1,\ldots,X_n)\) depends only on observable data and known constants. When used to estimate \(\eta(\theta)\), it is an estimator. Before sampling it is random; after data are observed, \(t=T(x_1,\ldots,x_n)\) is its realized estimate. A pivotal quantity may include an unknown parameter, so it need not be a statistic.</p></section>
+<section><h2 id="risk">2. Bias and mean squared error are properties under a model</h2>
+<div class="result"><div class="equation">\[\begin{aligned}B_\theta(T)&amp;=E_\theta(T)-\eta(\theta),\\\operatorname{MSE}_\theta(T)&amp;=E_\theta[(T-\eta(\theta))^2]\\&amp;=\operatorname{Var}_\theta(T)+B_\theta(T)^2.\end{aligned}\]</div></div>
+<p>An estimator is unbiased if the bias is zero for every allowed parameter value. To prove the decomposition, write \(T-\eta=(T-E_\theta T)+(E_\theta T-\eta)\), square, and take expectations. The cross term vanishes because \(E_\theta(T-E_\theta T)=0\).</p>
+<p>Bias measures a systematic average shift, not the error in one realized estimate. An unbiased estimator can vary widely. A biased estimator can have lower MSE if the variance reduction outweighs squared bias.</p></section>
+<section><h2 id="sample-variance">3. Why sample variance divides by n minus one</h2>
+<p>For i.i.d. data with finite variance,</p><div class="equation">\[\sum_i(X_i-\bar X)^2=\sum_iX_i^2-n\bar X^2.\]</div>
+<p>Since \(E(X_i^2)=\mu^2+\sigma^2\) and \(E(\bar X^2)=\mu^2+\sigma^2/n\), taking expectations gives</p><div class="equation">\[E\left[\sum_i(X_i-\bar X)^2\right]=(n-1)\sigma^2.\]</div>
+<p>Therefore \(S^2\) with denominator \(n-1\) is unbiased for \(\sigma^2\). The denominator-\(n\) estimator \(V_n=(n-1)S^2/n\) has expectation \((n-1)\sigma^2/n\) and bias \(-\sigma^2/n\).</p>
+<p>For normal samples, \(\operatorname{Var}(S^2)=2\sigma^4/(n-1)\), obtained by scaling the variance \(2(n-1)\) of the chi-square pivot. Thus its MSE is the same expression. That variance formula generally changes outside normality.</p></section>
+<section><h2 id="standard-deviation">4. An unbiased variance does not imply an unbiased SD</h2>
+<p>For a nondegenerate normal sample with \(n\ge2\), let</p><div class="equation">\[c_4(n)=\sqrt{\frac{2}{n-1}}\frac{\Gamma(n/2)}{\Gamma((n-1)/2)}.\]</div>
+<p>Using \(S=\sigma\sqrt{Q/(n-1)}\) and the gamma half-moment gives \(E(S)=c_4(n)\sigma\). Therefore</p><div class="equation">\[\begin{aligned}B(S)&amp;=(c_4-1)\sigma,\\\operatorname{Var}(S)&amp;=\sigma^2(1-c_4^2),\\\operatorname{MSE}(S)&amp;=2\sigma^2(1-c_4).\end{aligned}\]</div>
+<p>Here \(0&lt;c_4&lt;1\); the sample standard deviation is downward biased. The concavity of square root also gives \(E(\sqrt{S^2})\le\sqrt{E(S^2)}=\sigma\) by Jensen’s inequality, with strict inequality when \(S^2\) is not constant. Outside normality the particular \(c_4\) expression does not apply.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>If \(X_i\) are i.i.d. exponential with mean \(\theta+1\), \(\theta&gt;-1\), propose an unbiased estimator of \(\theta\), and find its MSE.</p><details data-solution><summary>Reveal solution</summary><p>Use \(T=\bar X-1\). Its expectation is \(\theta+1-1=\theta\), so it is unbiased. Since subtracting one changes no variance, \(\operatorname{MSE}(T)=\operatorname{Var}(\bar X)=(\theta+1)^2/n\).</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 2a (1).pdf, PDF pp. 1–24; textbook §§8.1–8.2.</li><li>Mathematical Statistics with Applications, 7th ed., §§8.1–8.3, printed pp. 390–399 (PDF pp. 415–424).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="20-clt.html"><span>Previous</span>The central limit theorem</a><a href="22-efficiency.html"><span>Next</span>Compare estimators by efficiency</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

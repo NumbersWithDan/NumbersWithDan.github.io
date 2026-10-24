@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta models &amp; mixture distributions | Statistics | Numbers With Dan</title>
+<meta name="description" content="Integrate out random parameters to obtain beta-binomial counts and Poisson thinning.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#beta">Beta models live on a bounded scale</a></li><li><a href="#beta-binomial">Integrate out the unobserved probability</a></li><li><a href="#thinning">Poisson thinning uses a different mixture</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="14-beta-mixtures">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.1</p>
+<h1>Beta models &amp; mixture distributions</h1><p class="stats-lead">Integrate out random parameters to obtain beta-binomial counts and Poisson thinning.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Gamma function and conditional moments (I.9, I.13).</p></header>
+<section><h2 id="beta">1. Beta models live on a bounded scale</h2>
+<p>The beta function is \(B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)\), for \(a,b&gt;0\). It also has the integral representation \(B(a,b)=\int_0^1p^{a-1}(1-p)^{b-1}dp\).</p>
+<div class="result"><p>\(P\sim\operatorname{Beta}(a,b)\) has density</p><div class="equation">\[f_P(p)=\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)},\quad 0&lt;p&lt;1,\]</div><div class="equation">\[E(P)=\frac a{a+b},\qquad \operatorname{Var}(P)=\frac{ab}{(a+b)^2(a+b+1)}.\]</div></div>
+<p>For \(r&gt;-a\), \(E(P^r)=B(a+r,b)/B(a,b)\). Setting \(r=1,2\), then using the gamma recurrence, gives the mean and variance.</p>
+<p>Both parameters exceed one for an interior mode \((a-1)/(a+b-2)\); both below one produce a U-shaped density. Equal parameters give symmetry about \(1/2\). \(a=b=1\) gives \(U(0,1)\). A density diverging at an endpoint can still be integrable.</p></section>
+<section><h2 id="beta-binomial">2. Integrate out the unobserved probability</h2>
+<p>Suppose a group has success probability \(P\), with \(X\mid P=p\sim\operatorname{Bin}(n,p)\) and \(P\sim\operatorname{Beta}(a,b)\). Multiplying a conditional mass function by a density yields a mixed discrete–continuous joint law:</p><div class="equation">\[p_{X,P}(x,p)=\binom nx\frac{p^{x+a-1}(1-p)^{n-x+b-1}}{B(a,b)}.\]</div>
+<p>Integrate over \(p\) to obtain the beta-binomial pmf:</p><div class="equation">\[P(X=x)=\binom nx\frac{B(x+a,n-x+b)}{B(a,b)},\quad x=0,\ldots,n.\]</div>
+<p>There is no single fixed probability that can generally replace \(P\) to give this whole distribution. Using the conditional-moment laws,</p><div class="equation">\[E(X)=\frac{na}{a+b},\qquad \operatorname{Var}(X)=\frac{nab(a+b+n)}{(a+b)^2(a+b+1)}.\]</div>
+<p>Relative to a binomial with \(p=a/(a+b)\), the variance is multiplied by \((a+b+n)/(a+b+1)\). For \(n&gt;1\), variation in the group-level rate produces overdispersion.</p>
+<div class="intuition"><p>Trials are independent <em>conditional on</em> their shared \(P\), but dependent after \(P\) is integrated out. For two Bernoulli indicators in the same group, their covariance is \(\operatorname{Var}(P)\), and their correlation is \(1/(a+b+1)\).</p></div></section>
+<section><h2 id="thinning">3. Poisson thinning uses a different mixture</h2>
+<p>Let \(N\sim\operatorname{Pois}(\lambda)\) and \(X\mid N=n\sim\operatorname{Bin}(n,p)\), with fixed \(p\). The count \(N\) is random, not the success probability.</p><div class="equation">\[\begin{aligned}P(X=x)&amp;=\sum_{n=x}^\infty\binom nxp^x(1-p)^{n-x}e^{-\lambda}\frac{\lambda^n}{n!}\\&amp;=\frac{e^{-\lambda}(\lambda p)^x}{x!}\sum_{m=0}^\infty\frac{[\lambda(1-p)]^m}{m!}\\&amp;=e^{-\lambda p}\frac{(\lambda p)^x}{x!}.\end{aligned}\]</div>
+<p>Thus \(X\sim\operatorname{Pois}(\lambda p)\). Its mean and variance both equal \(\lambda p\). The moment calculation confirms this: \(E(X)=pE(N)\), and \(\operatorname{Var}(X)=p(1-p)E(N)+p^2\operatorname{Var}(N)=\lambda p\).</p></section>
+<section><h2 id="practice">4. Check your understanding</h2><p>Suppose \(P\sim\operatorname{Beta}(2,3)\) and \(X\mid P\sim\operatorname{Bin}(10,P)\). Find its mean and variance, and explain why two trials from the same group are dependent marginally.</p><details data-solution><summary>Reveal solution</summary><p>The mean is \(10(2/5)=4\). The variance is \(10(2)(3)(15)/(25\cdot6)=6\), compared with binomial variance \(10(.4)(.6)=2.4\). For two indicators, the covariance is \(E(P^2)-E(P)^2=\operatorname{Var}(P)=.04&gt;0\). Their shared random rate couples their outcomes.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 7–18; textbook §§4.7, 5.11.</li><li>Solution_to_HW_1_Math_502_Summer_24.pdf, PDF pp. 1–4.</li><li>Mathematical Statistics with Applications, 7th ed., §§4.7, 5.11, printed pp. 194–196, 285–289 (PDF pp. 219–221, 310–314).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="13-conditional-moments.html"><span>Previous</span>Conditional expectation &amp; total variance</a><a href="15-cdf-transformations.html"><span>Next</span>Transformations through the CDF</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

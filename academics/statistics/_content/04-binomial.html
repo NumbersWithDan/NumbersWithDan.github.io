@@ -1,0 +1,24 @@
+<section><h2 id="model">1. Decide whether the count is binomial</h2>
+<p>A Bernoulli trial has two outcomes, labeled success and failure. The labels describe what is counted, not whether an outcome is desirable. Let \(B=1\) for success and \(B=0\) otherwise, with \(P(B=1)=p\) and \(q=1-p\).</p>
+<div class="equation">\[p_B(b)=p^bq^{1-b},\quad b\in\{0,1\};\qquad E(B)=p,\quad \operatorname{Var}(B)=pq.\]</div>
+<p>For the variance, use \(B^2=B\), so \(E(B^2)-E(B)^2=p-p^2\).</p>
+<div class="result"><p>A binomial experiment has a <strong>fixed</strong> number \(n\) of independent Bernoulli trials with the <strong>same</strong> success probability \(p\). Then \(X=\sum_{i=1}^nB_i\sim\operatorname{Bin}(n,p)\).</p></div>
+<p>A count stopped at the first success is geometric. A count from sampling a finite population without replacement is hypergeometric. A count with changing success probabilities generally is not binomial. Establish the experiment before selecting the formula.</p></section>
+<section><h2 id="derive">2. Derive the mass function and moments</h2>
+<p>A specific ordered sequence with \(x\) successes and \(n-x\) failures has probability \(p^xq^{n-x}\). There are \(\binom nx\) such sequences, which are disjoint events. Therefore</p>
+<div class="equation">\[P(X=x)=\binom nxp^x(1-p)^{n-x},\quad x=0,\ldots,n.\]</div>
+<p>The binomial theorem gives \(\sum_x\binom nxp^xq^{n-x}=(p+q)^n=1\). Linearity of expectation and independence give</p><div class="equation">\[E(X)=np,\qquad \operatorname{Var}(X)=np(1-p).\]</div>
+<p>Expectation requires no independence in the sum; the variance formula uses the zero covariances between independent trials. If the indicators are correlated, the variance includes their covariance terms.</p></section>
+<section><h2 id="tails">3. Translate tail statements before computing</h2>
+<p>For integer \(k\), “at most \(k\)” means \(X\le k\), “fewer than \(k\)” means \(X\le k-1\), “at least \(k\)” means \(X\ge k\), and “more than \(k\)” means \(X>k\).</p>
+<div class="equation">\[\begin{aligned}P(X\ge k)&=1-F_X(k-1),\\P(X>k)&=1-F_X(k),\\P(a\le X\le b)&=F_X(b)-F_X(a-1).\end{aligned}\]</div>
+<p>The one-unit shift matters because a discrete endpoint carries probability. For real CDF arguments use the largest supported integer not exceeding that argument.</p>
+<pre><code># X ~ Binomial(15, 0.4)
+dbinom(5, size=15, prob=.4)                 # exactly 5
+pbinom(9, 15, .4, lower.tail=FALSE)         # at least 10
+pbinom(8, 15, .4) - pbinom(2, 15, .4)      # 3 through 8</code></pre>
+<div class="example"><h3>Example: at least one failure</h3><p>Five independently inspected components each fail with probability .05. Let \(X\) count failures. The complement “no failures” is easier to calculate:</p><div class="equation">\[P(X\ge1)=1-P(X=0)=1-.95^5\approx .226219.\]</div><p>For an actual sample without replacement from a large shipment, this is an approximation; the hypergeometric formula is exact for a known finite defect count.</p></div></section>
+<section><h2 id="proportion">4. From a count to a proportion</h2>
+<p>The sample proportion is \(\hat p=X/n\), so</p><div class="equation">\[E(\hat p)=p,\qquad \operatorname{Var}(\hat p)=\frac{p(1-p)}n.\]</div>
+<p>This connects the probability model to inference. The parameter \(p\) is fixed but unknown in a basic binomial model; \(\hat p\) varies from sample to sample. Later, a mixture model will instead allow the underlying success probability itself to vary between groups.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Four independent trials have success probability .3. Find \(P(X\ge2)\), \(P(X=2)\), and the standard deviation of \(X/4\).</p><details data-solution><summary>Reveal solution</summary><p>\(P(X=2)=6(.3)^2(.7)^2=.2646\). \(P(X\ge2)=1-[.7^4+4(.3)(.7)^3]=.3483\). The proportion’s standard deviation is \(\sqrt{.3(.7)/4}\approx .22913\). It is not \(\operatorname{SD}(X)/\sqrt4\); dividing \(X\) by four divides its standard deviation by four.</p></details></section>

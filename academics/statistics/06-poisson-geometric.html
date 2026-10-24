@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poisson counts, geometric waits &amp; bounds | Statistics | Numbers With Dan</title>
+<meta name="description" content="Model event arrivals and waiting trials; use Chebyshev when a distribution is unknown.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#poisson">Poisson counts and their scale</a></li><li><a href="#approximation">A rare-event binomial limit</a></li><li><a href="#geometric">Geometric waiting times</a></li><li><a href="#bounds">Chebyshev’s distribution-free bound</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="06-poisson-geometric">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.6</p>
+<h1>Poisson counts, geometric waits &amp; bounds</h1><p class="stats-lead">Model event arrivals and waiting trials; use Chebyshev when a distribution is unknown.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Binomial counts, infinite series, and mgfs.</p></header>
+<section><h2 id="poisson">1. Poisson counts and their scale</h2>
+<p>A Poisson variable counts events over an exposure such as time, area, or distance. Write \(X\sim\operatorname{Pois}(\mu)\), \(\mu&gt;0\), with</p><div class="equation">\[P(X=x)=e^{-\mu}\frac{\mu^x}{x!},\quad x=0,1,\ldots;\qquad E(X)=\operatorname{Var}(X)=\mu.\]</div>
+<p>Normalization follows from \(\sum_{x\ge0}\mu^x/x!=e^\mu\). Shifting the index in the expectation gives \(E(X)=\mu\) and \(E[X(X-1)]=\mu^2\). Since \(X^2=X(X-1)+X\), the variance is \(\mu\).</p>
+<div class="equation">\[M_X(t)=\sum_{x\ge0}e^{tx}e^{-\mu}\frac{\mu^x}{x!}=\exp\{\mu(e^t-1)\},\quad t\in\mathbb R.\]</div>
+<p>In a homogeneous Poisson process, disjoint increments are independent, an interval of length \(h\) has one event with probability \(\lambda h+o(h)\), and two or more events with probability \(o(h)\). These assumptions lead to \(N(t)\sim\operatorname{Pois}(\lambda t)\). The rate \(\lambda\) has units of inverse time; the count mean \(\mu=\lambda t\) does not.</p>
+<div class="example"><h3>Example: adjust exposure before computing</h3><p>A rate of four arrivals per millisecond means an interval of three milliseconds has mean 12. The probability of exactly six arrivals is \(e^{-12}12^6/6!\approx .0254813\), whereas a one-millisecond interval gives .1041956.</p></div>
+<pre><code>dpois(6, lambda=12)
+ppois(5, lambda=12, lower.tail=FALSE) # at least 6</code></pre></section>
+<section><h2 id="approximation">2. A rare-event binomial limit</h2>
+<div class="result"><p>If \(X_n\sim\operatorname{Bin}(n,p_n)\), \(p_n\to0\), and \(np_n\to\mu&gt;0\), then \(X_n\) converges in distribution to \(\operatorname{Pois}(\mu)\).</p></div>
+<p>For fixed integer \(x\), expand the binomial mass: the falling-factorial factor times \(p_n^x\) tends to \(\mu^x\), while \((1-p_n)^n\to e^{-\mu}\). The result is \(e^{-\mu}\mu^x/x!\). This is a limiting argument, not an identity for finite \(n\).</p>
+<p>For \(n=400,p=.005\), \(P(X\le3)=.8575767\) exactly; the Poisson approximation with mean 2 gives .8571235. Small \(p\) and large \(n\) justify considering it, but approximation quality depends on the event and required precision.</p></section>
+<section><h2 id="geometric">3. Geometric waiting times</h2>
+<p>Let \(T\) be the trial number of the first success in independent Bernoulli(\(p\)) trials. For \(q=1-p\),</p><div class="equation">\[\begin{aligned}P(T=k)&amp;=q^{k-1}p,\quad k=1,2,\ldots,\\P(T&gt;m)&amp;=q^m,\quad m=0,1,\ldots,\\E(T)&amp;=\frac1p,\qquad \operatorname{Var}(T)=\frac q{p^2},\\M_T(t)&amp;=\frac{pe^t}{1-qe^t},\quad t&lt;-\log q.\end{aligned}\]</div>
+<p>The mgf is a geometric series with ratio \(qe^t\). The survival formula gives memorylessness: \(P(T&gt;m+k\mid T&gt;m)=q^k=P(T&gt;k)\).</p>
+<div class="pitfall"><p><strong>R uses failures before the first success.</strong> \(W=T-1\) has support \(0,1,\ldots\), mean \(q/p\), and the same variance. Thus \(P(T=k)\) is <code>dgeom(k-1, prob=p)</code>. At failure probability .02 per hour, surviving two full hours means \(T&gt;2\), with probability \(.98^2=.9604\).</p></div></section>
+<section><h2 id="bounds">4. Chebyshev’s distribution-free bound</h2>
+<div class="result"><p>If \(E(X)=\mu\) and \(0&lt;\sigma^2=\operatorname{Var}(X)&lt;\infty\), then for every \(a&gt;0\),</p><div class="equation">\[P(|X-\mu|\ge a)\le\frac{\sigma^2}{a^2},\qquad P(|X-\mu|&lt;k\sigma)\ge1-\frac1{k^2}.\]</div></div>
+<p>Apply the inequality \(P(Z\ge c)\le E(Z)/c\) for nonnegative \(Z\) to \(Z=(X-\mu)^2\). This proves Chebyshev. The bound is valid without a normality assumption, but may be loose; for \(k\le1\) the stated lower bound is uninformative. If variance is zero, \(X=\mu\) almost surely and the tail statement is immediate.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>A variable has mean 11 and variance 9. Give a lower bound for \(P(6&lt;X&lt;16)\), and find \(C\) guaranteeing \(P(|X-11|\ge C)\le.09\).</p><details data-solution><summary>Reveal solution</summary><p>The first interval has radius 5, so the lower bound is \(1-9/25=.64\). For the second, require \(9/C^2\le .09\), giving \(C\ge10\). These are bounds, not exact probabilities.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 2b.pdf, PDF pp. 11–39; textbook §§3.8, 3.5, 3.11.</li><li>Mathematical Statistics with Applications, 7th ed., §§3.5, 3.8, 3.11, printed pp. 114–117, 131–147 (PDF pp. 139–142, 156–172).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="05-moments-mgf.html"><span>Previous</span>Moments &amp; generating functions</a><a href="07-continuous.html"><span>Next</span>CDFs, densities &amp; continuous expectation</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

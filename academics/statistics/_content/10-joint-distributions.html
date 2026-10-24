@@ -1,0 +1,19 @@
+<section><h2 id="joint">1. Start with the joint support</h2>
+<p>A joint law describes which combinations of variables can occur and how probability is distributed over them. A bivariate pmf is \(p_{X,Y}(x,y)=P(X=x,Y=y)\), with nonnegative masses summing to one. A bivariate density is a nonnegative function integrating to one over the plane.</p>
+<div class="equation">\[P((X,Y)\in A)=\iint_A f_{X,Y}(x,y)\,dx\,dy.\]</div>
+<p>The joint CDF is \(F_{X,Y}(x,y)=P(X\le x,Y\le y)\). A rectangle probability comes from four CDF terms:</p><div class="equation">\[P(a<X\le b,c<Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).\]</div>
+<p>These ideas extend to random vectors of any finite dimension, with multiple sums or integrals.</p></section>
+<section><h2 id="marginals">2. Marginalize by removing a coordinate</h2>
+<div class="result"><div class="equation">\[p_X(x)=\sum_y p_{X,Y}(x,y),\qquad f_X(x)=\int_{\mathbb R}f_{X,Y}(x,y)\,dy.\]</div><p>Integrate or sum over the other variable, holding the retained variable fixed.</p></div>
+<p>The limits depend on the support. Sketching the region is often more valuable than beginning with an antiderivative. A triangular support produces coordinate-dependent limits; it cannot be treated as a rectangle.</p>
+<div class="example"><h3>Example: uniform density on a triangle</h3><p>Let \(f_{X,Y}(x,y)=2\) for \(0<x<y<1\). The support has area \(1/2\), so the density is normalized. Vertical and horizontal slices give</p><div class="equation">\[f_X(x)=\int_x^1 2\,dy=2(1-x),\quad f_Y(y)=\int_0^y2\,dx=2y,\qquad 0<x,y<1.\]</div><p>For \(P(X<Y/2)\), the integration region has \(0<y<1\) and \(0<x<y/2\). Its probability is \(\int_0^1\int_0^{y/2}2\,dx\,dy=1/2\).</p></div></section>
+<section><h2 id="conditional">3. A conditional distribution is a normalized slice</h2>
+<div class="equation">\[p_{X\mid Y}(x\mid y)=\frac{p_{X,Y}(x,y)}{p_Y(y)}\quad[p_Y(y)>0],\qquad f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}\quad[f_Y(y)>0].\]</div>
+<p>For the triangle example, \(f_{X\mid Y}(x\mid y)=1/y\) on \(0<x<y\). Thus \(X\mid Y=y\sim U(0,y)\). With \(y=.8\), \(P(X<.2\mid Y=.8)=.2/.8=.25\).</p>
+<p>For continuous \(Y\), the event \(\{Y=y\}\) has probability zero. The conditional-density formula defines a regular conditional law through densities; it is not a direct application of a positive-event ratio \(P(A\cap B)/P(B)\). Values where \(f_Y(y)=0\) need not have a uniquely specified conditional law.</p></section>
+<section><h2 id="expectations">4. Compute functions from the joint law</h2>
+<div class="equation">\[E[g(X,Y)]=\sum_x\sum_y g(x,y)p_{X,Y}(x,y)\quad\text{or}\quad \iint g(x,y)f_{X,Y}(x,y)\,dx\,dy,\]</div>
+<p>provided \(E|g(X,Y)|<\infty\). This includes \(E(XY)\), \(E(X^2+Y^2)\), and moments of marginal variables without first finding their marginal density.</p>
+<p>For the triangle, \(E(X)=1/3\), \(E(Y)=2/3\), and</p><div class="equation">\[E(XY)=\int_0^1\int_0^y2xy\,dx\,dy=\int_0^1y^3dy=\frac14.\]</div>
+<p>Compare that last value with \(E(X)E(Y)=2/9\). Their difference, \(1/36\), is the covariance; it records the positive linear association induced by the shared support.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>In the triangular model, find \(f_{Y\mid X}(y\mid x)\) and \(E(Y\mid X=x)\).</p><details data-solution><summary>Reveal solution</summary><p>For \(0<x<1\), divide the joint density by \(f_X(x)=2(1-x)\). The result is \(1/(1-x)\) on \(x<y<1\): a uniform distribution on \((x,1)\). Its mean is \((x+1)/2\). The conditional support changes with \(x\), an immediate clue that the variables are dependent.</p></details></section>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniform &amp; normal models | Statistics | Numbers With Dan</title>
+<meta name="description" content="Work with interval probabilities, standardization, quantiles, and the normal mgf.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#uniform">Uniform means equal density over an interval</a></li><li><a href="#normal">The normal model and standardization</a></li><li><a href="#quantiles">Solve inverse probability problems</a></li><li><a href="#mgf">Derive the normal mgf by completing a square</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="08-uniform-normal">
+<header class="stats-title"><p class="stats-eyebrow">Stats I · I.8</p>
+<h1>Uniform &amp; normal models</h1><p class="stats-lead">Work with interval probabilities, standardization, quantiles, and the normal mgf.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Continuous distributions and mgfs.</p></header>
+<section><h2 id="uniform">1. Uniform means equal density over an interval</h2>
+<p>For \(a&lt;b\), \(X\sim U(a,b)\) has density \(1/(b-a)\) on \((a,b)\), zero elsewhere. An interval inside the support has probability equal to its length divided by \(b-a\).</p>
+<div class="equation">\[F_X(x)=\begin{cases}0&amp;x&lt;a,\\(x-a)/(b-a)&amp;a\le x&lt;b,\\1&amp;x\ge b,\end{cases}\qquad E(X)=\frac{a+b}{2},\quad \operatorname{Var}(X)=\frac{(b-a)^2}{12}.\]</div>
+<p>Integration gives \(E(X^k)=(b^{k+1}-a^{k+1})/[(k+1)(b-a)]\) for positive integers \(k\). Setting \(k=1,2\) and subtracting the squared mean proves the variance formula. Its mgf is \((e^{bt}-e^{at})/[t(b-a)]\) for \(t\ne0\), with value one at zero.</p>
+<p>In a homogeneous Poisson process, conditional on exactly one arrival in a time interval, that arrival time is uniform over the interval. In a 30-minute interval, the probability it falls in the final five minutes is \(5/30=1/6\).</p></section>
+<section><h2 id="normal">2. The normal model and standardization</h2>
+<div class="result"><p>\(X\sim N(\mu,\sigma^2)\) means \(\mu\in\mathbb R\), \(\sigma&gt;0\), and</p><div class="equation">\[f_X(x)=\frac1{\sigma\sqrt{2\pi}}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right],\quad x\in\mathbb R.\]</div><p>Then \(Z=(X-\mu)/\sigma\sim N(0,1)\). Write its density as \(\phi\) and CDF as \(\Phi\).</p></div>
+<p>The density is symmetric about \(\mu\), with inflection points \(\mu\pm\sigma\). Symmetry gives \(\Phi(-z)=1-\Phi(z)\). Standardization expresses a distance from the mean in standard deviation units; it does not make an arbitrary nonnormal variable normal.</p>
+<div class="equation">\[P(a&lt;X&lt;b)=\Phi\!\left(\frac{b-\mu}{\sigma}\right)-\Phi\!\left(\frac{a-\mu}{\sigma}\right).\]</div>
+<div class="example"><h3>Example: lifetime between two bounds</h3><p>For \(X\sim N(800,40^2)\), the endpoints 778 and 834 standardize to \(-.55\) and .85. Thus \(P(778&lt;X&lt;834)=\Phi(.85)-\Phi(-.55)\approx .511178\).</p></div>
+<pre><code>pnorm(834, mean=800, sd=40) - pnorm(778, 800, 40)
+qnorm(.88, mean=73, sd=6) # upper 12% cutoff: about 80.0499</code></pre>
+<div class="pitfall"><p>In \(N(\mu,\sigma^2)\), the second parameter is variance. R’s <code>sd</code> argument takes standard deviation. For \(N(3,3)\), use <code>sd=sqrt(3)</code>.</p></div></section>
+<section><h2 id="quantiles">3. Solve inverse probability problems</h2>
+<p>If \(P(X&gt;c)=\alpha\), then \(F_X(c)=1-\alpha\), giving \(c=\mu+\sigma\Phi^{-1}(1-\alpha)\). For a central interval symmetric about the mean,</p><div class="equation">\[P(|X-\mu|&lt;c)=1-\alpha\quad\Longrightarrow\quad c=\sigma\Phi^{-1}(1-\alpha/2).\]</div>
+<p>Draw or describe the requested tail before computing. For \(P(a&lt;X&lt;c)=r\), solve \(F_X(c)=r+F_X(a)\); a finite solution requires this sum to be below one.</p></section>
+<section><h2 id="mgf">4. Derive the normal mgf by completing a square</h2>
+<p>Inside \(E(e^{tX})\), rewrite the exponent:</p><div class="equation">\[tx-\frac{(x-\mu)^2}{2\sigma^2}=-\frac{[x-(\mu+\sigma^2t)]^2}{2\sigma^2}+\mu t+\frac{\sigma^2t^2}{2}.\]</div>
+<p>The first term is the exponent of a normal density with shifted mean \(\mu+\sigma^2t\). Its normalized integral is one, so</p><div class="equation">\[M_X(t)=\exp(\mu t+\sigma^2t^2/2),\quad t\in\mathbb R.\]</div>
+<p>Differentiate to obtain \(M'_X(0)=\mu\) and \(M''_X(0)=\mu^2+\sigma^2\). This establishes the claimed mean and variance directly from the density.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>For \(X\sim N(20,4^2)\), find \(c\) so that \(P(|X-20|&lt;c)=.90\). Compare with \(X\sim U(16,24)\).</p><details data-solution><summary>Reveal solution</summary><p>For the normal model, \(c=4\Phi^{-1}(.95)\approx6.57941\). For the uniform model, the central interval has length \(2c\), so \(2c/8=.90\) and \(c=3.6\). Matching centers and an apparent range does not equate distributions.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 3b.pdf, PDF pp. 1–5 and 12–36; textbook §§4.4–4.5.</li><li>Mathematical Statistics with Applications, 7th ed., §§4.4–4.5, 4.9, printed pp. 174–184, 203–205 (PDF pp. 199–209, 228–230).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="07-continuous.html"><span>Previous</span>CDFs, densities &amp; continuous expectation</a><a href="09-gamma-family.html"><span>Next</span>Gamma, exponential &amp; chi-square</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

@@ -1,0 +1,29 @@
+<section aria-labelledby="idea"><h2 id="idea">1. A model starts with outcomes</h2>
+<p>A random experiment produces an outcome that is uncertain before observation. Its <strong>sample space</strong> \(S\) is the set of possible outcomes. An <strong>event</strong> \(A\) is a measurable subset of \(S\). Probability assigns numbers to events; a random variable assigns numbers to outcomes. Keeping these two maps separate prevents many notation problems later.</p>
+<div class="result"><p><strong>Probability space.</strong> Formally, work with \((S,\mathcal F,P)\), where \(\mathcal F\) is a sigma-algebra of events: it contains \(S\) and is closed under complements and countable unions. A probability measure satisfies nonnegativity, \(P(S)=1\), and countable additivity:</p>
+<div class="equation">\[P\!\left(\bigcup_{i=1}^{\infty}A_i\right)=\sum_{i=1}^{\infty}P(A_i)\quad\text{for pairwise disjoint }A_i.\]</div></div>
+<p>The course does not develop measure theory, but this formulation clarifies why infinite unions must be handled with care. A finite set and a countably infinite set are both called countable; an interval of real numbers is uncountable.</p></section>
+<section aria-labelledby="sets"><h2 id="sets">2. Translate words into sets</h2>
+<p>Union \(A\cup B\) means “at least one occurs,” intersection \(A\cap B\) means “both occur,” and complement \(A^c\) means “\(A\) does not occur.” “Or” includes the possibility that both occur. Disjoint events have empty intersection.</p>
+<div class="equation">\[(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.\]</div>
+<p>These De Morgan identities turn “neither” and “not both” into usable events. A partition \(B_1,\ldots,B_k\) consists of disjoint events whose union is \(S\).</p>
+<div class="result"><p><strong>Consequences of the axioms.</strong></p><div class="equation">\[\begin{aligned}P(\varnothing)&=0,&P(A^c)&=1-P(A),\\P(A\cup B)&=P(A)+P(B)-P(A\cap B),\\A\subseteq B&\Longrightarrow P(A)\le P(B).\end{aligned}\]</div></div>
+<p>To prove the union formula, decompose the union into the disjoint pieces \(A\setminus B\), \(B\setminus A\), and \(A\cap B\). Adding \(P(A)+P(B)\) counts the intersection twice, so subtract one copy.</p></section>
+<section aria-labelledby="counting"><h2 id="counting">3. Count only after choosing the experiment</h2>
+<p>If a finite sample space has equally likely outcomes, \(P(A)=|A|/|S|\). Equal likelihood is an assumption about the model, not a consequence of finiteness.</p>
+<ul><li>Ordered choices without replacement: \(n(n-1)\cdots(n-r+1)=n!/(n-r)!\).</li><li>Unordered choices without replacement: \(\binom nr=n!/[r!(n-r)!]\).</li><li>Ordered choices with replacement: \(n^r\).</li></ul>
+<div class="example"><h3>Example: two marked objects</h3><p>Select two objects uniformly without replacement from six, of which two are marked. There are \(\binom62=15\) equally likely unordered selections. Exactly one marked object occurs in \(\binom21\binom41=8\) selections, so its probability is \(8/15\). Using ordered outcomes would give the same answer if both numerator and denominator counted order consistently.</p></div></section>
+<section aria-labelledby="variables"><h2 id="variables">4. Random variables and the calculus toolkit</h2>
+<p>A random variable is a measurable function \(X:S\to\mathbb R\). The event \(\{X\le x\}\) means \(\{\omega\in S:X(\omega)\le x\}\). Uppercase \(X\) denotes the random quantity; lowercase \(x\) denotes a value or an observed realization. A discrete distribution places mass on a countable set; a distribution with a density computes probabilities by integration.</p>
+<p>Three identities will recur in expectation, estimation, and likelihood calculations:</p>
+<div class="equation">\[\sum_i(x_i-\bar x)=0,\qquad \sum_i(x_i-\bar x)^2=\sum_i x_i^2-n\bar x^2,\qquad e^t=\sum_{k=0}^{\infty}\frac{t^k}{k!}.\]</div>
+<p>Remember that \(\sum x_i^2\) and \((\sum x_i)^2\) differ by cross terms. In these notes, \(\log=\ln\) is the natural logarithm.</p>
+<pre><code># R: vectorized arithmetic, not console prompts
+x &lt;- c(-1, 2, 4)
+sum(x^2)             # 21
+sum(x)^2             # 25
+sum((x - mean(x))^2) # 38/3
+log(exp(2))          # 2
+hist(x)</code></pre></section>
+<section aria-labelledby="practice"><h2 id="practice">5. Check your understanding</h2><p>Three fair coin tosses produce \(H\) heads. Let \(X=H-2(3-H)\). Find its support and pmf. Then explain why a subset of a sample space need not have probability equal to its proportion of outcomes.</p>
+<details data-solution><summary>Reveal solution</summary><p>Since \(X=3H-6\), the support is \(\{-6,-3,0,3\}\), with probabilities \(1/8,3/8,3/8,1/8\). The numerical outcomes of \(X\) are not equally likely even though the eight ordered coin-toss outcomes are. Counting the four possible values of \(X\) as equally likely would change the model.</p></details></section>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidence intervals for means &amp; proportions | Statistics | Numbers With Dan</title>
+<meta name="description" content="Invert pivots for one or two means, and plan sample size for a target margin of error.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#coverage">Confidence describes a sampling procedure</a></li><li><a href="#one-mean">One normal population mean</a></li><li><a href="#two-means">Difference of independent means</a></li><li><a href="#planning">Proportions and sample-size planning</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="23-mean-intervals">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.10</p>
+<h1>Confidence intervals for means &amp; proportions</h1><p class="stats-lead">Invert pivots for one or two means, and plan sample size for a target margin of error.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Normal, t, and pooled sampling distributions.</p></header>
+<section><h2 id="coverage">1. Confidence describes a sampling procedure</h2>
+<p>A confidence interval is a random pair \([L(X),U(X)]\) satisfying a coverage statement such as \(P_\theta(L(X)\le\eta(\theta)\le U(X))=1-\alpha\). The probability is over repeated samples at a fixed parameter. After observing data, the reported endpoints are fixed numbers.</p>
+<p>A 95% interval does not mean 95% of observations lie within it, and its frequentist definition does not assign a posterior probability to the parameter. Distinguish a confidence interval for a mean from a prediction interval for a future observation.</p>
+<p>A <strong>pivot</strong> is a function of data and parameters whose sampling distribution contains no unknown parameters. Put a pivot between known quantiles and solve the inequality for the target. This provides a derivation rather than a formula to memorize.</p></section>
+<section><h2 id="one-mean">2. One normal population mean</h2>
+<p>For i.i.d. normal data with <strong>known</strong> \(\sigma\), the pivot \(Z=(\bar X-\mu)/(\sigma/\sqrt n)\) gives</p><div class="equation">\[\mu\in\left[\bar X-z_{1-\alpha/2}\frac{\sigma}{\sqrt n},\ \bar X+z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\right],\qquad z_p=\Phi^{-1}(p).\]</div>
+<p>With <strong>unknown</strong> \(\sigma\), the t pivot instead gives</p><div class="equation">\[\mu\in\left[\bar X-t_{1-\alpha/2,n-1}\frac S{\sqrt n},\ \bar X+t_{1-\alpha/2,n-1}\frac S{\sqrt n}\right].\]</div>
+<p>Here \(t_{p,\nu}\) is a lower quantile. Exact coverage uses normal sampling. For nonnormal data, large-sample versions may be approximate; a small sample by itself does not establish validity.</p>
+<div class="example"><h3>Example: unknown population SD</h3><p>For seven normally modeled volume measurements \(9.8,10.2,10.4,9.8,10.0,10.2,9.6\), \(\bar x=10\) and \(s=\sqrt{.08}\). The 95% interval is \(10\pm t_{.975,6}\sqrt{.08/7}\), approximately \((9.73841,10.26159)\).</p></div></section>
+<section><h2 id="two-means">3. Difference of independent means</h2>
+<p>For independent normal samples with known variances, estimate \(\mu_1-\mu_2\) by \(\bar X_1-\bar X_2\), with standard error \(\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}\). Use the estimate plus or minus the standard-normal critical value times that standard error.</p>
+<p>For unknown but <strong>equal</strong> variances, pool the residual sums of squares:</p><div class="equation">\[S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}.\]</div>
+<div class="equation">\[(\mu_1-\mu_2)\in(\bar X_1-\bar X_2)\ \pm\ t_{1-\alpha/2,n_1+n_2-2}S_p\sqrt{\frac1{n_1}+\frac1{n_2}}.\]</div>
+<p>Independent normal samples and a common variance make this exact. Pooling is inappropriate merely because the sample sizes are similar. For unequal unknown variances, Welch’s approximation is a useful extension, but it is not the pooled method taught in these materials.</p>
+<div class="example"><h3>Example: correct the pooling arithmetic</h3><p>For \(n_1=14,n_2=16\), means 17 and 19, and sample variances 1.5 and 1.8, \(s_p^2=[13(1.5)+15(1.8)]/28=1.660714\). A 99% interval for \(\mu_1-\mu_2\) is \(-2\pm t_{.995,28}\sqrt{1.660714(1/14+1/16)}\approx(-3.30319,-.69681)\). The second variance weight is 15, not 16.</p></div></section>
+<section><h2 id="planning">4. Proportions and sample-size planning</h2>
+<p>For \(X\sim\operatorname{Bin}(n,p)\), \(\hat p=X/n\) is approximately normal when both success and failure counts are sufficiently large. The course’s large-sample Wald interval is \(\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}\). It can have poor coverage near 0 or 1 or with small samples; it is not an exact binomial interval.</p>
+<p>For target margin \(E\), planning with a proposed \(p_0\) gives</p><div class="equation">\[n\ge\frac{z_{1-\alpha/2}^2p_0(1-p_0)}{E^2}.\]</div>
+<p>Round <strong>up</strong> to achieve the requested margin. If no planning value is available, use \(p_0=.5\) to maximize \(p(1-p)\). For a mean with known \(\sigma\), the analogous requirement is \(n\ge(z_{1-\alpha/2}\sigma/E)^2\).</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Plan a 90% proportion interval with margin .04 and \(p_0=.6\). What changes if no credible planning proportion is available?</p><details data-solution><summary>Reveal solution</summary><p>Using \(z_{.95}=1.6448536\), the expression is \(405.8315\), requiring \(n=406\). With \(p_0=.5\) it is \(422.7412\), requiring \(n=423\). These are normal-approximation planning rules; they do not guarantee exact binomial coverage.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>Solution_to_HW_3_Math_502_Summer_24.pdf, PDF pp. 2–4; textbook Chapter 8 interval estimation.</li><li>Stats_1_Comp_Review.pdf, PDF pp. 17–18.</li><li>Exam 2 MAth 502.pdf, PDF p. 1, question 2.</li><li>Mathematical Statistics with Applications, 7th ed., §§8.5–8.8, printed pp. 406–429 (PDF pp. 431–454).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="22-efficiency.html"><span>Previous</span>Compare estimators by efficiency</a><a href="24-scale-intervals.html"><span>Next</span>Pivots for variance &amp; gamma scale</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

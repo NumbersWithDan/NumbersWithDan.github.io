@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notation, formulas &amp; R | Statistics | Numbers With Dan</title>
+<meta name="description" content="A compact guide to model conventions, distribution functions, critical values, and R workflows.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Reference</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#notation">Conventions used throughout</a></li><li><a href="#distribution-functions">R’s four distribution-function prefixes</a></li><li><a href="#moments">Core expectation and variance identities</a></li><li><a href="#model-cards">Distribution formulas to recognize</a></li><li><a href="#workflow">Reusable inference workflow in R</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="reference">
+<header class="stats-title"><p class="stats-eyebrow">Reference · Desk reference</p>
+<h1>Notation, formulas &amp; R</h1><p class="stats-lead">A compact guide to model conventions, distribution functions, critical values, and R workflows.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Use alongside the topic modules; definitions and assumptions are developed there.</p></header>
+<section><h2 id="notation">1. Conventions used throughout</h2>
+<ul><li>\(X_i\): random observations; \(x_i\): realized values. \(\bar X\) is a statistic, \(\bar x\) its estimate after observation.</li><li>\(\theta\): parameter, possibly a vector; \(\eta(\theta)\): the scalar target. \(\hat\eta\): an estimator of that target.</li><li>\(p_X(x)\): discrete probability mass; \(f_X(x)\): continuous density; \(F_X(x)=P(X\le x)\): cumulative distribution.</li><li>\(S^2=\sum_i(X_i-\bar X)^2/(n-1)\); \(V_n=\sum_i(X_i-\bar X)^2/n\). R’s <code>var</code> returns the first.</li><li>\(q_p(D)\): lower quantile, with cumulative probability \(p\) for the continuous laws here. An upper-tail \(\alpha\) critical value is \(q_{1-\alpha}(D)\).</li><li>\(\operatorname{Gamma}(a,b)\): shape \(a\), scale \(b\). Exponential scale is its mean. A rate is the reciprocal of scale.</li><li>\(N(\mu,\sigma^2)\): second argument is variance; R’s normal functions take <code>sd</code>.</li><li>Geometric \(T\): trial number of first success, support \(1,2,\ldots\). R’s <code>geom</code> functions instead use \(T-1\).</li></ul>
+<p>All logarithms are natural. Every distribution formula is zero outside its specified support, unless a full CDF is being displayed. “i.i.d.” means mutually independent and identically distributed.</p></section>
+<section><h2 id="distribution-functions">2. R’s four distribution-function prefixes</h2>
+<p><code>d</code> evaluates a discrete mass or continuous density; <code>p</code> evaluates a CDF; <code>q</code> returns a quantile; <code>r</code> simulates observations. For a density, <code>d</code> does not give an interval probability.</p>
+<pre><code># Discrete models
+dbinom(3, size=10, prob=.2)  # P(X=3)
+pbinom(2, 10, .2, lower.tail=FALSE) # P(X &gt;= 3)
+dhyper(1, m=2, n=5, k=3)    # 1 marked: 2 marked, 5 unmarked, draw 3
+dpois(4, lambda=7)
+dgeom(2, prob=.3)           # first success on trial 3
+
+# Continuous models
+punif(.6, min=0, max=1)
+pnorm(1.96)                # P(Z &lt;= 1.96), not density
+qnorm(.975)
+pgamma(5, shape=2, scale=3)
+pexp(5, rate=1/3)           # mean = 3, not rate = 3
+pbeta(.4, shape1=2, shape2=3)
+
+# Sampling distributions
+qchisq(.975, df=9)
+qt(.975, df=9)
+qf(.95, df1=5, df2=9)</code></pre>
+<p>For integer-valued \(X\), \(P(X\ge k)=1-F(k-1)\). For continuous \(X\), \(P(X\ge c)=1-F(c)\). Prefer <code>lower.tail=FALSE</code> to subtracting a nearly-one CDF for very small upper-tail probabilities.</p></section>
+<section><h2 id="moments">3. Core expectation and variance identities</h2>
+<div class="equation">\[\begin{aligned}E[g(X)]&amp;=\sum_xg(x)p(x)\quad\text{or}\quad\int g(x)f(x)\,dx,\\\operatorname{Var}(X)&amp;=E(X^2)-[E(X)]^2,\\\operatorname{Cov}(X,Y)&amp;=E(XY)-E(X)E(Y),\\\operatorname{Var}(aX+bY)&amp;=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)+2ab\operatorname{Cov}(X,Y),\\E(X)&amp;=E[E(X\mid Y)],\\\operatorname{Var}(X)&amp;=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}[E(X\mid Y)],\\\operatorname{MSE}(T)&amp;=\operatorname{Var}(T)+B(T)^2.\end{aligned}\]</div>
+<p>Use finite absolute first moments for ordinary linear expectation identities and finite second moments for the displayed variance/covariance identities. Independence permits \(E[g(X)h(Y)]=E[g(X)]E[h(Y)]\); zero covariance alone does not.</p></section>
+<section><h2 id="model-cards">4. Distribution formulas to recognize</h2>
+<p><strong>Binomial:</strong> \(p(x)=\binom nxp^x(1-p)^{n-x}\), \(x=0,\ldots,n\); mean \(np\), variance \(np(1-p)\), mgf \((1-p+pe^t)^n\).</p>
+<p><strong>Poisson:</strong> \(p(x)=e^{-\lambda}\lambda^x/x!\), \(x\ge0\) integer; mean and variance \(\lambda\), mgf \(\exp[\lambda(e^t-1)]\).</p>
+<p><strong>Geometric trial count:</strong> \(p(k)=p(1-p)^{k-1}\), \(k\ge1\); mean \(1/p\), variance \((1-p)/p^2\), mgf \(pe^t/[1-(1-p)e^t]\) for \(t&lt;-\log(1-p)\).</p>
+<p><strong>Uniform:</strong> density \(1/(b-a)\) on \((a,b)\); mean \((a+b)/2\), variance \((b-a)^2/12\).</p>
+<p><strong>Normal:</strong> mean \(\mu\), variance \(\sigma^2\), mgf \(\exp(\mu t+\sigma^2t^2/2)\).</p>
+<p><strong>Gamma:</strong> density \(x^{a-1}e^{-x/b}/[\Gamma(a)b^a]\), \(x&gt;0\); mean \(ab\), variance \(ab^2\), mgf \((1-bt)^{-a}\), \(t&lt;1/b\). Exponential is \(a=1\); chi-square is \(a=\nu/2,b=2\).</p>
+<p><strong>Beta:</strong> density \(x^{a-1}(1-x)^{b-1}/B(a,b)\) on \((0,1)\); mean \(a/(a+b)\), variance \(ab/[(a+b)^2(a+b+1)]\).</p>
+<p>See the topic modules for derivations, parameter restrictions, hypergeometric sampling, transformed laws, and moment-existence conditions for t and F.</p></section>
+<section><h2 id="workflow">5. Reusable inference workflow in R</h2>
+<pre><code>x &lt;- c(9.8, 10.2, 10.4, 9.8, 10.0, 10.2, 9.6)
+n &lt;- length(x)
+xbar &lt;- mean(x)
+s &lt;- sd(x)
+alpha &lt;- .05
+
+# Exact mean interval, assuming i.i.d. normal data
+xbar + c(-1, 1)*qt(1-alpha/2, n-1)*s/sqrt(n)
+
+# Exact variance interval under the same assumptions
+c((n-1)*s^2/qchisq(1-alpha/2, n-1),
+  (n-1)*s^2/qchisq(alpha/2, n-1))
+
+# Two-sided one-sample t test against mu0
+mu0 &lt;- 10
+t_obs &lt;- (xbar-mu0)/(s/sqrt(n))
+2*pt(-abs(t_obs), n-1)
+t.test(x, mu=mu0, alternative="two.sided", conf.level=.95)</code></pre>
+<p>Software evaluates the formula you request; it does not establish independence, normality, equal variances, or an appropriate target. Preserve unrounded inputs through the calculation and round only the reported result.</p></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>Cross-references to all 13 lecture PDFs in the course coverage map.</li><li>MATH_501_TAMUC_S24_part 1.pdf, PDF pp. 3–12 (R and notation).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="31-likelihood-ratio-tests.html"><span>Previous</span>Likelihood ratio tests</a><a href="review.html"><span>Next</span>Cumulative practice &amp; study routes</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>

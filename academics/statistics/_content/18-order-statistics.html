@@ -1,0 +1,26 @@
+<section><h2 id="ordering">1. Order the values, not the labels</h2>
+<p>For \(X_1,\ldots,X_n\), the order statistics satisfy \(X_{(1)}\le\cdots\le X_{(n)}\). Parentheses distinguish rank from observation label. The minimum is \(X_{(1)}\), maximum \(X_{(n)}\), and range \(R=X_{(n)}-X_{(1)}\).</p>
+<p>For odd \(n\), the sample median is \(X_{((n+1)/2)}\); for even \(n\), it is the average of the two middle order statistics. The sample median is random; a population median is a feature of the underlying distribution.</p></section>
+<section><h2 id="extremes">2. Derive minimum and maximum from events</h2>
+<p>Assume an i.i.d. sample from a continuous law with CDF \(F\) and pdf \(f\). The maximum is at most \(x\) precisely when every observation is at most \(x\). The minimum exceeds \(x\) precisely when every observation exceeds \(x\).</p>
+<div class="equation">\[\begin{aligned}F_{X_{(n)}}(x)&=F(x)^n,&f_{X_{(n)}}(x)&=nF(x)^{n-1}f(x),\\F_{X_{(1)}}(x)&=1-[1-F(x)]^n,&f_{X_{(1)}}(x)&=n[1-F(x)]^{n-1}f(x).\end{aligned}\]</div>
+<p>The CDF identities also hold for i.i.d. discrete observations, but the density formulas do not. Discrete extremes require extracting CDF jumps.</p>
+<div class="example"><h3>Reliability: series and parallel systems</h3><p>For independent exponential lifetimes with mean \(b\), a series system of \(n\) components fails at the minimum. Its survival is \(e^{-nx/b}\), so its mean lifetime is \(b/n\). A parallel system that works until the last component fails has maximum CDF \((1-e^{-x/b})^n\), \(x>0\).</p></div></section>
+<section><h2 id="rank">3. General ranks come from a binomial count</h2>
+<p>For fixed \(x\), count observations at or below \(x\): \(N_x=\sum_i\mathbf1_{\{X_i\le x\}}\sim\operatorname{Bin}(n,F(x))\). The event \(X_{(j)}\le x\) occurs exactly when \(N_x\ge j\). Therefore</p><div class="equation">\[F_{X_{(j)}}(x)=\sum_{k=j}^n\binom nkF(x)^k[1-F(x)]^{n-k}.\]</div>
+<p>Differentiation makes adjacent terms cancel, leaving</p><div class="equation">\[f_{X_{(j)}}(x)=\frac{n!}{(j-1)!(n-j)!}F(x)^{j-1}[1-F(x)]^{n-j}f(x).\]</div>
+<p>The factors also admit a local interpretation: \(j-1\) observations are below \(x\), one lies in a short interval at \(x\), and \(n-j\) are above it. The combinatorial coefficient counts assignments of labels.</p></section>
+<section><h2 id="uniform">4. Uniform order statistics are beta</h2>
+<p>For \(X_i\sim U(0,1)\), substitute \(F(x)=x\), \(f(x)=1\):</p><div class="equation">\[X_{(j)}\sim\operatorname{Beta}(j,n+1-j),\quad E(X_{(j)})=\frac j{n+1},\quad \operatorname{Var}(X_{(j)})=\frac{j(n+1-j)}{(n+1)^2(n+2)}.\]</div>
+<p>For \(U(0,\theta)\), multiply the mean by \(\theta\) and variance by \(\theta^2\). In particular, \(E(X_{(n)})=n\theta/(n+1)\); the maximum tends to underestimate the unknown upper endpoint.</p></section>
+<section><h2 id="joint">5. Joint order statistics and sample range</h2>
+<p>For an i.i.d. continuous sample, ties have probability zero. Each ordered arrangement corresponds to \(n!\) label permutations, giving joint density</p><div class="equation">\[f_{(1),\ldots,(n)}(x_1,\ldots,x_n)=n!\prod_{i=1}^nf(x_i),\quad x_1<\cdots<x_n.\]</div>
+<p>For two ranks \(1\le i<j\le n\), split the other observations into those below \(u\), between \(u,v\), and above \(v\). Their counts are \(i-1,j-i-1,n-j\). The joint density is</p>
+<div class="equation">\[\begin{aligned}
+f_{X_{(i)},X_{(j)}}(u,v)&=\frac{n!f(u)f(v)}{(i-1)!(j-i-1)!(n-j)!}\\
+&\quad{}\times F(u)^{i-1}[F(v)-F(u)]^{j-i-1}[1-F(v)]^{n-j},\quad u<v.
+\end{aligned}\]</div>
+<p>For five \(U(0,1)\) observations, the second and fourth ranks have joint density \(120u(v-u)(1-v)\), \(0<u<v<1\). Setting \(i=1,j=n\) gives</p><div class="equation">\[f_{X_{(1)},X_{(n)}}(u,v)=n(n-1)[F(v)-F(u)]^{n-2}f(u)f(v),\quad u<v.\]</div>
+<p>The range density can then be obtained by setting \(v=u+r\) and integrating over admissible \(u\). For \(U(0,1)\),</p><div class="equation">\[f_R(r)=n(n-1)r^{n-2}(1-r),\quad 0<r<1.\]</div>
+<p>The extremes and the other order statistics are generally dependent, even when the original observations were independent.</p></section>
+<section><h2 id="practice">6. Check your understanding</h2><p>For five i.i.d. \(U(0,1)\) observations, find the distribution of the median and \(E(R)\).</p><details data-solution><summary>Reveal solution</summary><p>The median \(X_{(3)}\sim\operatorname{Beta}(3,3)\), with mean \(1/2\) and variance \(1/28\). By linearity, \(E(R)=E(X_{(5)})-E(X_{(1)})=5/6-1/6=2/3\). Independence of the extremes is unnecessary for this mean calculation.</p></details></section>

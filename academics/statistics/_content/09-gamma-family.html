@@ -1,0 +1,20 @@
+<section><h2 id="gamma-function">1. The gamma function generalizes factorials</h2>
+<div class="equation">\[\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}\,du,\quad a>0;\qquad \Gamma(a+1)=a\Gamma(a).\]</div>
+<p>Integration by parts proves the recurrence: choose the power as the differentiated factor and the exponential as the integrated factor; the boundary term vanishes for \(a>0\). Since \(\Gamma(1)=1\), \(\Gamma(n)=(n-1)!\) for positive integers. Also \(\Gamma(1/2)=\sqrt\pi\).</p>
+<p>The function \(\Gamma\) is not itself a probability distribution. It supplies normalizing constants for a family of densities.</p></section>
+<section><h2 id="gamma">2. Shape and scale specify the gamma model</h2>
+<div class="result"><p>Throughout this notebook, \(X\sim\operatorname{Gamma}(a,b)\) uses <strong>shape</strong> \(a>0\) and <strong>scale</strong> \(b>0\):</p><div class="equation">\[f_X(x)=\frac{x^{a-1}e^{-x/b}}{\Gamma(a)b^a},\quad x>0.\]</div><div class="equation">\[E(X)=ab,\qquad \operatorname{Var}(X)=ab^2,\qquad M_X(t)=(1-bt)^{-a},\quad t<1/b.\]</div></div>
+<p>To normalize, substitute \(u=x/b\). The integral becomes \(\Gamma(a)/\Gamma(a)\). For real \(r>-a\), the same substitution gives</p><div class="equation">\[E(X^r)=b^r\frac{\Gamma(a+r)}{\Gamma(a)}.\]</div>
+<p>This includes positive and some negative moments. The restriction \(a+r>0\) controls integrability near zero. The mgf derivation combines \(e^{tx}e^{-x/b}=e^{-x(1/b-t)}\) and recognizes another gamma integral; it converges only when \(1/b-t>0\).</p>
+<div class="pitfall"><p>A rate parameter is \(\lambda=1/b\). In rate form the mean is \(a/\lambda\) and variance \(a/\lambda^2\). The exponent tells you the convention: \(e^{-x/b}\) uses scale; \(e^{-\lambda x}\) uses rate. Scale has the units of \(X\); rate has reciprocal units.</p></div>
+<pre><code>pgamma(6, shape=3, scale=2)
+pgamma(6, shape=3, rate=1/2) # same probability</code></pre></section>
+<section><h2 id="exponential">3. Exponential waiting times</h2>
+<p>The exponential model with mean \(b\) is \(\operatorname{Gamma}(1,b)\). It has density \(b^{-1}e^{-x/b}\), CDF \(1-e^{-x/b}\), mean \(b\), and variance \(b^2\), for \(x>0\).</p><div class="equation">\[P(X>s+t\mid X>s)=\frac{e^{-(s+t)/b}}{e^{-s/b}}=e^{-t/b}=P(X>t),\quad s,t\ge0.\]</div>
+<p>This memoryless property makes it suitable for the first arrival time of a homogeneous Poisson process with rate \(1/b\). It is an assumption with substantive consequences: an exponential lifetime does not age in the conditional-survival sense.</p>
+<p>The sum of \(k\) independent exponential waiting times with the same scale \(b\) is gamma with shape \(k\). Thus gamma shapes that are positive integers describe waiting for the \(k\)th Poisson arrival. The gamma density remains defined for noninteger shapes.</p></section>
+<section><h2 id="chi-square">4. Chi-square is a gamma special case</h2>
+<div class="equation">\[W\sim\chi^2_\nu\quad\Longleftrightarrow\quad W\sim\operatorname{Gamma}(\nu/2,2).\]</div>
+<p>Consequently \(E(W)=\nu\), \(\operatorname{Var}(W)=2\nu\), and \(M_W(t)=(1-2t)^{-\nu/2}\). Integer degrees of freedom arise as a sum of \(\nu\) independent squared standard normals. The gamma definition also allows any real \(\nu>0\).</p>
+<p>If \(X\sim\operatorname{Gamma}(a,b)\), then \(2X/b\sim\chi^2_{2a}\). This scaling is the key to exact confidence intervals for gamma scale and exponential means in <a href="24-scale-intervals.html">II.11</a>.</p></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Let \(X\sim\operatorname{Gamma}(3,2)\) in shape–scale form. Compute \(E(X^{-1})\), \(E(X^2)\), and the distribution of \(X\) expressed as a scaled chi-square.</p><details data-solution><summary>Reveal solution</summary><p>\(E(X^{-1})=2^{-1}\Gamma(2)/\Gamma(3)=1/4\). \(E(X^2)=2^2\Gamma(5)/\Gamma(3)=48\). Since \(2X/2=X\), its distribution is \(\chi^2_6\). Its mean 6 and variance 12 agree with both parameterizations.</p></details></section>

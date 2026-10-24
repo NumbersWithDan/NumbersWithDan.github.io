@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests for population means | Statistics | Numbers With Dan</title>
+<meta name="description" content="Carry out z and t tests, choose the correct tail, and connect tests to intervals.">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../../assets/css/stats-notes.css">
+<script src="../../assets/js/theme.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script defer src="../../assets/js/stats-notes.js"></script>
+</head>
+<body class="is-preload stats-notebook">
+<a class="stats-skip" href="#notes-main">Skip to notes</a>
+<div id="page-wrapper">
+<header id="header"><div class="logo container"><div><h1><a id="logo" href="../../index.html">Numbers With Dan</a></h1><p>Mathematical Statistics</p></div></div></header>
+<nav id="nav" aria-label="Main navigation"><ul>
+<li><a href="../../index.html">Home</a></li><li><a href="../../data/index.html">Data</a></li>
+<li class="current"><a href="../index.html">Academics</a><ul>
+<li><a href="../numerical-analysis/index.html">Numerical Analysis</a></li>
+<li><a href="../real-analysis.html">Real Analysis</a></li>
+<li><a href="../statistics.html">Statistics</a></li>
+<li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
+<li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
+</ul></nav>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#statistic">Choose z or t from the model</a></li><li><a href="#tails">Let the alternative choose the tail</a></li><li><a href="#worked">A complete worked test</a></li><li><a href="#two-sample">Compare two independent means</a></li><li><a href="#duality">Intervals and tests express the same pivot</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
+<a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="29-mean-tests">
+<header class="stats-title"><p class="stats-eyebrow">Stats II · II.16</p>
+<h1>Tests for population means</h1><p class="stats-lead">Carry out z and t tests, choose the correct tail, and connect tests to intervals.</p>
+<p class="stats-prereq"><strong>Bring with you:</strong> Hypothesis testing and normal sampling theory.</p></header>
+<section><h2 id="statistic">1. Choose z or t from the model</h2>
+<p>For i.i.d. normal observations and \(H_0:\mu=\mu_0\), use</p><div class="equation">\[Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\quad\text{if }\sigma\text{ is known},\qquad T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}\quad\text{if }\sigma\text{ is unknown}.\]</div>
+<p>The standard error belongs to the sample mean. Use \(\sigma/\sqrt n\) or \(S/\sqrt n\), not the SD of an individual observation. For nonnormal observations, large-sample versions are approximations; replacing \(\sigma\) by \(S\) does not ensure exact finite-sample t calibration.</p></section>
+<section><h2 id="tails">2. Let the alternative choose the tail</h2>
+<p>Let \(G\) be the continuous null CDF of the chosen statistic, and \(w\) its observed value. For normal or t tests:</p>
+<ul><li>\(H_A:\mu&gt;\mu_0\): p-value \(1-G(w)\); reject when \(w&gt;q_{1-\alpha}\).</li><li>\(H_A:\mu&lt;\mu_0\): p-value \(G(w)\); reject when \(w&lt;q_\alpha\).</li><li>\(H_A:\mu\ne\mu_0\): p-value \(2[1-G(|w|)]\); reject when \(|w|&gt;q_{1-\alpha/2}\).</li></ul>
+<p>The two-sided formula uses the symmetry of the normal and t laws. For a composite null such as \(\mu\le\mu_0\) versus \(\mu&gt;\mu_0\), the boundary \(\mu_0\) provides the largest Type I probability for these right-tail normal mean rules.</p>
+<pre><code>t_obs &lt;- (xbar - mu0)/(s/sqrt(n))
+df &lt;- n - 1
+pt(t_obs, df)                       # left-sided
+pt(t_obs, df, lower.tail=FALSE)      # right-sided
+2*pt(-abs(t_obs), df)               # two-sided</code></pre></section>
+<section><h2 id="worked">3. A complete worked test</h2>
+<div class="example"><h3>Testing the pH-meter mean specified in the final</h3><p>The reported summary is \(n=10,\bar x=7.025,s=.044\). Test \(H_0:\mu=7.08\) against \(H_A:\mu\ne7.08\) at \(\alpha=.05\), assuming independent normal readings.</p><div class="equation">\[t=\frac{7.025-7.08}{.044/\sqrt{10}}\approx-3.95285,\quad \nu=9,\quad p=2P(t_9\le-3.95285)\approx .00334027.\]</div><p>Reject the null at 5%. The data provide evidence that the population mean differs from 7.08. Although the problem mentions a neutral substance, its stated null is 7.08; substituting 7.00 would test a different hypothesis.</p><p>The displayed SD is rounded. Calculating the SD from the ten raw readings gives about .0440328 and a slightly different p-value, with the same decision. State which input you use.</p></div></section>
+<section><h2 id="two-sample">4. Compare two independent means</h2>
+<p>With known variances, the z statistic for \(H_0:\mu_1-\mu_2=\Delta_0\) is</p><div class="equation">\[Z=\frac{\bar X_1-\bar X_2-\Delta_0}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}.\]</div>
+<p>For independent normal samples with a common unknown variance, use \(S_p^2=[(n_1-1)S_1^2+(n_2-1)S_2^2]/(n_1+n_2-2)\) and</p><div class="equation">\[T=\frac{\bar X_1-\bar X_2-\Delta_0}{S_p\sqrt{1/n_1+1/n_2}}\sim t_{n_1+n_2-2}\quad\text{under }H_0.\]</div>
+<p>Dependent paired measurements require modeling within-pair differences, rather than applying an independent-sample formula. Unequal unknown population variances require a different calibration, such as Welch’s approximation.</p></section>
+<section><h2 id="duality">5. Intervals and tests express the same pivot</h2>
+<p>The two-sided level-\(\alpha\) z or t test rejects a proposed mean exactly when it lies outside the corresponding \(100(1-\alpha)\%\) confidence interval, up to boundary conventions. The interval collects all null values that would not be rejected by that family of tests.</p>
+<p>Report the estimated effect and uncertainty alongside the decision. Statistical rejection does not itself establish practical importance, causation, or adequate measurement quality.</p></section>
+<section><h2 id="practice">6. Check your understanding</h2><p>A sample with \(n=50,\bar x=7.8\) comes from a normal population with known \(\sigma=.5\). Test \(\mu=8\) against a two-sided alternative at 1%.</p><details data-solution><summary>Reveal solution</summary><p>\(z=(-.2)/(.5/\sqrt{50})=-2.82843\). The two-sided p-value is about .00467773, so reject at 1%. The denominator must be computed before dividing; the \(-5.66\) value appearing in the comprehensive review is an arithmetic error.</p></details></section>
+
+<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Week 5 (1).pdf, PDF pp. 5–27.</li><li>Stats_1_Comp_Review.pdf, PDF pp. 17–18 (pooled two-sample tests).</li><li>Final_MATH_502_Summer_24 (1).pdf, PDF p. 1, question 3.</li><li>Mathematical Statistics with Applications, 7th ed., §§10.3, 10.5, 10.8, printed pp. 496–506, 511–512, 520–529 (PDF pp. 521–531, 536–537, 545–554).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
+<nav class="stats-sequence" aria-label="Module sequence"><a href="28-testing.html"><span>Previous</span>Hypothesis tests, errors &amp; p-values</a><a href="30-power-neyman-pearson.html"><span>Next</span>Power &amp; the Neyman–Pearson lemma</a></nav></article></div></main>
+<footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>
+</div>
+<script src="../../assets/js/jquery.min.js"></script>
+<script src="../../assets/js/jquery.dropotron.min.js"></script>
+<script src="../../assets/js/jquery.scrolly.min.js"></script>
+<script src="../../assets/js/browser.min.js"></script>
+<script src="../../assets/js/breakpoints.min.js"></script>
+<script src="../../assets/js/util.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body></html>
