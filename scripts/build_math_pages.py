@@ -10,6 +10,7 @@ import json
 import hashlib
 from build_fractal_curriculum import write_data
 from render_fractal_topics import render as render_topics
+from render_graduate_library import render as render_library
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / 'assets/data/math-study/legacy-catalog.json').read_text(encoding='utf-8'))
@@ -110,9 +111,13 @@ def page(title, subtitle, body, kind):
     styles = ['assets/css/main.css','assets/css/theme.css','assets/css/math-study.css']
     if not graduate_page:
         styles.append('assets/css/fractal-atlas.css')
+    else:
+        styles.append('assets/css/graduate-library.css')
     head_assets = ''.join(f'<link rel="stylesheet" href="{asset(path)}">' for path in styles)
     head_assets += f'<script src="{asset("assets/js/theme.js")}"></script>'
     head_assets += ''.join(f'<script src="{asset(path)}" defer></script>' for path in ['assets/js/fractal-curriculum.js','assets/js/math-progress.js','assets/js/math-study.js'])
+    if graduate_page:
+        head_assets += f'<script src="{asset("assets/js/graduate-library.js")}" defer></script>'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(subtitle)}"><title>{e(title)} · Numbers With Dan</title>
 <link rel="icon" href="../fractal-roadmap/favicon.ico">{head_assets}</head>
@@ -128,7 +133,7 @@ def main():
     data = write_data()
     lessons = render_topics(data)
     (ROOT / 'fractal-roadmap/index.html').write_text(page('Fractal Research Roadmap', 'A connected journey from undergraduate foundations to research in analysis on fractals.', lessons, 'fractal'), encoding='utf-8')
-    (ROOT / 'academics/graduate-math.html').write_text(page('Graduate Math & Opportunities', 'Explore pure math, useful resources, and research directions at your own pace.', graduate(), 'graduate'), encoding='utf-8')
+    (ROOT / 'academics/graduate-math.html').write_text(page('Graduate Math & Opportunities', 'Explore pure math, useful resources, and research directions at your own pace.', render_library(CATALOG, topic_details, graduate()), 'graduate'), encoding='utf-8')
     print('Built /fractal-roadmap/ and /academics/graduate-math.html')
 
 

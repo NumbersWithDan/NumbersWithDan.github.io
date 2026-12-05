@@ -251,3 +251,7 @@ the study plan without projects, and reopening while retaining notes. Static
 checks require a scoped guide for all 17 topics, assignments for all 75 outcomes,
 no completion controls inside optional projects, and no visible city terminology.
 Rebuild with `python scripts/build_math_pages.py`.
+
+## Graduate reference library
+
+`render_graduate_library.py` organizes all 20 preserved catalogue nodes into ten subject collections and 30 expandable subsections. Edit its `AREAS` for concepts, scoped references, and exploration prompts. `graduate-library.css` and `graduate-library.js` provide the responsive collection cards and accent-insensitive multiword search. Search never changes progress. All 177 original checks, notes, resource anchors, projects, Lean levels, and stage IDs remain available. New open references are linked from their supporting subjects. No graduate topic gates the fractal roadmap.
