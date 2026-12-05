@@ -3,3 +3,4 @@ assets/data/dallas-heat/*predictions.npz
 tmp/stats-sources/
 tmp/stats-print/
 scripts/__pycache__/
+/tmp/math-study-review/

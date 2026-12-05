@@ -1,0 +1,602 @@
+[
+  {
+    "id": "city-trailhead",
+    "name": "Proof and Computation Trailhead",
+    "short": "Trailhead",
+    "region": "Foundations",
+    "stage": 0,
+    "intro": "Diagnose proof, limits, linear algebra, and exact computation through small problems that recur in gasket analysis. Repair only the gaps these tasks expose.",
+    "outcome": "Write a quantified proof and independently verify a finite graph calculation.",
+    "connections": [
+      "city-topology",
+      "city-networks"
+    ],
+    "reading": [
+      {
+        "label": "Book of Proof",
+        "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/",
+        "scope": "Quantifiers, induction, sets, and direct proofs; use selected exercises as repair work."
+      },
+      {
+        "label": "Linear Algebra Done Right",
+        "url": "https://linear.axler.net/",
+        "scope": "Inner products, positive operators, orthogonal projections, and the finite-dimensional spectral theorem."
+      }
+    ],
+    "goals": [
+      {
+        "id": "trailhead-proof",
+        "title": "Prove before generalizing",
+        "concept": "Quantifiers, induction, and counterexamples turn a plausible graph observation into a mathematical claim.",
+        "definition": "A connected finite graph has a path between every pair of vertices. A function constant along each edge is therefore constant on all vertices.",
+        "example": "On the path a–b–c, (u(a)−u(b))²+(u(b)−u(c))²=0 forces both differences to vanish, hence all three values agree. One nonzero difference makes the sum positive.",
+        "task": "Prove the same statement for any connected finite graph with strictly positive edge weights. Give a disconnected counterexample and explain what changes if a weight is zero.",
+        "done": "Your proof identifies why every summand vanishes and explicitly uses a path; both counterexamples include assigned vertex values.",
+        "hint": "A finite sum of nonnegative numbers is zero only when every summand is zero.",
+        "solution": "Each positive weighted square vanishes. Propagate equality along a path. Two disjoint edges may carry constants 0 and 1; a zero-weight bridge permits the same jump.",
+        "effort": "60–90 minutes",
+        "requires": [],
+        "optional": false
+      },
+      {
+        "id": "trailhead-limits",
+        "title": "Control an error uniformly",
+        "concept": "A limit proof needs a bound that works for every point under consideration, not a collection of numerical samples.",
+        "definition": "Uniform convergence means that for each ε>0 there is N such that n≥N implies sup_x |f_n(x)−f(x)|<ε. The index cannot depend on x.",
+        "example": "For f_n(x)=x/n on [0,1], the supremum error from zero is 1/n. Choosing N>1/ε gives one valid index for the entire interval.",
+        "task": "Determine the pointwise limit of x^n on [0,1], prove it is not a uniform limit, and prove uniform convergence to zero on [0,r] for each fixed 0<r<1.",
+        "done": "State the endpoint value separately and provide an explicit error bound on the smaller interval.",
+        "hint": "Choose points approaching 1 when testing the full interval; use r^n on the smaller one.",
+        "solution": "The limit is zero below 1 and one at 1. At x_n=2^(−1/n), the error is 1/2. On [0,r], the supremum is r^n→0.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-proof"
+        ],
+        "optional": false
+      },
+      {
+        "id": "trailhead-linear",
+        "title": "Read a positive graph matrix",
+        "concept": "Kernel, quadratic form, and eigenvectors offer complementary exact checks on a Laplacian computation.",
+        "definition": "For unit conductances, the positive graph matrix L has vertex degree on its diagonal and −1 at adjacent off-diagonal entries. Its quadratic form counts each unordered edge once.",
+        "example": "For a single edge, L=[[1,−1],[−1,1]]. Vectors (1,1) and (1,−1) have eigenvalues 0 and 2, while uᵀLu=(u₁−u₂)².",
+        "task": "Construct L for the path on three vertices. Find all eigenvalues and a nonzero eigenvector for each; verify the quadratic form directly by expansion.",
+        "done": "Check row sums, symmetry, trace, and nonnegative eigenvalues. State the dimension of the kernel and its relation to connectedness.",
+        "hint": "Try a constant vector, an antisymmetric endpoint vector, and a vector whose endpoints agree.",
+        "solution": "The eigenpairs are 0:(1,1,1), 1:(1,0,−1), 3:(1,−2,1). The trace is 4 and uᵀLu=(u₁−u₂)²+(u₂−u₃)².",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-proof"
+        ],
+        "optional": false
+      },
+      {
+        "id": "trailhead-numerics",
+        "title": "Separate evidence from exact checks",
+        "concept": "Residuals diagnose implementation mistakes; exact arithmetic establishes identities that floating-point output only suggests.",
+        "definition": "For Ax=b, the residual is r=Ax−b. A small residual measures equation error, while solution error also depends on the inverse matrix and the chosen norm.",
+        "example": "For A=[[2,−1],[−1,2]] and b=(1,0), x=(2/3,1/3) gives residual zero. The rounded vector (0.67,0.33) instead gives residual (0.01,−0.01).",
+        "task": "Solve the system with rational arithmetic and with decimals. Derive an infinity-norm solution-error bound from the residual and verify it on the rounded vector.",
+        "done": "Report the inverse, both residuals, and a valid bound; do not claim that decimal agreement proves an identity.",
+        "hint": "Use x̃−x=A⁻¹r and the maximum absolute row sum.",
+        "solution": "A⁻¹=(1/3)[[2,1],[1,2]] has infinity norm 1. Thus ||x̃−x||∞≤||r||∞=0.01; the actual error is 1/300.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-linear"
+        ],
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "city-topology",
+    "name": "Metric Spaces and Function Limits",
+    "short": "Topology",
+    "region": "Foundations",
+    "stage": 0,
+    "intro": "Use only the metric topology needed for compact fractals and limits of continuous functions. No algebraic topology or general metrization course is a gate.",
+    "outcome": "Prove compactness and contraction claims, and distinguish convergence in function spaces.",
+    "connections": [
+      "city-measure",
+      "city-gasket"
+    ],
+    "reading": [
+      {
+        "label": "MIT 18.901 archived course",
+        "url": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+        "scope": "Selected metric-space continuity and compactness material only; advanced topology is not a prerequisite."
+      },
+      {
+        "label": "Measure, Integration & Real Analysis",
+        "url": "https://measure.axler.net/",
+        "scope": "Outer measure, integration, Lp spaces, Hilbert spaces, and compact operators; read the sections matching each task."
+      }
+    ],
+    "goals": [
+      {
+        "id": "topology-metric",
+        "title": "Distinguish completeness from closedness",
+        "concept": "Completeness concerns Cauchy sequences inside a metric space; closedness is relative to a specified ambient space.",
+        "definition": "A sequence is Cauchy when eventually every pair of its terms is arbitrarily close. A metric space is complete when each such sequence has a limit in that space.",
+        "example": "The sequence 1/n is Cauchy in (0,1] with Euclidean distance, but its ambient limit 0 is missing. The space is therefore incomplete despite being closed in itself.",
+        "task": "Prove that a closed subset of a complete metric space is complete. Then show that (0,1) with its usual metric is not complete, specifying a Cauchy sequence.",
+        "done": "Include both uses of the hypotheses and identify the ambient space whenever you say closed.",
+        "hint": "First obtain an ambient limit; then use closedness to keep that limit in the subset.",
+        "solution": "An ambient Cauchy sequence converges by completeness; closedness places its limit in the subset. In (0,1), 1/(n+2) tends to the missing endpoint 0.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-limits"
+        ],
+        "optional": false
+      },
+      {
+        "id": "topology-compact",
+        "title": "Extract finite control from compactness",
+        "concept": "Compact metric spaces admit finite approximations at every scale and prevent sequences from escaping without convergent subsequences.",
+        "definition": "Total boundedness means that for every ε>0 finitely many ε-balls cover the space. For metric spaces, completeness together with total boundedness is equivalent to compactness.",
+        "example": "The interval [0,1] has a finite ε-net obtained from a sufficiently fine equally spaced grid. By contrast, distinct integers remain distance at least 1 apart, so no finite 1/3-net covers them.",
+        "task": "Prove that a complete, totally bounded metric space is sequentially compact by recursively selecting subsequences in smaller balls. Explain why completeness alone fails for the integers.",
+        "done": "Display a diagonal subsequence and prove its Cauchy property before taking its limit.",
+        "hint": "At each scale one ball contains infinitely many terms; retain those terms and decrease the radius.",
+        "solution": "Use radii 2^(−k) and nested infinite index sets. Late diagonal terms lie in one ball, hence have distance at most 2^(1−k). Completeness supplies the limit.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "topology-metric"
+        ],
+        "optional": false
+      },
+      {
+        "id": "topology-contraction",
+        "title": "Prove a fixed point with an error bound",
+        "concept": "Contraction iteration connects metric completeness to constructive approximations of self-similar objects.",
+        "definition": "A contraction T on a complete nonempty metric space satisfies d(Tx,Ty)≤q d(x,y) for a fixed 0≤q<1. Its iterates approach a unique fixed point.",
+        "example": "On [0,1], T(x)=(x+1)/2 has fixed point 1. Starting at zero gives x_n=1−2^(−n), so each step halves the remaining error.",
+        "task": "Prove the contraction theorem using the geometric-series bound on successive iterates. Derive d(x_n,x*)≤q^n d(x₁,x₀)/(1−q) and explain why completeness matters.",
+        "done": "Prove existence, the fixed-point identity, uniqueness, and the stated quantitative estimate.",
+        "hint": "Bound distances between two iterates by summing their successive step lengths.",
+        "solution": "The tail is at most q^n d(x₁,x₀)/(1−q), so iterates are Cauchy. Continuity gives Tx*=x*. Two fixed points satisfy d≤qd, forcing equality.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "topology-metric",
+          "trailhead-limits"
+        ],
+        "optional": false
+      },
+      {
+        "id": "topology-functions",
+        "title": "Complete a space of continuous functions",
+        "concept": "Uniform limits preserve continuity, making the supremum norm a natural setting for successive approximations.",
+        "definition": "For compact K, C(K) consists of continuous real functions with ||f||∞=sup_K |f|. A uniformly Cauchy sequence has a continuous uniform limit, so C(K) is complete.",
+        "example": "The functions f_n(x)=Σ from k=0 to n of x^k/2^k on [0,1] have tails bounded by a geometric series. Their uniform limit is 1/(1−x/2).",
+        "task": "Prove completeness of C(K) in the supremum norm. Then show the family x↦x^n on [0,1] is bounded in norm but has no uniformly convergent subsequence.",
+        "done": "Separate pointwise construction of the limit, uniform error control, and continuity; explain why boundedness is insufficient for compactness.",
+        "hint": "Use completeness of the real numbers at each point and a three-term continuity estimate.",
+        "solution": "The Cauchy bound survives taking a pointwise limit. Uniform continuity estimates give continuity. Every subsequence of x^n has the same discontinuous pointwise limit, excluding uniform convergence.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "topology-compact",
+          "trailhead-limits"
+        ],
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "city-measure",
+    "name": "Measures and Integration",
+    "short": "Measure",
+    "region": "Analysis foundations",
+    "stage": 1,
+    "intro": "Build integration on compact spaces, then specialize probability measures to the gasket. Keep almost-everywhere equality distinct from pointwise statements.",
+    "outcome": "Construct and test measures, justify integral limits, and interpret Lp and weak convergence.",
+    "connections": [
+      "city-hilbert",
+      "city-gasket"
+    ],
+    "reading": [
+      {
+        "label": "Measure, Integration & Real Analysis",
+        "url": "https://measure.axler.net/",
+        "scope": "Outer measure, integration, Lp spaces, Hilbert spaces, and compact operators; read the sections matching each task."
+      },
+      {
+        "label": "Cornell Fractals 5 archived course guide",
+        "url": "https://pi.math.cornell.edu/~fractals/5/courses.php",
+        "scope": "Archived guide to analysis on p.c.f. fractals: use its energy, Laplacian, and p.c.f. sequence for orientation, not as an upcoming course or a substitute for proofs."
+      }
+    ],
+    "goals": [
+      {
+        "id": "measure-outer",
+        "title": "Construct a measure from coverings",
+        "concept": "Outer measure provides a covering-based size before measurability selects the sets on which additivity holds.",
+        "definition": "An outer measure is zero on the empty set, monotone, and countably subadditive. Carathéodory measurability requires μ*(T)=μ*(T∩A)+μ*(T\\A) for every test set T.",
+        "example": "Enumerate the rationals in [0,1] as q_j. Cover q_j by an interval of length ε2^(−j), j≥1. The total length is at most ε, so their Lebesgue outer measure is zero.",
+        "task": "Using interval-cover outer measure, prove every countable subset of the line has outer measure zero. Prove directly that any outer-null set satisfies the Carathéodory criterion.",
+        "done": "Your null-set argument works for arbitrary test sets, including those of infinite outer measure.",
+        "hint": "Monotonicity kills the intersection term; subadditivity supplies the other inequality.",
+        "solution": "Countable covers have arbitrarily small total length. If μ*(A)=0, then μ*(T∩A)=0 and μ*(T\\A)≤μ*(T); subadditivity yields the reverse inequality.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-proof"
+        ],
+        "optional": false
+      },
+      {
+        "id": "measure-integration",
+        "title": "Justify passing a limit through an integral",
+        "concept": "Convergence theorems require hypotheses; a shrinking support can hide growing height and preserve total mass.",
+        "definition": "For measurable functions, monotone convergence applies to increasing nonnegative sequences. Dominated convergence applies to almost-everywhere limits bounded in absolute value by one integrable function.",
+        "example": "On [0,1], f_n=n 1_(0,1/n) tends pointwise to zero, but its integral is always 1. Pointwise convergence alone therefore does not permit interchange with integration.",
+        "task": "Compute the integrals and pointwise limits of f_n and g_n=1_(0,1/n). Prove that no single integrable function dominates all f_n almost everywhere.",
+        "done": "State the theorem that applies to g_n and give a contradiction argument for the proposed dominator of f_n.",
+        "hint": "A common almost-everywhere bound would activate dominated convergence; countably many exceptional sets still have null union.",
+        "solution": "For g_n, the constant 1 dominates and the integrals 1/n tend to zero. A common integrable dominator for f_n would force integrals to zero, contradicting their value 1.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "measure-outer",
+          "trailhead-limits"
+        ],
+        "optional": false
+      },
+      {
+        "id": "measure-lp",
+        "title": "Measure the size of a spike",
+        "concept": "Lp norms distinguish different kinds of convergence and treat functions equal almost everywhere as the same vector.",
+        "definition": "For 1≤p<∞, ||f||p=(∫|f|^p dμ)^(1/p), on equivalence classes modulo null sets. The infinity norm is the essential supremum, ignoring null exceptional values.",
+        "example": "For h_n=n^(1/2)1_(0,1/n) on [0,1], ||h_n||₁=n^(−1/2), ||h_n||₂=1, and ||h_n||∞=n^(1/2). One sequence behaves differently in three norms.",
+        "task": "Compute ||n^α 1_(0,1/n)||p for finite p and classify convergence to zero by α. On a probability space prove ||f||₁≤||f||₂ for f in L2.",
+        "done": "Include the threshold case α=1/p and explain why values at one point do not change the finite-p answers.",
+        "hint": "Integrate the constant height over its support; apply Cauchy–Schwarz to |f| and 1.",
+        "solution": "The norm is n^(α−1/p): it vanishes below the threshold, equals 1 at it, and diverges above it. Cauchy–Schwarz gives ∫|f|≤(∫|f|²)^(1/2).",
+        "effort": "60–90 minutes",
+        "requires": [
+          "measure-integration"
+        ],
+        "optional": false
+      },
+      {
+        "id": "measure-weak",
+        "title": "Test measures against continuous functions",
+        "concept": "Weak convergence of probabilities on a compact metric space records averages of continuous observables rather than convergence of every set mass.",
+        "definition": "Write μ_n⇒μ when ∫f dμ_n→∫f dμ for every continuous real f on the compact space. A Dirac measure δ_x integrates f to f(x).",
+        "example": "On [0,1], δ_(1/n)⇒δ_0 by continuity. Nevertheless δ_(1/n)({0})=0 for every n whereas δ_0({0})=1, so singleton masses need not converge.",
+        "task": "Prove that the equally weighted right-endpoint measures μ_n=(1/n)Σ from k=1 to n of δ_(k/n) converge weakly to Lebesgue probability on [0,1]. Give an error bound using uniform continuity.",
+        "done": "Bound the error for an arbitrary continuous test function, rather than checking only polynomials or a plot.",
+        "hint": "Compare f(k/n) with f(x) on the kth partition interval.",
+        "solution": "If ω_f(t)=sup{|f(x)−f(y)|:|x−y|≤t}, the total integral error is at most ω_f(1/n), which tends to zero by compactness and continuity.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "measure-integration",
+          "topology-compact"
+        ],
+        "optional": false
+      },
+      {
+        "id": "measure-selfsimilar",
+        "title": "Construct the equal-weight gasket measure",
+        "concept": "Independent address symbols produce a probability measure whose scaling follows cell weights rather than planar area.",
+        "definition": "Let F_i(x)=(x+q_i)/2 for the three unit-triangle corners. Push the product probability with symbol weights 1/3 through the address map onto SG; this defines its canonical probability μ.",
+        "example": "A length-m address cylinder has probability 3^(−m). Its image is the cell F_w(SG). Shared vertices have zero mass, so this cell also has μ-mass 3^(−m).",
+        "task": "Prove a singleton has zero μ-mass using shrinking cells and bounded address multiplicity. Derive ∫f dμ=(1/3)Σ_i ∫f∘F_i dμ and compute the barycenter for q₀=(0,0), q₁=(1,0), q₂=(1/2,√3/2).",
+        "done": "Explain the overlap issue before asserting cell masses; check total mass and both barycenter coordinates.",
+        "hint": "At each level a point belongs to at most two cells. Solve the affine fixed-point equation for the mean.",
+        "solution": "Singleton mass is at most 2·3^(−m) for every m. Splitting by first symbol gives invariance; the mean b satisfies b=b/2+(q₀+q₁+q₂)/6, hence b=(1/2,√3/6).",
+        "effort": "60–90 minutes",
+        "requires": [
+          "measure-weak",
+          "gasket-addresses"
+        ],
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "city-hilbert",
+    "name": "Hilbert Spaces and Positive Operators",
+    "short": "Hilbert",
+    "region": "Analysis foundations",
+    "stage": 1,
+    "intro": "Move from finite positive matrices to L2 operators with domains. Use real Hilbert spaces throughout; continuum notation is A=−Δ≥0.",
+    "outcome": "Apply projection and representation, and distinguish compact bounded operators from unbounded self-adjoint ones.",
+    "connections": [
+      "city-networks",
+      "city-gasket"
+    ],
+    "reading": [
+      {
+        "label": "Measure, Integration & Real Analysis",
+        "url": "https://measure.axler.net/",
+        "scope": "Outer measure, integration, Lp spaces, Hilbert spaces, and compact operators; read the sections matching each task."
+      },
+      {
+        "label": "Linear Algebra Done Right",
+        "url": "https://linear.axler.net/",
+        "scope": "Inner products, positive operators, orthogonal projections, and the finite-dimensional spectral theorem."
+      },
+      {
+        "label": "Cornell Fractals 5 archived course guide",
+        "url": "https://pi.math.cornell.edu/~fractals/5/courses.php",
+        "scope": "Archived guide to analysis on p.c.f. fractals: use its energy, Laplacian, and p.c.f. sequence for orientation, not as an upcoming course or a substitute for proofs."
+      }
+    ],
+    "goals": [
+      {
+        "id": "hilbert-l2",
+        "title": "Build an inner product from integration",
+        "concept": "L2 geometry is geometry of equivalence classes, so evaluation at a point is generally not a well-defined operation.",
+        "definition": "For real L2(μ), ⟨f,g⟩=∫fg dμ and ||f||₂²=⟨f,f⟩. Cauchy–Schwarz makes the inner product finite; completeness makes this space Hilbert.",
+        "example": "On [0,1], ⟨1,x⟩=1/2, ||1||₂=1, and ||x||₂=1/√3. Thus the cosine of their angle is √3/2, despite their different pointwise shapes.",
+        "task": "Normalize 1 and x, compute their Gram matrix, and find the component of x orthogonal to constants. Explain why changing x at zero leaves every answer unchanged.",
+        "done": "Verify orthogonality by integration and compute the squared norm of the remaining component exactly.",
+        "hint": "Subtract the mean, then expand the square under the integral.",
+        "solution": "The normalized Gram matrix has diagonal 1 and off-diagonal √3/2. The residual x−1/2 has mean zero and squared norm 1/12; a singleton is Lebesgue null.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "measure-lp",
+          "trailhead-linear"
+        ],
+        "optional": false
+      },
+      {
+        "id": "hilbert-projection",
+        "title": "Find a best approximation",
+        "concept": "Orthogonal projection turns minimization of a quadratic error into linear equations and identifies the role of closed subspaces.",
+        "definition": "For a closed linear subspace M of a Hilbert space, each f has a unique nearest vector P_M f, characterized by f−P_M f perpendicular to every vector of M.",
+        "example": "Projecting x onto constants in L2[0,1] gives 1/2. Indeed ∫(x−a)² dx=1/12+(a−1/2)², so the minimum is explicit and unique.",
+        "task": "Project x² onto span{1,x}. Solve the normal equations, compute the squared error, and explain why this subspace is closed.",
+        "done": "Check both residual moments vanish and verify the error is positive; a fitted graph alone is insufficient.",
+        "hint": "Use integrals of x^k equal to 1/(k+1); finite-dimensional subspaces of normed spaces are closed.",
+        "solution": "The equations a+b/2=1/3 and a/2+b/3=1/4 give a=−1/6, b=1. The residual x²−x+1/6 has squared norm 1/180.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "hilbert-l2"
+        ],
+        "optional": false
+      },
+      {
+        "id": "hilbert-riesz",
+        "title": "Represent a bounded functional",
+        "concept": "A bounded linear functional is an inner product against a unique vector; boundedness must be proved before invoking representation.",
+        "definition": "The real Hilbert-space Riesz theorem says every bounded linear functional ℓ has ℓ(f)=⟨f,g⟩ for a unique g, with ||ℓ||=||g||.",
+        "example": "On L2[0,1], ℓ(f)=∫xf(x) dx is represented by g(x)=x. Cauchy–Schwarz gives ||ℓ||≤1/√3; testing f=√3 x gives equality.",
+        "task": "Represent ℓ(f)=∫₀^(1/2) f(x) dx and compute its norm. Then show that evaluation at zero on C[0,1] is unbounded when this space is equipped with the L2 norm.",
+        "done": "Provide a unit-norm extremizer for the integral functional and a continuous spike sequence for evaluation.",
+        "hint": "Use the indicator of the half interval and triangular spikes supported near zero.",
+        "solution": "The representative is 1_[0,1/2], with norm 1/√2; √2 times that indicator attains it. Spikes max(1−nx,0) have value 1 at zero but norm 1/√(3n).",
+        "effort": "60–90 minutes",
+        "requires": [
+          "hilbert-l2"
+        ],
+        "optional": false
+      },
+      {
+        "id": "hilbert-spectral",
+        "title": "Approximate a compact positive operator",
+        "concept": "Finite spectral decompositions suggest infinite expansions, but compactness requires control of the operator-norm tail.",
+        "definition": "A compact self-adjoint positive operator has orthogonal eigenspaces, nonnegative eigenvalues accumulating only at zero, and an eigenvector expansion together with its kernel. Compactness alone does not imply self-adjointness.",
+        "example": "On ℓ2, T(x)_n=x_n/n has eigenvectors e_n and eigenvalues 1/n. Keeping only the first N coordinates gives a finite-rank T_N with ||T−T_N||=1/(N+1).",
+        "task": "Prove this norm identity and compactness of T. Show the identity operator on ℓ2 is bounded and positive but not compact by examining the standard unit vectors.",
+        "done": "Give both upper and lower norm bounds, and identify the sequence obstructing compactness of the identity.",
+        "hint": "Test the tail on e_(N+1); distinct unit vectors remain distance √2 apart.",
+        "solution": "The diagonal tail is bounded by 1/(N+1), attained on e_(N+1). Norm limits of finite-rank operators are compact. The unit-vector images under identity have no convergent subsequence.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "hilbert-projection",
+          "topology-compact"
+        ],
+        "optional": false
+      },
+      {
+        "id": "hilbert-unbounded",
+        "title": "Specify the domain of a positive operator",
+        "concept": "A continuum Laplacian is not determined by a formal expression alone: the domain encodes which vectors and boundary conditions are allowed.",
+        "definition": "For A=−Δ≥0, positivity means ⟨Au,u⟩≥0 on D(A). On ℓ2 use the model (Ax)_n=n²x_n with D(A)={x:Σn⁴|x_n|²<∞}.",
+        "example": "Each e_n belongs to D(A), but ||Ae_n||=n², proving unboundedness. The inverse has diagonal entries 1/n² and is bounded and compact on all of ℓ2.",
+        "task": "Prove D(A) is dense, A is symmetric and positive, and determine the domain of A*. Conclude self-adjointness and compute the norm error of truncating A⁻¹ after N coordinates.",
+        "done": "Distinguish symmetry from self-adjointness; give the adjoint-domain argument rather than inferring it from a diagonal picture.",
+        "hint": "Test the adjoint identity against each e_n to determine its coordinates.",
+        "solution": "Finite sequences give density. An adjoint vector y must have (n²y_n) in ℓ2, exactly D(A). The inverse tail norm is 1/(N+1)²; all quadratic terms are nonnegative.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "hilbert-spectral",
+          "hilbert-riesz"
+        ],
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "city-networks",
+    "name": "Finite Electrical Networks",
+    "short": "Networks",
+    "region": "Discrete bridge",
+    "stage": 1,
+    "intro": "Work with connected finite graphs and positive conductances. Throughout, E(u)=Σ over unordered edges c_xy(u(x)−u(y))²=uᵀLu, with L having degree and −conductance entries.",
+    "outcome": "Compute harmonic extensions, boundary operators, and effective resistance with exact rational checks.",
+    "connections": [
+      "city-gasket",
+      "city-hilbert"
+    ],
+    "reading": [
+      {
+        "label": "Linear Algebra Done Right",
+        "url": "https://linear.axler.net/",
+        "scope": "Inner products, positive operators, orthogonal projections, and the finite-dimensional spectral theorem."
+      },
+      {
+        "label": "Cornell Fractals 5 archived course guide",
+        "url": "https://pi.math.cornell.edu/~fractals/5/courses.php",
+        "scope": "Archived guide to analysis on p.c.f. fractals: use its energy, Laplacian, and p.c.f. sequence for orientation, not as an upcoming course or a substitute for proofs."
+      }
+    ],
+    "goals": [
+      {
+        "id": "network-conductance",
+        "title": "Audit the energy convention",
+        "concept": "Conductance weights a squared voltage drop, and the positive Laplacian converts voltages into net outgoing currents.",
+        "definition": "For c_xy=c_yx>0, (Lu)(x)=Σ_y c_xy(u(x)−u(y)). Weighted degree is Σ_y c_xy. Each unordered edge contributes exactly once to E(u)=uᵀLu.",
+        "example": "On a path a–b–c with conductances 2 and 3 and voltages (1,0,−1), outgoing currents are (2,1,−3). The energy is 2+3=5, also (1,0,−1)·(2,1,−3).",
+        "task": "Write the full matrix, expand its quadratic form for arbitrary voltages, and prove that its kernel consists of constants. Check conservation of total current.",
+        "done": "State explicitly why there is no factor 1/2 in the unordered-edge formula and why symmetry matters.",
+        "hint": "Combine the two endpoint contributions from each edge when expanding uᵀLu.",
+        "solution": "L=[[2,−2,0],[−2,5,−3],[0,−3,3]]. Expansion gives 2(a−b)²+3(b−c)². Row sums vanish, currents sum to zero, and zero energy forces equal values along both edges.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-linear",
+          "trailhead-proof"
+        ],
+        "optional": false
+      },
+      {
+        "id": "network-harmonic",
+        "title": "Minimize with fixed boundary values",
+        "concept": "Harmonic extension is the unique interior voltage configuration with zero net outgoing interior current.",
+        "definition": "Given nonempty boundary B meeting every connected component, fix u on B. Interior harmonicity is L_II u_I=−L_IB u_B; positive definiteness of L_II gives the unique energy minimizer.",
+        "example": "For the conductance-2,3 path with boundary a=1,c=0, the equation 2(b−1)+3b=0 gives b=2/5. Its energy is 2(3/5)²+3(2/5)²=6/5.",
+        "task": "Prove L_II is positive definite using zero boundary extension. Derive the weighted-average identity at an interior vertex and prove the finite maximum principle.",
+        "done": "Check the example by completing the square and explain why a zero-current solution is the minimizer.",
+        "hint": "An interior strict maximum cannot equal a positive weighted average of smaller neighbors; propagate equality if necessary.",
+        "solution": "The energy is 5(b−2/5)²+6/5. Zero energy of a zero-boundary extension forces zero everywhere. Harmonic values are conductance-weighted neighbor averages, so maxima propagate to the boundary.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "network-conductance"
+        ],
+        "optional": false
+      },
+      {
+        "id": "network-schur",
+        "title": "Eliminate interior vertices exactly",
+        "concept": "A Schur complement retains boundary currents and minimized energy while removing interior unknowns.",
+        "definition": "Partition L into boundary and interior blocks. The boundary matrix is Λ=L_BB−L_BI L_II⁻¹L_IB. For prescribed boundary v, the minimized energy is vᵀΛv and outgoing boundary currents are Λv.",
+        "example": "Eliminating the midpoint of the conductance-2,3 path gives Λ=(6/5)[[1,−1],[−1,1]]. The series path therefore behaves like one edge of conductance 6/5.",
+        "task": "Derive the block formula by substituting the harmonic solution. Then eliminate the center of a three-leaf unit-conductance star and identify every effective boundary edge weight.",
+        "done": "Check symmetry, zero row sums, nonnegative energy, and agreement with a direct energy calculation for boundary values (1,0,0).",
+        "hint": "For the star, L_II=[3] and each boundary-to-center entry is −1.",
+        "solution": "The star gives Λ=I−J/3, where J is the all-ones matrix. Each boundary pair has conductance 1/3. Center value 1/3 gives energy 2/3, matching vᵀΛv.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "network-harmonic"
+        ],
+        "optional": false
+      },
+      {
+        "id": "network-resistance",
+        "title": "Compute an effective resistance",
+        "concept": "Resistance compares voltage difference to current, or equivalently to the least energy needed for a unit voltage difference.",
+        "definition": "For terminals a,b, effective conductance is min{E(u):u(a)=1,u(b)=0}. Effective resistance is its reciprocal. All other vertices are harmonic at the minimizing potential.",
+        "example": "In a unit-conductance triangle with voltages a=1,b=0, the third voltage is 1/2. Energy is 1+1/4+1/4=3/2, giving resistance 2/3, consistent with a direct edge parallel to two series edges.",
+        "task": "Prove |u(a)−u(b)|²≤R_ab E(u) for every voltage assignment, and show the constant is sharp. Recompute resistance for a unit-conductance path with two edges.",
+        "done": "Check both examples using terminal current, and specify what happens when the voltage difference is zero.",
+        "hint": "Normalize any nonzero terminal difference to one and use the defining minimum.",
+        "solution": "Normalization gives E(u)≥(u(a)−u(b))²/R_ab; harmonic unit-voltage potentials attain equality. The path has midpoint 1/2, energy 1/2, current 1/2, and resistance 2.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "network-schur"
+        ],
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "city-gasket",
+    "name": "The Sierpiński Gasket as a Space",
+    "short": "Gasket",
+    "region": "Fractal bridge",
+    "stage": 1,
+    "intro": "Construct SG from three half-size similarities and compatible finite graphs. Establish addresses, finite ramification, and canonical mass before later energy renormalization.",
+    "outcome": "Generate exact gasket graphs, explain p.c.f. boundary data, and approximate canonical integrals.",
+    "connections": [
+      "city-networks",
+      "city-measure",
+      "city-hilbert"
+    ],
+    "reading": [
+      {
+        "label": "Cornell Fractals 5 archived course guide",
+        "url": "https://pi.math.cornell.edu/~fractals/5/courses.php",
+        "scope": "Archived guide to analysis on p.c.f. fractals: use its energy, Laplacian, and p.c.f. sequence for orientation, not as an upcoming course or a substitute for proofs."
+      },
+      {
+        "label": "MIT 18.901 archived course",
+        "url": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+        "scope": "Selected metric-space continuity and compactness material only; advanced topology is not a prerequisite."
+      },
+      {
+        "label": "Measure, Integration & Real Analysis",
+        "url": "https://measure.axler.net/",
+        "scope": "Outer measure, integration, Lp spaces, Hilbert spaces, and compact operators; read the sections matching each task."
+      }
+    ],
+    "goals": [
+      {
+        "id": "gasket-graphs",
+        "title": "Construct compatible gasket graphs",
+        "concept": "The gasket graph records the three edges of each retained cell, identifying vertices that occupy the same geometric position.",
+        "definition": "Let V₀={q₀,q₁,q₂}, F_i(x)=(x+q_i)/2, and V_m=∪ over words |w|=m of F_w(V₀). Join each pair of distinct corners in every level-m cell with unit conductance.",
+        "example": "At level one there are three old corners and three edge midpoints, giving six vertices and nine unordered edges. Boundary corners have degree two and each midpoint has degree four.",
+        "task": "Generate levels zero through three using exact barycentric coordinates. Prove |V_m|=(3^(m+1)+3)/2 and |E_m|=3^(m+1), and verify both formulas at every generated level.",
+        "done": "Deduplicate coordinates and unordered edges; check degree sums equal twice the edge count and connectivity at each level.",
+        "hint": "Three copies meet pairwise at exactly three vertices and share no edges.",
+        "solution": "The recurrences are v_(m+1)=3v_m−3 and e_(m+1)=3e_m, with v₀=e₀=3. Counts are (3,3), (6,9), (15,27), (42,81).",
+        "effort": "60–90 minutes",
+        "requires": [
+          "trailhead-numerics",
+          "network-conductance"
+        ],
+        "optional": false
+      },
+      {
+        "id": "gasket-addresses",
+        "title": "Resolve symbolic addresses and overlaps",
+        "concept": "Addresses encode nested cells, but two different symbolic sequences can name the same junction vertex.",
+        "definition": "For ω in {0,1,2}^N, define π(ω)=lim_m F_(ω₁)∘⋯∘F_(ω_m)(q₀). Diameter decay makes the limit independent of the starting point. Composition order is leftmost map outermost.",
+        "example": "The midpoint between q₀ and q₁ has addresses 0 followed by infinitely many 1s and 1 followed by infinitely many 0s: F₀(q₁)=F₁(q₀).",
+        "task": "Prove existence and independence of π using cell diameters. Show π is onto SG, and prove a point belongs to at most two level-m cells. Explain why address uniqueness cannot be assumed.",
+        "done": "State the diameter bound 2^(−m) times the original diameter and identify the only geometric type of cell intersection.",
+        "hint": "Distinct same-level cells meet only at a vertex; inspect the two cells incident to a junction.",
+        "solution": "Nested compact cells shrink to one point. Choosing a cell at each level gives an address for every gasket point. Junctions have two incident cells; other points have one, so at most two occur.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "gasket-graphs",
+          "topology-contraction"
+        ],
+        "optional": false
+      },
+      {
+        "id": "gasket-pcf",
+        "title": "Identify the finite postcritical boundary",
+        "concept": "Finite ramification supports recursive boundary problems without algebraic topology prerequisites.",
+        "definition": "In address space let C=π⁻¹(∪_(i≠j) F_i(SG)∩F_j(SG)). The postcritical set is P=∪_(n≥1) σ^n(C), where σ deletes the first symbol. An IFS is p.c.f. when P is finite.",
+        "example": "For SG, critical addresses are i followed by j forever with i≠j. Shifting once leaves a constant address. Thus P consists of 0 forever, 1 forever, and 2 forever, projecting to V₀.",
+        "task": "Verify these critical addresses and compute P explicitly. Show that removing V_m separates distinct level-m cell interiors, and explain how three boundary values per cell support recursive harmonic problems.",
+        "done": "Distinguish critical junctions from the postcritical boundary; do not identify every finite-level vertex as a new postcritical point.",
+        "hint": "A shared first-level point is F_i(q_j)=F_j(q_i); its tail names a corner.",
+        "solution": "All positive shifts of a critical address are constant, so π(P)=V₀. Different level-m cells intersect only in V_m; removing those intersections disconnects their remaining pieces from one another.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "gasket-addresses",
+          "network-harmonic"
+        ],
+        "optional": false
+      },
+      {
+        "id": "gasket-measure",
+        "title": "Check cell quadrature against canonical mass",
+        "concept": "Equal cell weights approximate the canonical integral; equal weights on distinct graph vertices are a different finite sampling rule.",
+        "definition": "For each word w of length m choose x_w in F_w(SG) and define Q_m(f)=3^(−m)Σ_w f(x_w). The canonical measure gives each cell mass 3^(−m), with shared vertices null.",
+        "example": "At level one choose the three outer corners, one in each cell. For horizontal coordinate x, Q₁(x)=(0+1+1/2)/3=1/2, agreeing with the canonical barycenter.",
+        "task": "Prove |Q_m(f)−∫f dμ|≤ω_f(2^(−m) diam SG) for continuous f. At level one compare uniform distinct-vertex sampling with μ on the singleton {q₀} to expose their difference.",
+        "done": "State why the continuous-function estimate implies weak convergence, but gives no such convergence claim for arbitrary discontinuous tests.",
+        "hint": "Integrate the oscillation bound on each cell and use zero mass of overlaps.",
+        "solution": "Cellwise errors sum to at most the common modulus bound, which tends to zero. Uniform mass on six vertices gives {q₀} mass 1/6, whereas μ({q₀})=0; finite sampling measures need not equal μ.",
+        "effort": "60–90 minutes",
+        "requires": [
+          "gasket-addresses",
+          "measure-selfsimilar"
+        ],
+        "optional": false
+      }
+    ]
+  }
+]

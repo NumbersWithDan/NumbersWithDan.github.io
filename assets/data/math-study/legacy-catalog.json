@@ -1,0 +1,2552 @@
+{
+  "stages": [
+    {
+      "id": "stage-0",
+      "number": 0,
+      "name": "Mathematical Reboot",
+      "subtitle": "Restore proof fluency and analysis machinery",
+      "description": "Refresh proof writing, metric-space analysis, and linear algebra while beginning introductory fractal work in parallel.",
+      "estimatedDuration": "2–4 months (soft guidance)",
+      "nodeIds": [
+        "proof-writing",
+        "real-analysis",
+        "linear-algebra",
+        "early-fractals"
+      ]
+    },
+    {
+      "id": "stage-1",
+      "number": 1,
+      "name": "Graduate Foundations",
+      "subtitle": "The critical prerequisite layer",
+      "description": "Measure theory and topology are critical. Functional analysis and dynamics are high priority. Complex analysis and probability rise with specialization. Abstract algebra stays optional.",
+      "estimatedDuration": "6–18 months overlapping with fractals",
+      "nodeIds": [
+        "topology",
+        "measure-theory",
+        "functional-analysis",
+        "dynamical-systems",
+        "complex-analysis",
+        "probability",
+        "abstract-algebra",
+        "fractal-bridge"
+      ]
+    },
+    {
+      "id": "stage-2",
+      "number": 2,
+      "name": "Fractal Geometry Core",
+      "subtitle": "Falconer and serious dimension theory",
+      "description": "Hausdorff measure and dimension, box and packing dimensions, IFS theory, mass distribution, and projection theorems.",
+      "estimatedDuration": "6–12 months",
+      "nodeIds": [
+        "ifs-core",
+        "falconer-core"
+      ]
+    },
+    {
+      "id": "stage-3",
+      "number": 3,
+      "name": "Advanced Fractal Mathematics",
+      "subtitle": "GMT, fractal measures, analysis on fractals",
+      "description": "Advanced geometric measure theory and analysis on fractal spaces. Marked advanced — not required before beginning research apprenticeship.",
+      "estimatedDuration": "ongoing / specialization-dependent",
+      "nodeIds": [
+        "gmt-advanced",
+        "fractal-measures",
+        "fractal-analysis"
+      ]
+    },
+    {
+      "id": "stage-4",
+      "number": 4,
+      "name": "Specialization",
+      "subtitle": "Choose a research direction",
+      "description": "Branch into geometric theory, analysis on fractals, complex dynamics, random fractals, multifractals, computation, ML, or Lean formalization.",
+      "estimatedDuration": "ongoing",
+      "nodeIds": [
+        "specialization"
+      ]
+    },
+    {
+      "id": "stage-5",
+      "number": 5,
+      "name": "Research Apprenticeship",
+      "subtitle": "Reproduce before inventing",
+      "description": "Select papers, reconstruct proofs, reproduce computations and figures, then modify assumptions.",
+      "estimatedDuration": "ongoing",
+      "nodeIds": [
+        "research-apprenticeship"
+      ]
+    },
+    {
+      "id": "stage-6",
+      "number": 6,
+      "name": "Independent Research",
+      "subtitle": "Questions, conjectures, proofs, writing",
+      "description": "Formulate precise questions, experiment, conjecture, prove, write, and seek feedback. Research is a cycle, not a final gate.",
+      "estimatedDuration": "lifelong practice",
+      "nodeIds": [
+        "independent-research"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "proof-writing",
+      "name": "Proof Writing",
+      "stage": 0,
+      "category": "mathematics",
+      "description": "Restore fluency with quantifiers, proof strategies, counterexamples, and clean theorem/proof format.",
+      "whyItMatters": "Every later stage depends on writing and reading proofs without friction.",
+      "priority": "high",
+      "estimatedEffort": "2–4 weeks targeted review",
+      "prerequisites": [],
+      "topics": [
+        "propositional logic",
+        "quantifiers",
+        "direct / contrappositive / contradiction",
+        "induction",
+        "existence and uniqueness",
+        "counterexamples",
+        "set and function arguments"
+      ],
+      "resources": [
+        {
+          "id": "velleman-prove",
+          "note": "Optional review"
+        },
+        {
+          "id": "hammack-proof",
+          "note": "Free optional reference"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "pw-quantifiers",
+          "label": "Comfortable manipulating quantifiers",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "pw-sets",
+          "label": "Comfortable proving set identities",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "pw-counter",
+          "label": "Comfortable constructing counterexamples",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "pw-format",
+          "label": "Can write clear theorem/proof format",
+          "category": "writing",
+          "progressCategory": "writing"
+        },
+        {
+          "id": "pw-gaps",
+          "label": "Can recognize gaps in informal arguments",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Write proofs without constantly searching for templates",
+        "Spot missing quantifier scopes and unjustified steps"
+      ]
+    },
+    {
+      "id": "real-analysis",
+      "name": "Real Analysis Refresh",
+      "stage": 0,
+      "category": "mathematics",
+      "description": "High-priority refresh of metric spaces, function sequences, and classical analysis machinery.",
+      "whyItMatters": "Metric topology and uniform convergence underpin Hausdorff dimension arguments and fractal constructions.",
+      "priority": "critical",
+      "estimatedEffort": "4–8 weeks targeted",
+      "prerequisites": [
+        "proof-writing"
+      ],
+      "topics": [
+        "metrics, open/closed sets",
+        "convergence, Cauchy sequences, completeness",
+        "continuity, uniform continuity",
+        "compactness, connectedness",
+        "pointwise vs uniform convergence",
+        "equicontinuity, Arzelà–Ascoli",
+        "differentiation, integration, series"
+      ],
+      "resources": [
+        {
+          "id": "rudin-pma",
+          "note": "Primary rigorous review"
+        },
+        {
+          "id": "abbott-understanding",
+          "note": "Intuition when stuck"
+        },
+        {
+          "id": "tao-analysis",
+          "note": "Optional alternative"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ra-metric",
+          "label": "Comfortable working with metric spaces",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "ra-compact",
+          "label": "Can prove standard compactness results",
+          "category": "exercise",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "ra-cauchy",
+          "label": "Can work with Cauchy sequences and completeness",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "ra-uniform",
+          "label": "Understand pointwise vs uniform convergence",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "ra-rudin",
+          "label": "Can follow Rudin-style proofs comfortably",
+          "category": "ready",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Metric-space arguments in analysis papers are readable",
+        "Uniform convergence manipulations are second nature"
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Linear Algebra Refresh",
+      "stage": 0,
+      "category": "mathematics",
+      "description": "Moderate-priority abstract linear algebra refresh via Axler.",
+      "whyItMatters": "Self-affine sets, operators, and spectral ideas appear in several fractal directions.",
+      "priority": "medium",
+      "estimatedEffort": "2–4 weeks as needed",
+      "prerequisites": [],
+      "topics": [
+        "abstract vector spaces",
+        "linear maps, kernels, ranges",
+        "quotient and dual spaces",
+        "eigenvalues, invariant subspaces",
+        "inner products, spectral theorem"
+      ],
+      "resources": [
+        {
+          "id": "axler-ladr",
+          "note": "Targeted refresh only"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "la-spaces",
+          "label": "Comfortable with abstract vector spaces and maps",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "la-spectral",
+          "label": "Recall spectral theorem and orthogonality",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Do not spend excessive time unless weaknesses appear"
+      ]
+    },
+    {
+      "id": "early-fractals",
+      "name": "Early Fractal Track",
+      "stage": 0,
+      "category": "fractals",
+      "description": "Start fractals early: self-similarity, classical examples, IFS intuition, and introductory dimension.",
+      "whyItMatters": "Do not spend years on prerequisites before touching the subject. Motivation and early fluency matter.",
+      "priority": "critical",
+      "estimatedEffort": "ongoing from day one",
+      "prerequisites": [],
+      "topics": [
+        "self-similarity",
+        "Cantor set, Koch curve",
+        "Sierpiński triangle/carpet, Menger sponge",
+        "iterated function systems",
+        "contraction mappings",
+        "similarity and box-counting dimension",
+        "introductory Hausdorff dimension"
+      ],
+      "resources": [
+        {
+          "id": "edgar-mtfg",
+          "note": "Begin early as bridge"
+        },
+        {
+          "id": "barnsley-everywhere",
+          "note": "IFS experiments"
+        },
+        {
+          "id": "mandelbrot-nature",
+          "note": "Contextual inspiration"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ef-examples",
+          "label": "Can define and draw classical fractal examples",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "ef-ifs",
+          "label": "Understand IFS and contraction mapping idea",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "ef-sim-dim",
+          "label": "Compute similarity dimension for simple IFS",
+          "category": "exercise",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "ef-box",
+          "label": "Estimate box-counting dimension numerically",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ef-hausdorff-intro",
+          "label": "State introductory Hausdorff dimension definition",
+          "category": "concept",
+          "progressCategory": "fractals"
+        }
+      ],
+      "completionCriteria": [
+        "Fractal examples feel concrete, not mystical",
+        "Ready to enter Edgar/Falconer with motivation intact"
+      ],
+      "earlyStart": true
+    },
+    {
+      "id": "topology",
+      "name": "Topology",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "Graduate point-set topology — fills a primary coursework gap.",
+      "whyItMatters": "Compactness, connectedness, product/quotient constructions, and metric topology appear constantly in fractal geometry.",
+      "priority": "critical",
+      "estimatedEffort": "3–6 months part-time",
+      "prerequisites": [
+        "real-analysis"
+      ],
+      "topics": [
+        "topological spaces, bases, subbases",
+        "continuity, homeomorphisms",
+        "subspace / product / quotient topology",
+        "compactness, connectedness, path connectedness",
+        "separation axioms, countability",
+        "metric topology, completeness",
+        "Urysohn, Tychonoff, metrization ideas",
+        "introductory homotopy / fundamental group overview"
+      ],
+      "resources": [
+        {
+          "id": "munkres-topology",
+          "note": "Primary text"
+        },
+        {
+          "id": "mit-ocw-topology",
+          "note": "Notes and problem sets"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "top-basics",
+          "label": "Point-set topology basics",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-bases",
+          "label": "Bases and subbases",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-product",
+          "label": "Product topology",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-quotient",
+          "label": "Quotient topology",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-compact",
+          "label": "Compactness",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-connected",
+          "label": "Connectedness",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-separation",
+          "label": "Separation axioms",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-metric",
+          "label": "Metric spaces in topological language",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-advanced",
+          "label": "Selected advanced topics (Urysohn/Tychonoff)",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-exercises",
+          "label": "Complete at least 25 substantial exercises",
+          "category": "exercise",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "top-summary",
+          "label": "Write a 5–10 page topology summary",
+          "category": "writing",
+          "progressCategory": "writing"
+        },
+        {
+          "id": "top-ready",
+          "label": "Topology Ready: read topology inside analysis papers",
+          "category": "ready",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Understand definitions without constant lookup",
+        "Prove basic compactness results",
+        "Explain quotient/product spaces in writing",
+        "Topology is no longer the main obstacle in analysis papers"
+      ]
+    },
+    {
+      "id": "measure-theory",
+      "name": "Measure Theory",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "The single most important mathematical prerequisite for fractal geometry.",
+      "whyItMatters": "Hausdorff measure, dimension, Frostman lemmas, and fractal measures all live here.",
+      "priority": "critical",
+      "estimatedEffort": "4–8 months part-time",
+      "prerequisites": [
+        "real-analysis"
+      ],
+      "topics": [
+        "σ-algebras, measurable spaces and functions",
+        "measures and outer measures",
+        "Lebesgue measure and integration",
+        "monotone convergence, Fatou, dominated convergence",
+        "product measures, Tonelli, Fubini",
+        "signed measures, Radon–Nikodym",
+        "Radon measures, regularity",
+        "weak convergence of measures",
+        "Hausdorff measure/content preview",
+        "Frostman-type ideas, energy, capacity"
+      ],
+      "resources": [
+        {
+          "id": "axler-mira",
+          "note": "FREE / OPEN ACCESS — primary"
+        },
+        {
+          "id": "folland-real",
+          "note": "Deeper secondary reference"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "mt-sigma",
+          "label": "Sigma algebras and measurable functions",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-measures",
+          "label": "Measures and outer measures",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-lebesgue",
+          "label": "Lebesgue integral",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-convergence",
+          "label": "Major convergence theorems",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-product",
+          "label": "Product measures",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-fubini",
+          "label": "Fubini / Tonelli",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-signed",
+          "label": "Signed measures",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-rn",
+          "label": "Radon–Nikodym",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-radon",
+          "label": "Radon measures",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-weak",
+          "label": "Weak convergence basics",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-exercises",
+          "label": "At least 30 meaningful exercises",
+          "category": "exercise",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "mt-summary",
+          "label": "Measure-theory summary document",
+          "category": "writing",
+          "progressCategory": "writing"
+        },
+        {
+          "id": "mt-ready",
+          "label": "Measure Theory Ready for Hausdorff measure",
+          "category": "ready",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Comfortable with σ-algebras and measures",
+        "Apply major convergence theorems",
+        "Understand outer measure construction",
+        "Ready to study Hausdorff measure seriously"
+      ]
+    },
+    {
+      "id": "functional-analysis",
+      "name": "Functional Analysis",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "Normed, Banach, and Hilbert spaces; duals; classical theorems; compact operators.",
+      "whyItMatters": "Provides machinery for PDEs, operators, harmonic analysis, and later analysis on fractals.",
+      "priority": "high",
+      "estimatedEffort": "3–6 months",
+      "prerequisites": [
+        "real-analysis",
+        "linear-algebra"
+      ],
+      "topics": [
+        "normed / Banach / Hilbert spaces",
+        "bounded linear operators",
+        "dual spaces, Hahn–Banach",
+        "Uniform Boundedness, Open Mapping, Closed Graph",
+        "compact operators, spectral basics"
+      ],
+      "resources": [
+        {
+          "id": "kreyszig-fa",
+          "note": "First pass"
+        },
+        {
+          "id": "conway-fa",
+          "note": "Optional depth"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "fa-banach",
+          "label": "Work comfortably in Banach/Hilbert spaces",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "fa-theorems",
+          "label": "Know the big three operator theorems",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "fa-dual",
+          "label": "Use dual spaces and Hahn–Banach ideas",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "fa-compact",
+          "label": "Understand compact operators at a working level",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Functional-analytic language in papers is navigable"
+      ]
+    },
+    {
+      "id": "dynamical-systems",
+      "name": "Dynamical Systems",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "Begin relatively early — immediate connections to fractals and attractors.",
+      "whyItMatters": "Julia/Mandelbrot, strange attractors, symbolic dynamics, and ergodic ideas feed fractal research.",
+      "priority": "high",
+      "estimatedEffort": "2–4 months intro, then ongoing",
+      "prerequisites": [
+        "real-analysis"
+      ],
+      "topics": [
+        "fixed points, iteration, stability",
+        "bifurcations, logistic map, chaos",
+        "Lyapunov exponents",
+        "symbolic dynamics",
+        "strange attractors, hyperbolic systems",
+        "introductory ergodic ideas"
+      ],
+      "resources": [
+        {
+          "id": "strogatz-ndc",
+          "note": "Introductory"
+        },
+        {
+          "id": "devaney-chaotic",
+          "note": "Next"
+        },
+        {
+          "id": "katok-hass",
+          "note": "Later advanced"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "dyn-logistic",
+          "label": "Logistic map experiments",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-bifurcation",
+          "label": "Bifurcation diagram",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-feigenbaum",
+          "label": "Estimate Feigenbaum constant",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-lorenz",
+          "label": "Lorenz attractor",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-henon",
+          "label": "Hénon map",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-lyapunov",
+          "label": "Lyapunov exponent estimation",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-symbolic",
+          "label": "Symbolic dynamics experiment",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dyn-theory",
+          "label": "Explain chaos and sensitive dependence rigorously",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Can connect dynamical examples to fractal attractors"
+      ],
+      "earlyStart": true
+    },
+    {
+      "id": "complex-analysis",
+      "name": "Complex Analysis",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "Priority rises sharply for Julia sets, Mandelbrot, and conformal fractals.",
+      "whyItMatters": "Essential for complex dynamics specializations; useful elsewhere.",
+      "priority": "medium",
+      "estimatedEffort": "2–4 months when needed",
+      "prerequisites": [
+        "real-analysis"
+      ],
+      "topics": [
+        "holomorphic functions",
+        "Cauchy theorem and formula",
+        "residues, argument principle",
+        "conformal maps, Möbius transformations",
+        "normal families, Montel",
+        "introduction to complex dynamics"
+      ],
+      "resources": [
+        {
+          "id": "stein-complex",
+          "note": "Primary"
+        },
+        {
+          "id": "ahlfors-complex",
+          "note": "Reference"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ca-holomorphic",
+          "label": "Fluent with holomorphic function theory",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "ca-conformal",
+          "label": "Understand conformal maps and Möbius transformations",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "ca-montel",
+          "label": "Normal families / Montel for dynamics readiness",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Ready for complex dynamics papers if that branch is chosen"
+      ],
+      "optional": true
+    },
+    {
+      "id": "probability",
+      "name": "Probability",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "Measure-theoretic probability — raise priority for random fractals and multifractals.",
+      "whyItMatters": "Needed for percolation, Brownian geometry, random measures, and multifractal spectra.",
+      "priority": "medium",
+      "estimatedEffort": "as specialization demands",
+      "prerequisites": [
+        "measure-theory"
+      ],
+      "topics": [
+        "measure-theoretic probability",
+        "expectation, conditional expectation",
+        "modes of convergence, LLN",
+        "martingales, random walks",
+        "introductory Brownian motion"
+      ],
+      "resources": [
+        {
+          "id": "axler-mira",
+          "note": "Probability flavor via measure"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "pr-mth",
+          "label": "Measure-theoretic probability fluency",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "pr-cond",
+          "label": "Conditional expectation comfort",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        },
+        {
+          "id": "pr-brownian",
+          "label": "Introductory Brownian motion",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Can enter random-fractal literature when needed"
+      ],
+      "optional": true
+    },
+    {
+      "id": "abstract-algebra",
+      "name": "Abstract Algebra",
+      "stage": 1,
+      "category": "mathematics",
+      "description": "Optional supporting branch — not a gatekeeper for fractal research.",
+      "whyItMatters": "May matter later for symbolic dynamics, group actions, geometric group theory, or self-similar groups.",
+      "priority": "optional",
+      "estimatedEffort": "review as needed",
+      "prerequisites": [],
+      "topics": [
+        "groups, rings, fields",
+        "group actions",
+        "quotient structures"
+      ],
+      "resources": [],
+      "milestones": [
+        {
+          "id": "aa-basics",
+          "label": "Refresh groups/rings/fields as needed",
+          "category": "concept",
+          "progressCategory": "mathematics"
+        }
+      ],
+      "completionCriteria": [
+        "Do not block fractal progress on algebra coursework"
+      ],
+      "optional": true,
+      "parkable": true
+    },
+    {
+      "id": "fractal-bridge",
+      "name": "Fractal Bridge (Edgar)",
+      "stage": 1,
+      "category": "fractals",
+      "description": "Edgar’s Measure, Topology, and Fractal Geometry — the intentional bridge text.",
+      "whyItMatters": "Connects metric topology, measure, dimension, and self-similarity in one path.",
+      "priority": "critical",
+      "estimatedEffort": "2–4 months overlapping Stage 1",
+      "prerequisites": [
+        "early-fractals"
+      ],
+      "topics": [
+        "fractal examples → metric topology",
+        "topological dimension",
+        "self-similarity",
+        "measure theory for fractals",
+        "Hausdorff dimension"
+      ],
+      "resources": [
+        {
+          "id": "edgar-mtfg",
+          "note": "Follow suggested sequence"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "fb-examples",
+          "label": "Fractal examples chapter mastered",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fb-metric",
+          "label": "Metric topology for fractals",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fb-topdim",
+          "label": "Topological dimension ideas",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fb-selfsim",
+          "label": "Self-similarity chapter",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fb-measure",
+          "label": "Measure theory bridge chapters",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fb-hausdorff",
+          "label": "Hausdorff dimension in Edgar",
+          "category": "concept",
+          "progressCategory": "fractals"
+        }
+      ],
+      "completionCriteria": [
+        "Ready to enter Falconer with topological and measure scaffolding"
+      ],
+      "earlyStart": true
+    },
+    {
+      "id": "ifs-core",
+      "name": "Iterated Function Systems",
+      "stage": 2,
+      "category": "fractals",
+      "description": "Contraction mappings, IFS attractors, chaos game, fractal interpolation, measures on fractals.",
+      "whyItMatters": "IFS is both computational playground and rigorous foundation for self-similar sets.",
+      "priority": "critical",
+      "estimatedEffort": "1–3 months",
+      "prerequisites": [
+        "early-fractals",
+        "real-analysis"
+      ],
+      "topics": [
+        "contraction mappings",
+        "IFS attractors",
+        "chaos game",
+        "recurrent IFS",
+        "fractal interpolation",
+        "measures on fractals",
+        "Julia/Mandelbrot connections"
+      ],
+      "resources": [
+        {
+          "id": "barnsley-everywhere",
+          "note": "Primary IFS text"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ifs-engine",
+          "label": "Implement general IFS engine",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-cantor",
+          "label": "Cantor set via IFS",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-sierpinski",
+          "label": "Sierpiński triangle",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-fern",
+          "label": "Barnsley fern",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-koch",
+          "label": "Koch curve",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-custom",
+          "label": "Custom IFS fractal",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-chaos",
+          "label": "Chaos-game renderer",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-notes",
+          "label": "Write IFS mathematical notes",
+          "category": "writing",
+          "progressCategory": "writing"
+        }
+      ],
+      "completionCriteria": [
+        "Each project has definition, Python code, visualization, and short explanation"
+      ]
+    },
+    {
+      "id": "falconer-core",
+      "name": "Core Fractal Geometry (Falconer)",
+      "stage": 2,
+      "category": "fractals",
+      "description": "Hausdorff and packing dimensions, calculation techniques, IFS theory, OSC, projections.",
+      "whyItMatters": "This is the central serious fractal-geometry curriculum.",
+      "priority": "critical",
+      "estimatedEffort": "6–12 months",
+      "prerequisites": [
+        "measure-theory",
+        "topology",
+        "fractal-bridge"
+      ],
+      "topics": [
+        "Hausdorff measure and dimension",
+        "box-counting and packing dimension",
+        "mass distribution principle",
+        "energy methods, Frostman lemma, capacity",
+        "IFS, Hutchinson attractors, similarity dimension",
+        "open set condition, Moran constructions",
+        "self-affine sets and carpets",
+        "projection and slicing theorems",
+        "self-similar measures, local dimension"
+      ],
+      "resources": [
+        {
+          "id": "falconer-fg",
+          "note": "Central textbook"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "fg-hmeasure",
+          "label": "Hausdorff measure",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-hdim",
+          "label": "Hausdorff dimension",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-box",
+          "label": "Box dimension",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-packing",
+          "label": "Packing dimension",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-calc",
+          "label": "Calculation techniques",
+          "category": "exercise",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-ifs",
+          "label": "IFS theory",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-osc",
+          "label": "Open Set Condition",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-mass",
+          "label": "Mass distribution methods",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-energy",
+          "label": "Energy methods",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-proj",
+          "label": "Projection theory introduction",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-affine",
+          "label": "Self-affine sets introduction",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fg-ready",
+          "label": "Fractal Geometry Ready for papers",
+          "category": "ready",
+          "progressCategory": "fractals"
+        }
+      ],
+      "completionCriteria": [
+        "Calculate simple dimensions",
+        "Use mass-distribution arguments",
+        "Read introductory research papers"
+      ]
+    },
+    {
+      "id": "gmt-advanced",
+      "name": "Advanced Geometric Measure Theory",
+      "stage": 3,
+      "category": "fractals",
+      "description": "Mattila-level GMT: densities, rectifiability, projections, capacities.",
+      "whyItMatters": "Deepens geometric fractal theory; advanced rather than mandatory for beginning research.",
+      "priority": "advanced",
+      "estimatedEffort": "specialization-dependent",
+      "prerequisites": [
+        "falconer-core"
+      ],
+      "topics": [
+        "Hausdorff measures in GMT",
+        "densities",
+        "rectifiability",
+        "projections and capacities",
+        "potential theory"
+      ],
+      "resources": [
+        {
+          "id": "mattila-gmt",
+          "note": "Advanced"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "gmt-densities",
+          "label": "Densities and rectifiability overview",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "gmt-proj",
+          "label": "Projection theorems at Mattila level",
+          "category": "concept",
+          "progressCategory": "fractals"
+        }
+      ],
+      "completionCriteria": [
+        "Can navigate GMT papers in chosen specialty"
+      ],
+      "advanced": true
+    },
+    {
+      "id": "fractal-measures",
+      "name": "Fractal Measures",
+      "stage": 3,
+      "category": "fractals",
+      "description": "Integration, probability, and fractal measures via Edgar’s advanced text.",
+      "whyItMatters": "Connects measure-theoretic probability with fractal constructions.",
+      "priority": "optional",
+      "estimatedEffort": "as needed",
+      "prerequisites": [
+        "measure-theory",
+        "falconer-core"
+      ],
+      "topics": [
+        "integration",
+        "probability",
+        "fractal measures"
+      ],
+      "resources": [
+        {
+          "id": "edgar-ipfm",
+          "note": "Optional bridge"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "fm-bridge",
+          "label": "Work through selected Edgar IPFM chapters",
+          "category": "concept",
+          "progressCategory": "fractals"
+        }
+      ],
+      "completionCriteria": [
+        "Use as needed for measure-heavy specialties"
+      ],
+      "optional": true,
+      "advanced": true
+    },
+    {
+      "id": "fractal-analysis",
+      "name": "Fractal Analysis",
+      "stage": 3,
+      "category": "fractals",
+      "description": "ADVANCED: Dirichlet forms, Laplacians on fractals, heat kernels, spectral dimension.",
+      "whyItMatters": "Where geometry becomes analysis on fractal spaces — not a prerequisite for earlier research.",
+      "priority": "advanced",
+      "estimatedEffort": "long-term specialization",
+      "prerequisites": [
+        "functional-analysis",
+        "falconer-core"
+      ],
+      "topics": [
+        "analysis on self-similar sets",
+        "resistance / Dirichlet forms",
+        "Laplacians on fractals",
+        "harmonic functions, energy forms",
+        "diffusion, heat kernels",
+        "spectral dimension, eigenvalues"
+      ],
+      "resources": [
+        {
+          "id": "kigami-analysis",
+          "note": "Primary advanced"
+        },
+        {
+          "id": "strichartz-de",
+          "note": "Additional"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "fa-dirichlet",
+          "label": "Dirichlet / resistance forms overview",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fa-laplacian",
+          "label": "Laplacians on model fractals",
+          "category": "concept",
+          "progressCategory": "fractals"
+        },
+        {
+          "id": "fa-spectral",
+          "label": "Spectral dimension ideas",
+          "category": "concept",
+          "progressCategory": "fractals"
+        }
+      ],
+      "completionCriteria": [
+        "Only required if specializing in analysis on fractals"
+      ],
+      "advanced": true
+    },
+    {
+      "id": "specialization",
+      "name": "Specialization Branches",
+      "stage": 4,
+      "category": "specialization",
+      "description": "Choose among geometric theory, analysis on fractals, complex dynamics, random fractals, multifractals, computation, ML, or Lean.",
+      "whyItMatters": "Independent research needs a coherent direction, not every branch at once.",
+      "priority": "high",
+      "estimatedEffort": "ongoing",
+      "prerequisites": [
+        "falconer-core"
+      ],
+      "topics": [
+        "Geometric Fractal Theory",
+        "Analysis on Fractals",
+        "Complex Dynamics",
+        "Dynamical Systems & Fractals",
+        "Random Fractals",
+        "Multifractal Analysis",
+        "Computational Fractal Geometry",
+        "Fractals + Machine Learning (exploratory)",
+        "Formalized Fractal Mathematics"
+      ],
+      "resources": [
+        {
+          "id": "falconer-fg"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "sp-choose",
+          "label": "Choose a primary specialization branch",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "sp-map",
+          "label": "Map 5–10 key papers in that branch",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "sp-gap",
+          "label": "Identify a concrete prerequisite gap list",
+          "category": "research",
+          "progressCategory": "research"
+        }
+      ],
+      "completionCriteria": [
+        "Have a named research direction and paper reading list"
+      ]
+    },
+    {
+      "id": "research-apprenticeship",
+      "name": "Research Apprenticeship",
+      "stage": 5,
+      "category": "research",
+      "description": "Reproduce theorems, computations, and figures before attempting fully original work.",
+      "whyItMatters": "Replication builds the skills that original research actually uses.",
+      "priority": "critical",
+      "estimatedEffort": "months per paper cycle",
+      "prerequisites": [
+        "falconer-core",
+        "specialization"
+      ],
+      "topics": [
+        "select paper → prerequisites",
+        "reproduce theorem and computation",
+        "reproduce figures",
+        "alter parameters/assumptions",
+        "document findings"
+      ],
+      "resources": [],
+      "milestones": [
+        {
+          "id": "rap-understood",
+          "label": "First paper fully understood",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "rap-proof",
+          "label": "First published proof reconstructed",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "rap-figure",
+          "label": "First figure reproduced",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "rap-numeric",
+          "label": "First numerical experiment replicated",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "rap-modify",
+          "label": "First assumption modified",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "rap-novel",
+          "label": "First potentially novel observation",
+          "category": "research",
+          "progressCategory": "research"
+        }
+      ],
+      "completionCriteria": [
+        "Can reconstruct proofs and computations from a paper",
+        "Can identify assumptions and formulate precise questions"
+      ]
+    },
+    {
+      "id": "independent-research",
+      "name": "Independent Research",
+      "stage": 6,
+      "category": "research",
+      "description": "Questions → experiments → conjectures → proofs → writing → feedback — cycle repeatedly.",
+      "whyItMatters": "The end goal is becoming an active mathematician, not finishing every textbook.",
+      "priority": "critical",
+      "estimatedEffort": "lifelong",
+      "prerequisites": [
+        "research-apprenticeship"
+      ],
+      "topics": [
+        "formulate precise questions",
+        "distinguish experiment from evidence",
+        "develop conjectures",
+        "prove nontrivial results",
+        "write research-quality mathematics",
+        "seek peer feedback / submission"
+      ],
+      "resources": [],
+      "milestones": [
+        {
+          "id": "ir-question",
+          "label": "Formulate a precise research question",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "ir-conjecture",
+          "label": "State a nontrivial conjecture",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "ir-proof",
+          "label": "Prove a nontrivial new (to you) result",
+          "category": "research",
+          "progressCategory": "research"
+        },
+        {
+          "id": "ir-write",
+          "label": "Write a research-quality manuscript draft",
+          "category": "writing",
+          "progressCategory": "writing"
+        },
+        {
+          "id": "ir-feedback",
+          "label": "Obtain external mathematical feedback",
+          "category": "research",
+          "progressCategory": "research"
+        }
+      ],
+      "completionCriteria": [
+        "Operating in the research loop independently"
+      ]
+    }
+  ],
+  "lean": [
+    {
+      "id": "lean-0",
+      "level": 0,
+      "name": "Setup",
+      "description": "Lean 4, VS Code, Lake, Mathlib, basic syntax.",
+      "topics": [
+        "Lean 4",
+        "VS Code integration",
+        "Lake",
+        "Mathlib",
+        "basic syntax"
+      ],
+      "resources": [
+        {
+          "id": "tpil4"
+        },
+        {
+          "id": "lean4-docs"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l0-install",
+          "label": "Install Lean 4 toolchain and VS Code extension",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l0-lake",
+          "label": "Create and build a Lake project",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l0-mathlib",
+          "label": "Add Mathlib dependency and successfully build",
+          "category": "lean",
+          "progressCategory": "lean"
+        }
+      ]
+    },
+    {
+      "id": "lean-1",
+      "level": 1,
+      "name": "Logic",
+      "description": "Propositions, tactics, induction, structures, type classes.",
+      "topics": [
+        "propositions and implication",
+        "quantifiers and equality",
+        "rewriting and tactics",
+        "induction",
+        "structures and type classes"
+      ],
+      "resources": [
+        {
+          "id": "tpil4"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l1-prop",
+          "label": "Prove propositional identities",
+          "category": "exercise",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l1-sets",
+          "label": "Prove set identities",
+          "category": "exercise",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l1-nt",
+          "label": "Prove simple number-theory statements",
+          "category": "exercise",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l1-ind",
+          "label": "Prove induction arguments",
+          "category": "exercise",
+          "progressCategory": "lean"
+        }
+      ]
+    },
+    {
+      "id": "lean-2",
+      "level": 2,
+      "name": "Mathematics in Lean",
+      "description": "Work through MiL with real .lean files — do not merely read.",
+      "topics": [
+        "basics and logic",
+        "sets and functions",
+        "algebra",
+        "sequences",
+        "topology",
+        "analysis"
+      ],
+      "resources": [
+        {
+          "id": "mil"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l2-basics",
+          "label": "Complete MiL basics and logic chapters",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l2-sets",
+          "label": "Complete MiL sets and functions",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l2-topo",
+          "label": "Complete MiL topology sections",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l2-analysis",
+          "label": "Complete MiL analysis sections",
+          "category": "lean",
+          "progressCategory": "lean"
+        }
+      ]
+    },
+    {
+      "id": "lean-3",
+      "level": 3,
+      "name": "Mathlib Navigation",
+      "description": "Learn how Mathlib represents topology, measures, and analysis.",
+      "topics": [
+        "sets and functions",
+        "metric and topological spaces",
+        "filters and compactness",
+        "measurable spaces and measures",
+        "normed spaces",
+        "namespaces and type classes"
+      ],
+      "resources": [
+        {
+          "id": "mathlib4-docs"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l3-docs",
+          "label": "Navigate Mathlib documentation",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l3-search",
+          "label": "Search theorem names effectively",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l3-read",
+          "label": "Read existing theorem statements",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l3-reuse",
+          "label": "Reuse lemmas in your own proofs",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l3-ns",
+          "label": "Understand namespaces and type classes",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l3-project",
+          "label": "Create an independent Lean project",
+          "category": "lean",
+          "progressCategory": "lean"
+        }
+      ]
+    },
+    {
+      "id": "lean-4",
+      "level": 4,
+      "name": "Formalize Coursework",
+      "description": "Occasionally formalize simpler versions of theorems you learn — ~10–20% of study time.",
+      "topics": [
+        "contraction mapping examples",
+        "compactness results",
+        "continuous maps",
+        "Cantor-like constructions",
+        "sequence convergence",
+        "measure-theory lemmas"
+      ],
+      "resources": [
+        {
+          "id": "mathlib4-docs"
+        },
+        {
+          "id": "mil"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l4-contraction",
+          "label": "Formalize a contraction-mapping example",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l4-compact",
+          "label": "Formalize a compactness lemma",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l4-cantor",
+          "label": "Formalize a Cantor-like construction piece",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l4-measure",
+          "label": "Formalize a small measure-theory lemma",
+          "category": "lean",
+          "progressCategory": "lean"
+        }
+      ]
+    },
+    {
+      "id": "lean-5",
+      "level": 5,
+      "name": "Fractal Formalization",
+      "description": "Explore formalizing fractal constructions where Mathlib infrastructure permits. Search Mathlib first.",
+      "topics": [
+        "contraction maps and fixed points",
+        "iterated mappings",
+        "Cantor set properties",
+        "self-similar constructions",
+        "metric-space arguments",
+        "measure constructions",
+        "dimension-related lemmas"
+      ],
+      "resources": [
+        {
+          "id": "mathlib4-docs"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l5-search",
+          "label": "Search Mathlib before reinventing any fractal lemma",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l5-backlog",
+          "label": "Maintain a Lean Research Backlog of formalization ideas",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l5-ifs",
+          "label": "Formalize a fragment of IFS / contraction theory",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l5-cantor",
+          "label": "Formalize selected Cantor set properties",
+          "category": "lean",
+          "progressCategory": "lean"
+        }
+      ]
+    },
+    {
+      "id": "lean-6",
+      "level": 6,
+      "name": "Open-Source Contribution",
+      "description": "Valuable parallel skill — not mandatory for fractal research.",
+      "topics": [
+        "Mathlib contribution guidelines",
+        "small missing lemmas",
+        "documentation improvements",
+        "community discussion"
+      ],
+      "resources": [
+        {
+          "id": "mathlib4-docs"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "l6-guidelines",
+          "label": "Read Mathlib contribution guidelines",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l6-lemma",
+          "label": "Contribute a small lemma or doc fix",
+          "category": "lean",
+          "progressCategory": "lean"
+        },
+        {
+          "id": "l6-pr",
+          "label": "Submit a Mathlib PR",
+          "category": "lean",
+          "progressCategory": "lean"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-cantor-five",
+      "name": "The Cantor Set from Five Perspectives",
+      "level": 0,
+      "description": "First major integrated milestone: topology, measure, fractal geometry, computation, and Lean on one object.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "matplotlib",
+        "LaTeX",
+        "Lean 4"
+      ],
+      "integrated": true,
+      "highlights": [
+        "Topology: compact, perfect, totally disconnected, uncountable",
+        "Measure: Lebesgue measure zero",
+        "Fractals: self-similarity and Hausdorff dimension",
+        "Computation: finite approximations and box-counting",
+        "Lean: formalize what Mathlib infrastructure allows"
+      ],
+      "deliverable": "A polished notebook/article combining proof, visualization, computation, and formalization.",
+      "milestones": [
+        {
+          "id": "c5-topo",
+          "label": "Prove topological properties",
+          "category": "research",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "c5-measure",
+          "label": "Prove Lebesgue measure zero",
+          "category": "research",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "c5-dim",
+          "label": "Compute Hausdorff / similarity dimension",
+          "category": "research",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "c5-compute",
+          "label": "Generate approximations and box-counting estimates",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "c5-lean",
+          "label": "Formalize a practical subset in Lean",
+          "category": "lean",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "c5-write",
+          "label": "Write the integrated article",
+          "category": "writing",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "proj-ifs-package",
+      "name": "General IFS Package",
+      "level": 0,
+      "description": "Second integrated project: a reusable Python IFS engine with notes.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "matplotlib",
+        "Numba"
+      ],
+      "integrated": true,
+      "highlights": [
+        "Contraction maps and fixed sets",
+        "Chaos game visualization",
+        "Dimension calculations",
+        "Cantor, Sierpiński, Koch, Barnsley fern"
+      ],
+      "deliverable": "Python package + accompanying mathematical notes.",
+      "milestones": [
+        {
+          "id": "ifs-pkg-core",
+          "label": "Core IFS / chaos-game engine",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-pkg-examples",
+          "label": "Classical example gallery",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-pkg-dim",
+          "label": "Dimension helpers",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "ifs-pkg-notes",
+          "label": "Mathematical notes",
+          "category": "writing",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "proj-dimension-lab",
+      "name": "Dimension Lab",
+      "level": 0,
+      "description": "Third integrated project: numerical dimension estimators vs exact values.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "matplotlib"
+      ],
+      "integrated": true,
+      "highlights": [
+        "Box-counting and correlation dimension",
+        "Compare against known exact values",
+        "Document instability and failure modes",
+        "Connects rigorous math with data-science background"
+      ],
+      "deliverable": "Lab notebook documenting estimates, errors, and failure cases.",
+      "milestones": [
+        {
+          "id": "dl-box",
+          "label": "Box-counting estimator",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dl-corr",
+          "label": "Correlation dimension estimator",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dl-bench",
+          "label": "Benchmark on Cantor / Koch / Sierpiński / attractors",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "dl-doc",
+          "label": "Document numerical failure modes",
+          "category": "writing",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "proj-paper-replication",
+      "name": "Paper Replication",
+      "level": 0,
+      "description": "Fourth integrated project: full replication of an accessible fractal research paper.",
+      "stack": [
+        "Python",
+        "LaTeX",
+        "Lean (optional)"
+      ],
+      "integrated": true,
+      "highlights": [
+        "Summary, prerequisite map, definitions",
+        "Theorem reconstruction and proof notes",
+        "Computational reproduction and figures",
+        "Questions and possible extensions"
+      ],
+      "deliverable": "Replication report marking transition to research apprentice.",
+      "milestones": [
+        {
+          "id": "pr-summary",
+          "label": "Paper summary and prerequisite map",
+          "category": "writing",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "pr-proof",
+          "label": "Theorem reconstruction",
+          "category": "research",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "pr-compute",
+          "label": "Computational reproduction",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "pr-figures",
+          "label": "Reproduce figures",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "pr-extend",
+          "label": "Document questions and extensions",
+          "category": "research",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "comp-l1",
+      "name": "Computational Lab — Level 1",
+      "level": 1,
+      "description": "Classical fractal renderings.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "matplotlib"
+      ],
+      "milestones": [
+        {
+          "id": "cl1-cantor",
+          "label": "Cantor set",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl1-koch",
+          "label": "Koch snowflake",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl1-sierp",
+          "label": "Sierpiński triangle",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl1-carpet",
+          "label": "Sierpiński carpet",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl1-fern",
+          "label": "Barnsley fern",
+          "category": "computational",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "comp-l2",
+      "name": "Computational Lab — Level 2",
+      "level": 2,
+      "description": "IFS framework and complex fractals.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "matplotlib",
+        "Numba"
+      ],
+      "milestones": [
+        {
+          "id": "cl2-ifs",
+          "label": "General IFS framework",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl2-chaos",
+          "label": "Chaos game",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl2-mandel",
+          "label": "Mandelbrot set",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl2-julia",
+          "label": "Julia sets",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl2-newton",
+          "label": "Newton fractals",
+          "category": "computational",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "comp-l3",
+      "name": "Computational Lab — Level 3",
+      "level": 3,
+      "description": "Numerical dimension and dynamical estimators.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "SciPy"
+      ],
+      "milestones": [
+        {
+          "id": "cl3-box",
+          "label": "Box-counting dimension estimator",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl3-corr",
+          "label": "Correlation dimension estimator",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl3-haus",
+          "label": "Numerical Hausdorff-dimension experiments",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl3-lyap",
+          "label": "Lyapunov exponent estimator",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl3-interp",
+          "label": "Fractal interpolation",
+          "category": "computational",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "comp-l4",
+      "name": "Computational Lab — Level 4",
+      "level": 4,
+      "description": "Attractors, DLA, percolation, random fractals.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "NetworkX"
+      ],
+      "milestones": [
+        {
+          "id": "cl4-lorenz",
+          "label": "Lorenz attractor",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl4-henon",
+          "label": "Hénon attractor",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl4-dla",
+          "label": "Diffusion-limited aggregation",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl4-perc",
+          "label": "Percolation",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl4-rand",
+          "label": "Random fractals",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl4-fbm",
+          "label": "Fractional Brownian motion",
+          "category": "computational",
+          "progressCategory": "computational"
+        }
+      ]
+    },
+    {
+      "id": "comp-l5",
+      "name": "Computational Lab — Level 5",
+      "level": 5,
+      "description": "Reproduce computational results from published papers.",
+      "stack": [
+        "Python",
+        "JAX/PyTorch as useful"
+      ],
+      "milestones": [
+        {
+          "id": "cl5-repro",
+          "label": "Reproduce a published computational fractal result",
+          "category": "computational",
+          "progressCategory": "computational"
+        },
+        {
+          "id": "cl5-link",
+          "label": "Attach repo, notebook, notes, and paper links",
+          "category": "writing",
+          "progressCategory": "computational"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "velleman-prove",
+      "name": "How to Prove It",
+      "author": "Daniel Velleman",
+      "subject": "Proof Writing",
+      "difficulty": "introductory",
+      "type": "book",
+      "role": "optional",
+      "free": false,
+      "url": "https://www.cambridge.org/core/books/how-to-prove-it/3A5E42AA009916A325CDCDDE04B98827",
+      "notes": "Optional proof-writing review — not a full course.",
+      "roadmapRole": "Stage 0 optional proof fluency"
+    },
+    {
+      "id": "hammack-proof",
+      "name": "Book of Proof",
+      "author": "Richard Hammack",
+      "subject": "Proof Writing",
+      "difficulty": "introductory",
+      "type": "book",
+      "role": "optional",
+      "free": true,
+      "openAccess": true,
+      "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/",
+      "notes": "Free open textbook for optional proof review.",
+      "roadmapRole": "Stage 0 optional reference"
+    },
+    {
+      "id": "rudin-pma",
+      "name": "Principles of Mathematical Analysis",
+      "author": "Walter Rudin",
+      "subject": "Real Analysis",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://www.mheducation.com/highered/product/principles-mathematical-analysis-rudin/M9780070542358.html",
+      "notes": "Primary rigorous analysis refresh.",
+      "roadmapRole": "Stage 0 real analysis primary"
+    },
+    {
+      "id": "abbott-understanding",
+      "name": "Understanding Analysis",
+      "author": "Stephen Abbott",
+      "subject": "Real Analysis",
+      "difficulty": "introductory",
+      "type": "book",
+      "role": "secondary",
+      "free": false,
+      "url": "https://link.springer.com/book/10.1007/978-1-4939-2712-8",
+      "notes": "Use when intuition needs reinforcement.",
+      "roadmapRole": "Stage 0 analysis intuition"
+    },
+    {
+      "id": "tao-analysis",
+      "name": "Analysis I / II",
+      "author": "Terence Tao",
+      "subject": "Real Analysis",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "optional",
+      "free": false,
+      "url": "https://terrytao.wordpress.com/books/analysis-i/",
+      "notes": "Optional alternative analysis reference.",
+      "roadmapRole": "Stage 0 optional analysis"
+    },
+    {
+      "id": "axler-ladr",
+      "name": "Linear Algebra Done Right",
+      "author": "Sheldon Axler",
+      "subject": "Linear Algebra",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": true,
+      "openAccess": true,
+      "url": "https://linear.axler.net/",
+      "notes": "Targeted refresh only — do not over-invest.",
+      "roadmapRole": "Stage 0 linear algebra"
+    },
+    {
+      "id": "munkres-topology",
+      "name": "Topology",
+      "author": "James Munkres",
+      "subject": "Topology",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/topology/P200000006226",
+      "notes": "Primary graduate topology text — fills a known coursework gap.",
+      "roadmapRole": "Stage 1 topology primary"
+    },
+    {
+      "id": "mit-ocw-topology",
+      "name": "18.901 Introduction to Topology",
+      "author": "James Munkres / MIT OCW",
+      "subject": "Topology",
+      "difficulty": "intermediate",
+      "type": "course",
+      "role": "secondary",
+      "free": true,
+      "openAccess": true,
+      "url": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/",
+      "notes": "Lecture notes, assignments, and problem sets.",
+      "roadmapRole": "Stage 1 topology exercises"
+    },
+    {
+      "id": "axler-mira",
+      "name": "Measure, Integration & Real Analysis",
+      "author": "Sheldon Axler",
+      "subject": "Measure Theory",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": true,
+      "openAccess": true,
+      "url": "https://measure.axler.net/",
+      "notes": "FREE / OPEN ACCESS — the single most important prerequisite text.",
+      "roadmapRole": "Stage 1 measure theory primary"
+    },
+    {
+      "id": "folland-real",
+      "name": "Real Analysis",
+      "author": "Gerald Folland",
+      "subject": "Measure Theory",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "secondary",
+      "free": false,
+      "url": "https://bookstore.ams.org/gsm-40",
+      "notes": "Deeper reference after or alongside Axler.",
+      "roadmapRole": "Stage 1 measure theory depth"
+    },
+    {
+      "id": "kreyszig-fa",
+      "name": "Introductory Functional Analysis with Applications",
+      "author": "Erwin Kreyszig",
+      "subject": "Functional Analysis",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://www.wiley.com/en-us/Introductory+Functional+Analysis+with+Applications-p-9780471504597",
+      "notes": "First pass through Banach/Hilbert machinery.",
+      "roadmapRole": "Stage 1 functional analysis"
+    },
+    {
+      "id": "conway-fa",
+      "name": "A Course in Functional Analysis",
+      "author": "John B. Conway",
+      "subject": "Functional Analysis",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "optional",
+      "free": false,
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-3828-5",
+      "notes": "Optional deeper functional analysis.",
+      "roadmapRole": "Stage 1 FA optional depth"
+    },
+    {
+      "id": "stein-complex",
+      "name": "Complex Analysis",
+      "author": "Stein & Shakarchi",
+      "subject": "Complex Analysis",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis",
+      "notes": "Essential if specializing in complex dynamics.",
+      "roadmapRole": "Stage 1 complex analysis"
+    },
+    {
+      "id": "ahlfors-complex",
+      "name": "Complex Analysis",
+      "author": "Lars Ahlfors",
+      "subject": "Complex Analysis",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "reference",
+      "free": false,
+      "url": "https://www.mheducation.com/highered/product/complex-analysis-ahlfors/M9780070006577.html",
+      "notes": "Classic reference.",
+      "roadmapRole": "Stage 1 complex analysis reference"
+    },
+    {
+      "id": "strogatz-ndc",
+      "name": "Nonlinear Dynamics and Chaos",
+      "author": "Steven Strogatz",
+      "subject": "Dynamical Systems",
+      "difficulty": "introductory",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry/Strogatz/p/book/9780813349107",
+      "notes": "Accessible entry into dynamics with fractal connections.",
+      "roadmapRole": "Stage 1 dynamics intro"
+    },
+    {
+      "id": "devaney-chaotic",
+      "name": "An Introduction to Chaotic Dynamical Systems",
+      "author": "Robert Devaney",
+      "subject": "Dynamical Systems",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "secondary",
+      "free": false,
+      "url": "https://www.routledge.com/An-Introduction-To-Chaotic-Dynamical-Systems/Devaney/p/book/9780367236151",
+      "notes": "Next step after Strogatz.",
+      "roadmapRole": "Stage 1 dynamics intermediate"
+    },
+    {
+      "id": "katok-hass",
+      "name": "Introduction to the Modern Theory of Dynamical Systems",
+      "author": "Katok & Hasselblatt",
+      "subject": "Dynamical Systems",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "reference",
+      "free": false,
+      "url": "https://www.cambridge.org/core/books/introduction-to-the-modern-theory-of-dynamical-systems/63ABA95704BA77267DFDE33F08B8532F",
+      "notes": "Advanced dynamics reference.",
+      "roadmapRole": "Stage 1–3 dynamics advanced"
+    },
+    {
+      "id": "edgar-mtfg",
+      "name": "Measure, Topology, and Fractal Geometry",
+      "author": "Gerald Edgar",
+      "subject": "Fractal Geometry",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://link.springer.com/book/10.1007/978-0-387-74749-1",
+      "notes": "Bridge text connecting topology, measure, and fractals — start early.",
+      "roadmapRole": "Early fractal bridge"
+    },
+    {
+      "id": "barnsley-everywhere",
+      "name": "Fractals Everywhere",
+      "author": "Michael Barnsley",
+      "subject": "Fractal Geometry",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://www.elsevier.com/books/fractals-everywhere/barnsley/978-0-12-079061-6",
+      "notes": "IFS, chaos game, fractal interpolation.",
+      "roadmapRole": "IFS track primary"
+    },
+    {
+      "id": "falconer-fg",
+      "name": "Fractal Geometry: Mathematical Foundations and Applications",
+      "author": "Kenneth Falconer",
+      "subject": "Fractal Geometry",
+      "difficulty": "intermediate",
+      "type": "book",
+      "role": "primary",
+      "free": false,
+      "url": "https://www.wiley.com/en-us/Fractal+Geometry%3A+Mathematical+Foundations+and+Applications%2C+3rd+Edition-p-9781119942399",
+      "notes": "Central serious fractal-geometry textbook.",
+      "roadmapRole": "Stage 2 core fractal geometry"
+    },
+    {
+      "id": "mattila-gmt",
+      "name": "Geometry of Sets and Measures in Euclidean Spaces",
+      "author": "Pertti Mattila",
+      "subject": "Geometric Measure Theory",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "optional",
+      "free": false,
+      "url": "https://www.cambridge.org/core/books/geometry-of-sets-and-measures-in-euclidean-spaces/9780521655958",
+      "notes": "Advanced GMT after Falconer — not required to begin research.",
+      "roadmapRole": "Stage 3 advanced GMT"
+    },
+    {
+      "id": "edgar-ipfm",
+      "name": "Integral, Probability, and Fractal Measures",
+      "author": "Gerald Edgar",
+      "subject": "Fractal Measures",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "optional",
+      "free": false,
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-2958-0",
+      "notes": "Bridge for integration, probability, and fractal measures.",
+      "roadmapRole": "Stage 3 fractal measures"
+    },
+    {
+      "id": "kigami-analysis",
+      "name": "Analysis on Fractals",
+      "author": "Jun Kigami",
+      "subject": "Fractal Analysis",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "optional",
+      "free": false,
+      "url": "https://www.cambridge.org/core/books/analysis-on-fractals/9780521793216",
+      "notes": "ADVANCED — Laplacians, Dirichlet forms on fractals. Not a prereq for early research.",
+      "roadmapRole": "Stage 3 fractal analysis"
+    },
+    {
+      "id": "strichartz-de",
+      "name": "Differential Equations on Fractals",
+      "author": "Robert Strichartz",
+      "subject": "Fractal Analysis",
+      "difficulty": "advanced",
+      "type": "book",
+      "role": "secondary",
+      "free": false,
+      "url": "https://press.princeton.edu/books/paperback/9780691127316/differential-equations-on-fractals",
+      "notes": "Companion advanced resource for analysis on fractals.",
+      "roadmapRole": "Stage 3 fractal analysis secondary"
+    },
+    {
+      "id": "mandelbrot-nature",
+      "name": "The Fractal Geometry of Nature",
+      "author": "Benoit Mandelbrot",
+      "subject": "Fractal Geometry",
+      "difficulty": "introductory",
+      "type": "book",
+      "role": "reference",
+      "free": false,
+      "url": "https://us.macmillan.com/books/9780716711865/thefractalgeometryofnature",
+      "notes": "Historical and conceptual inspiration — not a textbook.",
+      "roadmapRole": "Inspiration / context"
+    },
+    {
+      "id": "tpil4",
+      "name": "Theorem Proving in Lean 4",
+      "author": "Lean Community",
+      "subject": "Lean",
+      "difficulty": "introductory",
+      "type": "documentation",
+      "role": "primary",
+      "free": true,
+      "openAccess": true,
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+      "notes": "Official Lean 4 tutorial — start here.",
+      "roadmapRole": "Lean Level 0–1"
+    },
+    {
+      "id": "mil",
+      "name": "Mathematics in Lean",
+      "author": "Lean Community",
+      "subject": "Lean",
+      "difficulty": "intermediate",
+      "type": "documentation",
+      "role": "primary",
+      "free": true,
+      "openAccess": true,
+      "url": "https://leanprover-community.github.io/mathematics_in_lean/",
+      "notes": "Work through with .lean files — do not merely read.",
+      "roadmapRole": "Lean Level 2"
+    },
+    {
+      "id": "lean4-docs",
+      "name": "Lean 4 Documentation",
+      "author": "Lean FRO",
+      "subject": "Lean",
+      "difficulty": "introductory",
+      "type": "documentation",
+      "role": "reference",
+      "free": true,
+      "openAccess": true,
+      "url": "https://lean-lang.org/lean4/doc/",
+      "notes": "Language reference and tooling.",
+      "roadmapRole": "Lean reference"
+    },
+    {
+      "id": "mathlib4-docs",
+      "name": "Mathlib 4 Documentation",
+      "author": "Lean Community",
+      "subject": "Lean",
+      "difficulty": "intermediate",
+      "type": "documentation",
+      "role": "primary",
+      "free": true,
+      "openAccess": true,
+      "url": "https://leanprover-community.github.io/mathlib4_docs/",
+      "notes": "Search theorems; check existing formalizations before reinventing.",
+      "roadmapRole": "Lean Level 3+"
+    }
+  ]
+}

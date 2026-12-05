@@ -52,6 +52,16 @@
 		});
 
 	// Dropdowns.
+		// Keep the two math destinations in the shared Academics menu, including
+		// the mobile menu generated below. Resolve from this script for nested pages.
+		var siteRoot = new URL('../../', document.currentScript.src);
+		var academicsMenu = $('#nav > ul > li').filter(function() {
+			return $(this).children('a').first().text().trim() === 'Academics';
+		}).children('ul');
+		if (academicsMenu.length) {
+			$('<li>').append($('<a>', { href: new URL('fractal-roadmap/', siteRoot).href, text: 'Fractal Research Roadmap' })).appendTo(academicsMenu);
+			$('<li>').append($('<a>', { href: new URL('academics/graduate-math.html', siteRoot).href, text: 'Graduate Math & Opportunities' })).appendTo(academicsMenu);
+		}
 		$('#nav > ul').dropotron({
 			mode: 'fade',
 			noOpenerFade: true,
