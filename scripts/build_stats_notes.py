@@ -1,7 +1,7 @@
 """Build the static statistics notebook. Run with Python 3; no dependencies.
 
 Edit academics/statistics/_content/*.html and catalog.json, then rerun this file.
-Course PDFs stay outside the repository; references use filenames and PDF page numbers.
+Public notes are organized by topic; reading references point to the textbook.
 """
 from pathlib import Path
 import html
@@ -77,35 +77,35 @@ def build():
             if 0 <= j < len(modules):
                 other = modules[j]
                 sequence += f'<a href="{other["slug"]}.html"><span>{label}</span>{html.escape(other["title"])}</a>'
-        course = m['course']
-        sidebar = f'''<aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
-<p class="stats-eyebrow">On this page</p><ol>{toc}<li><a href="#sources">Source trail</a></li></ol>
+        part = m['part']
+        sidebar = f'''<aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← All statistics topics</a>
+<p class="stats-eyebrow">On this page</p><ol>{toc}<li><a href="#sources">Further reading</a></li></ol>
 <div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
 <a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside>'''
-        body = f'''<nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>{html.escape(course)}</span></nav>
+        body = f'''<nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>{html.escape(part)}</span></nav>
 <div class="stats-layout">{sidebar}<article class="stats-article" data-module="{m['slug']}">
-<header class="stats-title"><p class="stats-eyebrow">{html.escape(course)} · {html.escape(m['number'])}</p>
+<header class="stats-title"><p class="stats-eyebrow">{html.escape(part)} · {html.escape(m['number'])}</p>
 <h1>{html.escape(m['title'])}</h1><p class="stats-lead">{html.escape(m['description'])}</p>
 <p class="stats-prereq"><strong>Bring with you:</strong> {html.escape(m['prerequisites'])}</p></header>
 {content}
-<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul>{sources}</ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<section id="sources" class="stats-sources"><h2>Further reading</h2><p>For additional explanations and exercises, consult the following textbook sections. Page numbers refer to the printed seventh edition.</p><ul>{sources}</ul><p><a href="sources.html">Topic guide, conventions &amp; reading</a></p></section>
 <label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
 <nav class="stats-sequence" aria-label="Module sequence">{sequence}</nav></article></div>'''
         (DEST / (m['slug'] + '.html')).write_text(page(m['title'], m['description'], body), encoding='utf-8')
 
     cards = ''
-    for course, label in [('Stats I', 'Probability, distributions & dependence'), ('Stats II', 'Sampling, estimation & testing'), ('Reference', 'Keep within reach')]:
-        group = [m for m in modules if m['course'] == course]
-        cards += f'<section class="stats-course" id="{course.lower().replace(" ", "-")}"><header><p class="stats-eyebrow">{course}</p><h2>{label}</h2></header><div class="stats-cards">'
+    for part, anchor, label in [('Probability & distributions', 'probability', 'Probability, distributions & dependence'), ('Transformations & inference', 'inference', 'Transformations, sampling, estimation & testing'), ('Reference', 'reference', 'Keep within reach')]:
+        group = [m for m in modules if m['part'] == part]
+        cards += f'<section class="stats-part" id="{anchor}"><header><p class="stats-eyebrow">{html.escape(part)}</p><h2>{label}</h2></header><div class="stats-cards">'
         for m in group:
-            search = html.escape(' '.join([m['title'], m['description'], m.get('keywords', ''), course]), quote=True)
+            search = html.escape(' '.join([m['title'], m['description'], m.get('keywords', ''), part]), quote=True)
             cards += f'''<article class="stats-card" data-search="{search}" data-card="{m['slug']}"><p class="stats-eyebrow">{html.escape(m['number'])}<span class="stats-reviewed" hidden> · Reviewed</span></p><h3><a href="statistics/{m['slug']}.html">{html.escape(m['title'])}</a></h3><p>{html.escape(m['description'])}</p></article>'''
         cards += '</div></section>'
     intro = (SOURCE / 'introduction.html').read_text(encoding='utf-8')
-    body = f'''<article class="stats-index"><header class="stats-title"><p class="stats-eyebrow">MATH 501 &amp; 502 · Graduate study notebook</p><h1>Mathematical Statistics</h1><p class="stats-lead">Build the intuition. Follow the mathematics. Come back when you need the details.</p><p>Two courses, organized into {len([m for m in modules if m['course'] != 'Reference'])} focused modules, plus a notation guide, practice collection, and source map.</p></header>{intro}
-<section class="stats-find" aria-label="Find notes"><label for="stats-search">Find a topic</label><input type="search" id="stats-search" placeholder="Try Bayes, gamma, sufficiency, confidence interval…" autocomplete="off"><p id="stats-search-status" role="status" aria-live="polite">Browse the course sequence below.</p><p id="stats-progress"></p><a id="stats-resume" hidden>Continue your last module →</a></section>
+    body = f'''<article class="stats-index"><header class="stats-title"><p class="stats-eyebrow">A guide to probability &amp; statistical inference</p><h1>Mathematical Statistics</h1><p class="stats-lead">Build the intuition. Follow the mathematics. Come back when you need the details.</p><p>{len([m for m in modules if m['part'] != 'Reference'])} connected topics, from probability foundations to likelihood ratio tests, with a notation guide and worked practice.</p></header>{intro}
+<section class="stats-find" aria-label="Find notes"><label for="stats-search">Find a topic</label><input type="search" id="stats-search" placeholder="Try Bayes, gamma, sufficiency, confidence interval…" autocomplete="off"><p id="stats-search-status" role="status" aria-live="polite">Browse the topic sequence below.</p><p id="stats-progress"></p><a id="stats-resume" hidden>Continue your last module →</a></section>
 {cards}<p id="stats-empty" hidden>No modules match. Try a broader term or clear the search.</p></article>'''
-    (ROOT / 'academics/statistics.html').write_text(page('Course notes', 'Graduate mathematical statistics notes for MATH 501 and MATH 502: probability, inference, worked derivations, and practice.', body, True), encoding='utf-8')
+    (ROOT / 'academics/statistics.html').write_text(page('Mathematical statistics notes', 'Graduate mathematical statistics notes: probability, distributions, statistical inference, worked derivations, and practice.', body, True), encoding='utf-8')
     print(f'Built statistics index and {len(modules)} pages.')
 
 

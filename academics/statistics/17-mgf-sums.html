@@ -26,21 +26,21 @@
 <li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
 <li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
 </ul></nav>
-<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats II</span></nav>
-<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
-<p class="stats-eyebrow">On this page</p><ol><li><a href="#product">Independence converts a sum to a product</a></li><li><a href="#families">Identify exact sum distributions</a></li><li><a href="#normal-squares">Standard normal squares produce chi-square</a></li><li><a href="#scaling">Scale the argument to identify a pivot</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Transformations &amp; inference</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← All statistics topics</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#product">Independence converts a sum to a product</a></li><li><a href="#families">Identify exact sum distributions</a></li><li><a href="#normal-squares">Standard normal squares produce chi-square</a></li><li><a href="#scaling">Scale the argument to identify a pivot</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Further reading</a></li></ol>
 <div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
 <a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="17-mgf-sums">
-<header class="stats-title"><p class="stats-eyebrow">Stats II · II.4</p>
+<header class="stats-title"><p class="stats-eyebrow">Transformations &amp; inference · II.4</p>
 <h1>MGFs of sums &amp; linear combinations</h1><p class="stats-lead">Derive exact distributions of independent sums and standardized normal squares.</p>
 <p class="stats-prereq"><strong>Bring with you:</strong> MGF uniqueness and independence.</p></header>
 <section><h2 id="product">1. Independence converts a sum to a product</h2>
-<div class="result"><p>For mutually independent \(X_1,\ldots,X_n\) whose mgfs are finite near zero,</p><div class="equation">\[M_{\sum_iX_i}(t)=\prod_iM_{X_i}(t),\qquad M_{\sum_i(a_iX_i+b_i)}(t)=e^{t\sum_i b_i}\prod_iM_{X_i}(a_it).\]</div></div>
+<div class="result"><p>For mutually independent \(X_1,\ldots,X_n\) whose mgfs are finite near zero,</p><div class="equation">\[\begin{gathered}M_{\sum_iX_i}(t)=\prod_iM_{X_i}(t)\\[8pt]M_{\sum_i(a_iX_i+b_i)}(t)=e^{t\sum_i b_i}\prod_iM_{X_i}(a_it).\end{gathered}\]</div></div>
 <p>Exponentiating a sum gives a product; independence factors its expectation. Use a common neighborhood of zero on which every factor is finite. Pairwise independence alone is insufficient for arbitrary \(n\)-fold factorization.</p>
 <p>For an i.i.d. sample with common mgf \(M_X\), \(M_{\bar X}(t)=[M_X(t/n)]^n\). The \(t/n\) substitution reflects averaging; using \([M_X(t)]^n/n\) does not.</p></section>
 <section><h2 id="families">2. Identify exact sum distributions</h2>
 <p><strong>Poisson:</strong> multiplying \(\exp\{\lambda_i(e^t-1)\}\) gives \(\exp\{(\sum_i\lambda_i)(e^t-1)\}\). Hence independent Poisson counts add with their means.</p>
-<p><strong>Gamma:</strong> if \(X_i\sim\operatorname{Gamma}(a_i,b)\) with a shared scale \(b\), then</p><div class="equation">\[\prod_i(1-bt)^{-a_i}=(1-bt)^{-\sum_i a_i},\quad \sum_iX_i\sim\operatorname{Gamma}\!\left(\sum_i a_i,b\right).\]</div>
+<p><strong>Gamma:</strong> if \(X_i\sim\operatorname{Gamma}(a_i,b)\) with a shared scale \(b\), then</p><div class="equation">\[\begin{gathered}\prod_i(1-bt)^{-a_i}=(1-bt)^{-\sum_i a_i}\\[8pt]\sum_iX_i\sim\operatorname{Gamma}\!\left(\sum_i a_i,b\right).\end{gathered}\]</div>
 <p>The common scale matters. Gamma variables with different scales do not generally have a gamma sum.</p>
 <p><strong>Normal:</strong> if independent \(X_i\sim N(\mu_i,\sigma_i^2)\), then</p><div class="equation">\[M_{\sum_i a_iX_i}(t)=\exp\!\left[t\sum_i a_i\mu_i+\frac{t^2}2\sum_i a_i^2\sigma_i^2\right].\]</div>
 <p>Uniqueness identifies a normal distribution with precisely those moments. At least one nonzero coefficient gives positive variance when each \(\sigma_i^2&gt;0\).</p></section>
@@ -53,7 +53,7 @@
 <p>A recognizable expression must be accompanied by its domain and uniqueness argument. Matching only the first two derivatives would establish moments, not the full law.</p></section>
 <section><h2 id="practice">5. Check your understanding</h2><p>For independent \(X\sim\operatorname{Gamma}(2,3)\), \(Y\sim\operatorname{Gamma}(4,3)\), identify \(X+Y\), \(2(X+Y)/3\), and \((X+Y)/6\).</p><details data-solution><summary>Reveal solution</summary><p>The sum is \(\operatorname{Gamma}(6,3)\). Scaling by \(2/3\) gives \(\operatorname{Gamma}(6,2)=\chi^2_{12}\). Dividing the sum by 6 gives \(\operatorname{Gamma}(6,1/2)\), with mean 3 and variance \(3/2\). Positive scaling multiplies the scale parameter, not the shape.</p></details></section>
 
-<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_502_Math_Stat_II_Week 1 (1).pdf, PDF pp. 45–60; textbook §6.5.</li><li>Mathematical Statistics with Applications, 7th ed., §§6.5, printed pp. 318–322 (PDF pp. 343–347).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<section id="sources" class="stats-sources"><h2>Further reading</h2><p>For additional explanations and exercises, consult the following textbook sections. Page numbers refer to the printed seventh edition.</p><ul><li>Mathematical Statistics with Applications, 7th ed., §§6.5, printed pp. 318–322.</li></ul><p><a href="sources.html">Topic guide, conventions &amp; reading</a></p></section>
 <label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
 <nav class="stats-sequence" aria-label="Module sequence"><a href="16-density-transformations.html"><span>Previous</span>Change of variables for densities</a><a href="18-order-statistics.html"><span>Next</span>Order statistics &amp; extremes</a></nav></article></div></main>
 <footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>

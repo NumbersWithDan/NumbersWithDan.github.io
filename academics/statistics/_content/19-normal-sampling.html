@@ -1,6 +1,6 @@
 <section><h2 id="sample">1. An exact toolkit under normal sampling</h2>
 <p>Assume \(X_1,\ldots,X_n\) are i.i.d. \(N(\mu,\sigma^2)\), \(n\ge2\), \(\sigma>0\). Define \(\bar X=n^{-1}\sum_iX_i\) and \(S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2\).</p>
-<div class="result"><div class="equation">\[\bar X\sim N(\mu,\sigma^2/n),\qquad Q=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\qquad \bar X\ \perp\ S^2.\]</div></div>
+<div class="result"><div class="equation">\[\begin{gathered}\bar X\sim N(\mu,\sigma^2/n)\\[8pt]Q=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}\\[8pt]\bar X\ \perp\ S^2.\end{gathered}\]</div></div>
 <p>The first result follows from normal linear combinations. To understand the second, decompose the sum of standardized squares:</p><div class="equation">\[\sum_i\frac{(X_i-\mu)^2}{\sigma^2}=\sum_i\frac{(X_i-\bar X)^2}{\sigma^2}+\frac{n(\bar X-\mu)^2}{\sigma^2}.\]</div>
 <p>An orthogonal rotation of the standard-normal sample separates its mean direction from \(n-1\) independent residual directions. Their squared lengths give independent \(\chi^2_1\) and \(\chi^2_{n-1}\) components. Estimating the mean removes one residual degree of freedom because \(\sum_i(X_i-\bar X)=0\).</p>
 <div class="pitfall"><p>The variance-unbiasedness identity \(E(S^2)=\sigma^2\) needs finite-variance i.i.d. data. The chi-square law and independence of \(\bar X,S^2\) are stronger, specifically normal-sampling results.</p></div></section>
@@ -12,9 +12,9 @@
 <section><h2 id="f">3. F compares independent variance components</h2>
 <p>If \(Q_1\sim\chi^2_{\nu_1}\) and \(Q_2\sim\chi^2_{\nu_2}\) independently, then</p><div class="equation">\[F=\frac{Q_1/\nu_1}{Q_2/\nu_2}\sim F_{\nu_1,\nu_2}.\]</div>
 <p>For independent normal samples with sample variances \(S_1^2,S_2^2\),</p><div class="equation">\[\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,n_2-1}.\]</div>
-<p>The numerator and denominator degrees of freedom have an order. They switch on taking reciprocals: \(1/F\sim F_{\nu_2,\nu_1}\). Its density is</p><div class="equation">\[f_F(x)=\frac{\Gamma((\nu_1+\nu_2)/2)}{\Gamma(\nu_1/2)\Gamma(\nu_2/2)}
+<p>The numerator and denominator degrees of freedom have an order. They switch on taking reciprocals: \(1/F\sim F_{\nu_2,\nu_1}\). Its density is</p><div class="equation">\[\begin{gathered}f_F(x)=\frac{\Gamma((\nu_1+\nu_2)/2)}{\Gamma(\nu_1/2)\Gamma(\nu_2/2)}
 \left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}
-\frac{x^{\nu_1/2-1}}{(1+\nu_1x/\nu_2)^{(\nu_1+\nu_2)/2}},\quad x>0.\]</div>
+\frac{x^{\nu_1/2-1}}{(1+\nu_1x/\nu_2)^{(\nu_1+\nu_2)/2}}\\[8pt]x>0.\end{gathered}\]</div>
 <p>Its mean is \(\nu_2/(\nu_2-2)\) for \(\nu_2>2\). Its variance is \(2\nu_2^2(\nu_1+\nu_2-2)/[\nu_1(\nu_2-2)^2(\nu_2-4)]\) for \(\nu_2>4\). Denominator degrees of freedom control these moment restrictions.</p></section>
 <section><h2 id="quantiles">4. Critical values without notation ambiguity</h2>
 <p>In this notebook, \(q_p(D)\) always means the <strong>lower</strong> \(p\)-quantile of distribution \(D\). An upper-tail \(\alpha\) critical value is \(q_{1-\alpha}(D)\). The textbook often uses subscripts for upper-tail probabilities, so translate by the defining probability, not the letter.</p>

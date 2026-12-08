@@ -43,11 +43,17 @@ def structure():
         assert len(doc.ids) == len(set(doc.ids)), f'Duplicate ID: {p}'
         assert 'main' in doc.tags and 'h1' in doc.tags, p
         text = p.read_text(encoding='utf-8')
+        # These are public, topic-based notes; private course provenance belongs
+        # in maintenance records rather than generated pages or reading trails.
+        class_specific = r'\b(?:MATH[_ ]50[12]|TAMUC|Hasan|Week\s+\d|homework|lectures?|courses?|Stats I(?:I)?)\b'
+        assert not re.search(class_specific, text, re.I), f'Class-specific reference: {p}'
         def delimiters(s):
             return len(re.findall(r'(?<!\\)' + re.escape(s), text))
         assert delimiters(r'\(') == delimiters(r'\)'), f'Inline math: {p}'
         assert delimiters(r'\[') == delimiters(r'\]'), f'Display math: {p}'
         total_math += delimiters(r'\(') + delimiters(r'\[')
+        for display in re.finditer(r'(?<!\\)\\\[(.*?)\\\]', text, re.S):
+            assert not re.search(r'(?<!\\)\\[()]', display[1]), f'Inline delimiter inside display math: {p}'
         # Unknown tags often expose an unescaped inequality in a TeX span.
         standard = {'html','head','meta','title','link','script','body','a','div','header','h1','h2','h3','h4','p','nav','ul','ol','li','main','article','section','aside','span','strong','em','pre','code','details','summary','label','input','button','footer','br','figure','svg','path','line','text','circle','rect','polygon','figcaption'}
         assert set(doc.tags) <= standard, (p, set(doc.tags) - standard)
@@ -143,8 +149,10 @@ def numbers():
     claim('review','3.42393,8.57607',6+np.array([-1,1])*stats.norm.ppf(.98)*math.sqrt(64/75+36/50),[3.42393,8.57607],5e-6)
     # Test errors, p-values, power, and likelihood-ratio identities.
     claim('29-mean-tests','.00334027',2*stats.t.cdf((7.025-7.08)/(.044/math.sqrt(10)),9),.00334027,5e-9)
+    # Verify the reported SD's rounding from the original calibration data;
+    # the public example deliberately needs only the reported summary.
     raw=np.array([7.07,7,7.10,6.97,7,7.03,7.01,7.01,6.98,7.08])
-    claim('29-mean-tests','.0440328',raw.std(ddof=1),.0440328,5e-8)
+    close(raw.std(ddof=1),.0440328,5e-8)
     close(stats.binom.cdf(18,20,.8),.930825,5e-7)
     close(stats.binom.sf(18,20,.6),.00052405,5e-9)
     close(2*stats.norm.cdf(-.2/(.5/math.sqrt(50))),.00467773,5e-9)

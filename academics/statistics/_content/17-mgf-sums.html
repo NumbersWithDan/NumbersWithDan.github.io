@@ -1,10 +1,10 @@
 <section><h2 id="product">1. Independence converts a sum to a product</h2>
-<div class="result"><p>For mutually independent \(X_1,\ldots,X_n\) whose mgfs are finite near zero,</p><div class="equation">\[M_{\sum_iX_i}(t)=\prod_iM_{X_i}(t),\qquad M_{\sum_i(a_iX_i+b_i)}(t)=e^{t\sum_i b_i}\prod_iM_{X_i}(a_it).\]</div></div>
+<div class="result"><p>For mutually independent \(X_1,\ldots,X_n\) whose mgfs are finite near zero,</p><div class="equation">\[\begin{gathered}M_{\sum_iX_i}(t)=\prod_iM_{X_i}(t)\\[8pt]M_{\sum_i(a_iX_i+b_i)}(t)=e^{t\sum_i b_i}\prod_iM_{X_i}(a_it).\end{gathered}\]</div></div>
 <p>Exponentiating a sum gives a product; independence factors its expectation. Use a common neighborhood of zero on which every factor is finite. Pairwise independence alone is insufficient for arbitrary \(n\)-fold factorization.</p>
 <p>For an i.i.d. sample with common mgf \(M_X\), \(M_{\bar X}(t)=[M_X(t/n)]^n\). The \(t/n\) substitution reflects averaging; using \([M_X(t)]^n/n\) does not.</p></section>
 <section><h2 id="families">2. Identify exact sum distributions</h2>
 <p><strong>Poisson:</strong> multiplying \(\exp\{\lambda_i(e^t-1)\}\) gives \(\exp\{(\sum_i\lambda_i)(e^t-1)\}\). Hence independent Poisson counts add with their means.</p>
-<p><strong>Gamma:</strong> if \(X_i\sim\operatorname{Gamma}(a_i,b)\) with a shared scale \(b\), then</p><div class="equation">\[\prod_i(1-bt)^{-a_i}=(1-bt)^{-\sum_i a_i},\quad \sum_iX_i\sim\operatorname{Gamma}\!\left(\sum_i a_i,b\right).\]</div>
+<p><strong>Gamma:</strong> if \(X_i\sim\operatorname{Gamma}(a_i,b)\) with a shared scale \(b\), then</p><div class="equation">\[\begin{gathered}\prod_i(1-bt)^{-a_i}=(1-bt)^{-\sum_i a_i}\\[8pt]\sum_iX_i\sim\operatorname{Gamma}\!\left(\sum_i a_i,b\right).\end{gathered}\]</div>
 <p>The common scale matters. Gamma variables with different scales do not generally have a gamma sum.</p>
 <p><strong>Normal:</strong> if independent \(X_i\sim N(\mu_i,\sigma_i^2)\), then</p><div class="equation">\[M_{\sum_i a_iX_i}(t)=\exp\!\left[t\sum_i a_i\mu_i+\frac{t^2}2\sum_i a_i^2\sigma_i^2\right].\]</div>
 <p>Uniqueness identifies a normal distribution with precisely those moments. At least one nonzero coefficient gives positive variance when each \(\sigma_i^2>0\).</p></section>

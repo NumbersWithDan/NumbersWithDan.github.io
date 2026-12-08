@@ -47,7 +47,7 @@ def paginate():
     writer.pages[1].merge_page(PdfReader(overlay).pages[0])
     writer.add_metadata({'/Title': 'Mathematical Statistics - Study Notes',
                          '/Author': 'Numbers With Dan',
-                         '/Subject': 'Stats I and II: rewritten course notes, worked solutions, and source references'})
+                         '/Subject': 'Probability and statistical inference: topic notes, worked solutions, and textbook reading'})
     temporary = PDF.with_suffix('.numbered.pdf')
     writer.write(temporary)
     # Reader has fully materialized the pages before replacement.

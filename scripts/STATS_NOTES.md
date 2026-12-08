@@ -1,7 +1,7 @@
 # Statistics notebook maintenance
 
 The public entry point is academics/statistics.html. There are 31 sequential
-course modules and three reference pages under academics/statistics/.
+topic modules and three reference pages under academics/statistics/.
 
 ## Single source of content
 
@@ -20,7 +20,7 @@ Do not edit the generated pages directly.
 The first pass was checked against the locally supplied Wackerly, Mendenhall &
 Scheaffer, *Mathematical Statistics with Applications*, seventh edition (939 PDF
 pages). Printed textbook page p corresponds to PDF position p + 25.
-Every course module has section references and both printed/PDF page locations.
+Every topic module has textbook section references and printed page locations.
 The seven Stats I lectures, six Stats II lectures, four Stats II solution sets,
 two Stats II exam prompts, and both comprehensive reviews informed coverage.
 Image-only solution/exam PDFs were rendered for visual reading.
@@ -28,7 +28,9 @@ Image-only solution/exam PDFs were rendered for visual reading.
 The review checked definitions, supports, parameter conventions, integrability,
 independence requirements, exact versus asymptotic claims, likelihood support
 indicators, score/global-maximization arguments, and confidence-pivot inversion.
-The source map records concrete corrections. The supplied textbook's Theorem
+The original review corrected variance-of-a-square, geometric-tail, chi-square
+quantile, pooled-variance, mean-test, and density-normalization errors in the
+private inputs. The supplied textbook's Theorem
 10.2 was visually checked: its r0 - r degrees-of-freedom difference is reversed
 under its own definitions; the notebook correctly uses r - r0.
 
@@ -47,8 +49,7 @@ solution expanded and module links rewritten into internal document destinations
 The output is academics/statistics/mathematical-statistics-notes.pdf.
 Original lecture PDFs and textbook pages are not embedded.
 
-Run the bundled PDF skill's artifact-operation marker before starting a new
-PDF-authoring session. The current session already ran it. For reproduction:
+For reproduction:
 
 1. Download the pinned MathJax 3.2.2 es5/tex-svg.js bundle from jsDelivr into
    tmp/stats-print/tex-svg.js. It stays local and ignored.
@@ -66,8 +67,27 @@ bookmarks, page numbers, and embedded vector equations. It is an artifact render
 job, separate from interactive browser QA.
 
 Review the rendered PDF pages with Poppler after any content/layout change.
-The copy saved in the user's course directory must match the final repository
+The copy saved in the user's study directory must match the final repository
 PDF by SHA-256.
 
 Temporary source extraction, render previews, and print HTML are ignored under
 tmp/stats-sources/ and tmp/stats-print/. Do not commit course-source extracts.
+
+## General reference revision - December 7, 2026
+
+Public content is organized into Probability & distributions and Transformations
+& inference, followed by three reference pages. The catalog uses `part` for these
+groups. The I/II module numbers identify those two parts; they are not class IDs.
+Keep existing page slugs and anchors stable for readers' bookmarks.
+
+Private class provenance above is a maintenance record only. Do not reintroduce
+instructor names, course IDs, weekly filenames, homework or exam references into
+the public fragments, catalog, generated pages, or printable edition. Public
+further-reading sections retain textbook sections and printed page numbers.
+The former coverage map is now a standalone topic guide and reading roadmap.
+
+Web and print styles provide larger paragraph, section, example, solution, and
+equation gaps. Longer display calculations use vertically stacked rows, and
+worked examples separate intermediate quantities from the final result. The
+print layout permits long examples and solutions to continue across pages while
+keeping individual equations and step labels with their associated calculations.

@@ -58,7 +58,7 @@
       c.hidden = !words.every(w => c.dataset.search.toLowerCase().includes(w));
       if (!c.hidden) count++;
     });
-    document.querySelectorAll('.stats-course').forEach(s => { s.hidden = ![...s.querySelectorAll('[data-search]')].some(c => !c.hidden); });
+    document.querySelectorAll('.stats-part').forEach(s => { s.hidden = ![...s.querySelectorAll('[data-search]')].some(c => !c.hidden); });
     document.getElementById('stats-empty').hidden = count !== 0;
     document.getElementById('stats-search-status').textContent = `${count} of ${cards.length} pages shown.`;
   });

@@ -26,12 +26,12 @@
 <li><a href="../deep-learning/index.html">Deep Learning</a></li></ul></li>
 <li><a href="../../sports/index.html">Sports</a></li><li><a href="../../about/index.html">About</a></li>
 </ul></nav>
-<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Stats I</span></nav>
-<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← Course contents</a>
-<p class="stats-eyebrow">On this page</p><ol><li><a href="#model">Decide whether the count is binomial</a></li><li><a href="#derive">Derive the mass function and moments</a></li><li><a href="#tails">Translate tail statements before computing</a></li><li><a href="#proportion">From a count to a proportion</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Source trail</a></li></ol>
+<main id="notes-main" class="stats-shell"><nav class="stats-breadcrumb" aria-label="Breadcrumb"><a href="../statistics.html">Statistics</a><span aria-hidden="true"> / </span><span>Probability &amp; distributions</span></nav>
+<div class="stats-layout"><aside class="stats-sidebar"><details class="stats-navigation" open><summary>Contents &amp; study tools</summary><a href="../statistics.html">← All statistics topics</a>
+<p class="stats-eyebrow">On this page</p><ol><li><a href="#model">Decide whether the count is binomial</a></li><li><a href="#derive">Derive the mass function and moments</a></li><li><a href="#tails">Translate tail statements before computing</a></li><li><a href="#proportion">From a count to a proportion</a></li><li><a href="#practice">Check your understanding</a></li><li><a href="#sources">Further reading</a></li></ol>
 <div class="stats-tools"><button type="button" data-toggle-solutions>Show all solutions</button><button type="button" data-print>Print this module</button></div>
 <a href="reference.html">Notation &amp; R reference</a><a href="review.html">Cumulative practice</a></details></aside><article class="stats-article" data-module="04-binomial">
-<header class="stats-title"><p class="stats-eyebrow">Stats I · I.4</p>
+<header class="stats-title"><p class="stats-eyebrow">Probability &amp; distributions · I.4</p>
 <h1>Bernoulli trials &amp; binomial counts</h1><p class="stats-lead">Recognize the model, derive its pmf, and translate probability statements into tails.</p>
 <p class="stats-prereq"><strong>Bring with you:</strong> Discrete expectation and independence.</p></header>
 <section><h2 id="model">1. Decide whether the count is binomial</h2>
@@ -47,7 +47,7 @@
 <p>Expectation requires no independence in the sum; the variance formula uses the zero covariances between independent trials. If the indicators are correlated, the variance includes their covariance terms.</p></section>
 <section><h2 id="tails">3. Translate tail statements before computing</h2>
 <p>For integer \(k\), “at most \(k\)” means \(X\le k\), “fewer than \(k\)” means \(X\le k-1\), “at least \(k\)” means \(X\ge k\), and “more than \(k\)” means \(X&gt;k\).</p>
-<div class="equation">\[\begin{aligned}P(X\ge k)&amp;=1-F_X(k-1),\\P(X&gt;k)&amp;=1-F_X(k),\\P(a\le X\le b)&amp;=F_X(b)-F_X(a-1).\end{aligned}\]</div>
+<div class="equation">\[\begin{aligned}P(X\ge k)&amp;=1-F_X(k-1),\\[6pt]P(X&gt;k)&amp;=1-F_X(k),\\[6pt]P(a\le X\le b)&amp;=F_X(b)-F_X(a-1).\end{aligned}\]</div>
 <p>The one-unit shift matters because a discrete endpoint carries probability. For real CDF arguments use the largest supported integer not exceeding that argument.</p>
 <pre><code># X ~ Binomial(15, 0.4)
 dbinom(5, size=15, prob=.4)                 # exactly 5
@@ -57,9 +57,11 @@ pbinom(8, 15, .4) - pbinom(2, 15, .4)      # 3 through 8</code></pre>
 <section><h2 id="proportion">4. From a count to a proportion</h2>
 <p>The sample proportion is \(\hat p=X/n\), so</p><div class="equation">\[E(\hat p)=p,\qquad \operatorname{Var}(\hat p)=\frac{p(1-p)}n.\]</div>
 <p>This connects the probability model to inference. The parameter \(p\) is fixed but unknown in a basic binomial model; \(\hat p\) varies from sample to sample. Later, a mixture model will instead allow the underlying success probability itself to vary between groups.</p></section>
-<section><h2 id="practice">5. Check your understanding</h2><p>Four independent trials have success probability .3. Find \(P(X\ge2)\), \(P(X=2)\), and the standard deviation of \(X/4\).</p><details data-solution><summary>Reveal solution</summary><p>\(P(X=2)=6(.3)^2(.7)^2=.2646\). \(P(X\ge2)=1-[.7^4+4(.3)(.7)^3]=.3483\). The proportion’s standard deviation is \(\sqrt{.3(.7)/4}\approx .22913\). It is not \(\operatorname{SD}(X)/\sqrt4\); dividing \(X\) by four divides its standard deviation by four.</p></details></section>
+<section><h2 id="practice">5. Check your understanding</h2><p>Four independent trials have success probability .3. Find \(P(X\ge2)\), \(P(X=2)\), and the standard deviation of \(X/4\).</p><details data-solution><summary>Reveal solution</summary><p>\(P(X=2)=6(.3)^2(.7)^2=.2646\).</p>
+<div class="equation">\[P(X\ge2)=1-[.7^4+4(.3)(.7)^3]=.3483.\]</div>
+<p>The proportion’s standard deviation is \(\sqrt{.3(.7)/4}\approx .22913\). It is not \(\operatorname{SD}(X)/\sqrt4\); dividing \(X\) by four divides its standard deviation by four.</p></details></section>
 
-<section id="sources" class="stats-sources"><h2>Source trail</h2><p>Rewritten study notes following Dr. Nahid Hasan’s MATH 501/502 materials and the course’s Wackerly, Mendenhall &amp; Scheaffer textbook sequence. Page references below are <strong>PDF page positions</strong>, including title pages, rather than printed slide numbers. Examples are reworked and notation is standardized.</p><ul><li>MATH_501_TAMUC_S24 Week 2a.pdf, PDF pp. 15–32; textbook §3.4.</li><li>Mathematical Statistics with Applications, 7th ed., §§3.4, printed pp. 100–110 (PDF pp. 125–135).</li></ul><p><a href="sources.html">Full coverage map and corrections</a></p></section>
+<section id="sources" class="stats-sources"><h2>Further reading</h2><p>For additional explanations and exercises, consult the following textbook sections. Page numbers refer to the printed seventh edition.</p><ul><li>Mathematical Statistics with Applications, 7th ed., §§3.4, printed pp. 100–110.</li></ul><p><a href="sources.html">Topic guide, conventions &amp; reading</a></p></section>
 <label class="stats-complete"><input type="checkbox" data-complete> Mark this module reviewed on this device</label>
 <nav class="stats-sequence" aria-label="Module sequence"><a href="03-discrete-expectation.html"><span>Previous</span>Discrete distributions &amp; expectation</a><a href="05-moments-mgf.html"><span>Next</span>Moments &amp; generating functions</a></nav></article></div></main>
 <footer class="stats-footer"><p><a href="../statistics.html">Statistics notebook</a> · <a href="../index.html">All academics</a> · Numbers With Dan</p><p>Site design adapted from <a href="https://html5up.net">HTML5 UP</a>.</p></footer>

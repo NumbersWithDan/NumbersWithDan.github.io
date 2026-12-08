@@ -39,15 +39,15 @@ def assemble():
         fragment = fragment.replace('<details data-solution>', '<details data-solution open>')
         sources = ''.join(f'<li>{html.escape(s)}</li>' for s in m['sources'])
         contents.append(f'''<article class="book-module" id="{slug}">
-<header><p class="eyebrow">{html.escape(m['course'])} · {html.escape(m['number'])}</p>
+<header><p class="eyebrow">{html.escape(m['part'])} · {html.escape(m['number'])}</p>
 <h1>{html.escape(m['title'])}</h1><p class="lead">{html.escape(m['description'])}</p>
 <p class="prereq"><strong>Bring with you:</strong> {html.escape(m['prerequisites'])}</p>
-<p class="source-pointer"><a href="#source-{slug}">Source trail: module source index</a></p></header>
+<p class="source-pointer"><a href="#source-{slug}">Further reading: textbook sections</a></p></header>
 {fragment}
 </article>''')
         source_index.append(f'<section id="source-{slug}"><h2>{html.escape(m["number"])} · {html.escape(m["title"])}</h2><ul>{sources}</ul></section>')
         toc.append(f'<li><a href="#{slug}"><span>{html.escape(m["number"])}</span> {html.escape(m["title"])}</a></li>')
-    toc.append('<li><a href="#module-source-index"><span>Appendix</span> Module source index</a></li>')
+    toc.append('<li><a href="#module-source-index"><span>Appendix</span> Textbook reading index</a></li>')
 
     document = r'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Mathematical Statistics — Study Notes</title>
@@ -59,15 +59,16 @@ def assemble():
 @page {size:letter;margin:19mm 18mm 20mm}
 * {box-sizing:border-box}
 html {color:#152326;background:white}
-body {font-family:Source,Arial,sans-serif;font-size:10pt;line-height:1.4;margin:0}
+body {font-family:Source,Arial,sans-serif;font-size:10.5pt;line-height:1.65;margin:0}
 h1,h2,h3 {line-height:1.22;break-after:avoid;color:#173d3c}
 h1,h2 {font-family:Fraunces,Georgia,serif;font-weight:600}
 h1 {font-size:25pt;letter-spacing:-.025em;margin:0 0 12pt}
-h2 {font-size:15pt;margin:14pt 0 7pt}
-h3 {font-size:11.5pt;margin:10pt 0 5pt}
-p {margin:0 0 6pt;orphans:3;widows:3}
+h2 {font-size:15pt;margin:23pt 0 11pt}
+h3 {font-size:11.5pt;margin:16pt 0 8pt}
+p {margin:0 0 11pt;orphans:3;widows:3}
+.example p:has(> strong:first-child), details p:has(> strong:first-child) {break-after:avoid}
 ul,ol {padding-left:18pt;margin:6pt 0 8pt}
-li {margin-bottom:4pt;orphans:2;widows:2}
+li {margin-bottom:7pt;orphans:2;widows:2}
 a {color:#155e63;text-decoration:none}
 header {border-bottom:1pt solid #bdcbc6;padding-bottom:8pt;margin-bottom:11pt}
 .cover {break-after:page;padding-top:90pt}
@@ -77,18 +78,20 @@ header {border-bottom:1pt solid #bdcbc6;padding-bottom:8pt;margin-bottom:11pt}
 .eyebrow {font:600 8.5pt Mono,monospace;letter-spacing:.05em;text-transform:uppercase;color:#246661}
 .lead {font-size:12pt;color:#45595a}
 .prereq {font-size:9pt;margin-top:12pt;color:#45595a}
-.toc {break-after:page}
+.toc {break-after:page;line-height:1.4}
 .toc ol {list-style:none;padding:0;columns:2;column-gap:20pt}
 .toc li {margin:0;padding:5pt 20pt 5pt 0;border-bottom:.35pt solid #d4ddda;break-inside:avoid;font-size:9.5pt}
 .toc span {display:inline;font-size:8pt;color:#526767;margin-right:5pt}
 .book-module {break-before:page}
-.result,.example,.pitfall,.intuition {border-left:2pt solid #4f7772;padding:7pt 11pt;margin:9pt 0;background:#f6f8f7;break-inside:avoid}
+.result,.example,.pitfall,.intuition {border-left:2pt solid #4f7772;padding:12pt 13pt;margin:15pt 0;background:#f6f8f7}
 .pitfall {border-left-color:#9d7333;background:#fbf9f3}
 .result > :last-child,.example > :last-child,.pitfall > :last-child,.intuition > :last-child {margin-bottom:0}
-.equation {margin:7pt 0;padding:2pt 0;break-inside:avoid}
-mjx-container[display="true"] {margin:4pt 0 !important;max-width:100%}
+.equation {margin:12pt 0;padding:4pt 0;break-inside:avoid}
+mjx-container[display="true"] {margin:6pt 0 !important;max-width:100%}
 mjx-container {font-size:94% !important}
-details {border-top:.6pt solid #c5d1cd;border-bottom:.6pt solid #c5d1cd;padding:7pt 0;margin:8pt 0;break-inside:avoid}
+details {border-top:.6pt solid #c5d1cd;border-bottom:.6pt solid #c5d1cd;padding:12pt 0;margin:14pt 0}
+.worked-step {margin:14pt 0}
+.worked-step > p:first-child {margin-bottom:6pt}
 summary {font-weight:700;color:#235b56;list-style:none;break-after:avoid;margin-bottom:7pt}
 details > p:last-child {margin-bottom:0}
 pre {font:8pt/1.45 Mono,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f3;padding:10pt;break-inside:avoid}
@@ -99,7 +102,6 @@ pre code {font-size:inherit}
 .sources li {overflow-wrap:anywhere}
 .sources p {font-size:8.4pt}
 .source-pointer {font-size:8pt;color:#4c5d5d;margin-top:5pt}
-.book-module:not(#review) > section:last-of-type {break-inside:avoid}
 .source-index {break-before:page;font-size:8.5pt;line-height:1.32}
 .source-index section {break-inside:avoid}
 .source-index h2 {font-family:Source,Arial,sans-serif;font-size:10.5pt;margin:10pt 0 5pt}
@@ -110,15 +112,15 @@ figcaption {font-size:9pt;color:#45595a}
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}};</script>
 <script defer src="__MATHJAX__"></script>
 </head><body>
-<section class="cover"><p class="eyebrow">Numbers With Dan · MATH 501 / 502</p>
+<section class="cover"><p class="eyebrow">Numbers With Dan · Probability &amp; inference</p>
 <h1>Mathematical<br>Statistics</h1><p class="subtitle">A graduate study notebook<br>Probability · distributions · inference</p>
-<p class="edition">31 course modules, a notation and R reference, cumulative practice with complete solutions, and a source map.</p>
-<p>Based on Dr. Nahid Hasan’s course materials and Wackerly, Mendenhall &amp; Scheaffer, <em>Mathematical Statistics with Applications</em>, seventh edition.</p>
-<p>Reviewed against the supplied textbook and independently checked numerical examples.<br>Study edition · October 23, 2026</p>
-<p>Use the contents links or PDF bookmarks to move between modules. Each module starts on a new page. All expandable website solutions are included in full. Source trails are collected in the module source index at the back.</p></section>
+<p class="edition">31 connected topics, a notation and R reference, and cumulative practice with complete solutions.</p>
+<p>A guide to mathematical statistics, from probability foundations to statistical inference. Supporting reading: Wackerly, Mendenhall &amp; Scheaffer, <em>Mathematical Statistics with Applications</em>, seventh edition.</p>
+<p>Study edition · December 2026</p>
+<p>Use the contents links or PDF bookmarks to move between topics. Each module starts on a new page. All expandable website solutions are included in full. Textbook reading references appear in the index at the back.</p></section>
 <section class="toc"><h1>Contents</h1><p>Read in sequence, or use a module’s prerequisite line to rebuild a missing connection. Formulas use lower-tail quantiles and shape–scale gamma notation consistently.</p><ol>__TOC__</ol></section>
 __CONTENTS__
-<article class="source-index" id="module-source-index"><h1>Module source index</h1><p>Original rewritten notes based on the course and textbook locations below. Course page references are PDF positions; textbook references distinguish printed and PDF pages.</p>__SOURCE_INDEX__</article>
+<article class="source-index" id="module-source-index"><h1>Textbook reading index</h1><p>Further explanations and exercises in Wackerly, Mendenhall &amp; Scheaffer, seventh edition. Page numbers refer to the printed book.</p>__SOURCE_INDEX__</article>
 </body></html>'''
     document = document.replace('__BASE__', (ROOT / 'academics/statistics').as_uri() + '/')
     document = document.replace('__MATHJAX__', (OUT / 'tex-svg.js').as_uri())

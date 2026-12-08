@@ -1,7 +1,7 @@
 <section><h2 id="inversion">1. Reciprocal pivots reverse endpoint roles</h2>
 <p>Let \(Q=A(X)/\theta\) have a known positive continuous distribution, and suppose \(A(X)>0,\theta>0\). Write its lower quantiles as \(q_p\). Then</p><div class="equation">\[P\left(q_{\alpha/2}\le\frac{A(X)}{\theta}\le q_{1-\alpha/2}\right)=1-\alpha.\]</div>
 <p>Solving the left inequality gives an upper bound for \(\theta\); solving the right gives a lower bound:</p><div class="equation">\[\theta\in\left[\frac{A(X)}{q_{1-\alpha/2}},\frac{A(X)}{q_{\alpha/2}}\right].\]</div>
-<div class="pitfall"><p>The larger quantile goes in the lower endpoint’s denominator. Writing the defining probability first prevents the upper-tail/lower-tail notation ambiguity in the original homework sheets.</p></div></section>
+<div class="pitfall"><p>The larger quantile goes in the lower endpoint’s denominator. Writing the defining probability first prevents ambiguity between upper-tail and lower-tail quantile conventions.</p></div></section>
 <section><h2 id="variance">2. Exact normal variance and SD intervals</h2>
 <p>For an i.i.d. normal sample with \(n\ge2\), the pivot \(Q=(n-1)S^2/\sigma^2\sim\chi^2_{n-1}\) gives</p><div class="equation">\[\sigma^2\in\left[\frac{(n-1)S^2}{q_{1-\alpha/2}(\chi^2_{n-1})},\frac{(n-1)S^2}{q_{\alpha/2}(\chi^2_{n-1})}\right].\]</div>
 <p>To get an interval for \(\sigma\), take square roots of both endpoints. This preserves coverage because square root is increasing. The interval is asymmetric; no symmetric “estimate ± margin” shortcut generally represents it.</p>
@@ -10,7 +10,7 @@
 <section><h2 id="gamma">3. Gamma scale and exponential mean intervals</h2>
 <p>If \(X_i\) are i.i.d. \(\operatorname{Gamma}(a,b)\), with known shape \(a>0\) and unknown scale \(b>0\), their sum is \(\operatorname{Gamma}(na,b)\). Hence</p><div class="equation">\[Q=\frac{2\sum_iX_i}{b}\sim\chi^2_{2na}.\]</div>
 <p>The exact equal-tail interval is</p><div class="equation">\[b\in\left[\frac{2\sum_iX_i}{q_{1-\alpha/2}(\chi^2_{2na})},\frac{2\sum_iX_i}{q_{\alpha/2}(\chi^2_{2na})}\right].\]</div>
-<p>The known-shape condition is essential; estimating shape and substituting it in the degrees of freedom does not preserve this exact pivot. Exponential sampling is the special case \(a=1,b=\theta\), so the degrees of freedom are \(2n\). For the course’s \(a=2\) example, they are \(4n\).</p>
+<p>The known-shape condition is essential; estimating shape and substituting it in the degrees of freedom does not preserve this exact pivot. Exponential sampling is the special case \(a=1,b=\theta\), so the degrees of freedom are \(2n\). For the \(a=2\) example, they are \(4n\).</p>
 <div class="example"><h3>Example: exponential mean</h3><p>With \(n=7\), \(\bar x=4.77\), the numerator is \(2n\bar x=66.78\). The 95% interval is \(66.78/[q_{.975}(\chi^2_{14}),q_{.025}(\chi^2_{14})]\), with division understood endpoint by endpoint, approximately \((2.55676,11.86414)\).</p></div>
 <pre><code>n &lt;- 7
 total &lt;- n * 4.77

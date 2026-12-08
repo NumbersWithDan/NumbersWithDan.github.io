@@ -3,9 +3,10 @@
 <ol><li>Write the parameter space and full likelihood, including support.</li><li>Simplify only factors independent of the parameter.</li><li>Solve interior score equations where differentiable.</li><li>Check curvature, boundaries, and limits; establish the global maximum.</li><li>State whether the maximizer exists in the actual parameter space.</li></ol>
 <p>An open parameter space can have an unattained supremum. Passing to its closure changes the model; describe that extension explicitly.</p></section>
 <section><h2 id="gamma">2. Exponential and known-shape gamma scale</h2>
-<p>For i.i.d. \(\operatorname{Gamma}(a,b)\), known \(a>0\), and positive observations, let \(T=\sum_i x_i>0\). Ignoring data-only terms,</p><div class="equation">\[\ell(b)=-na\log b-T/b+C,\quad \ell'(b)=\frac{T-nab}{b^2}.\]</div>
+<p>For i.i.d. \(\operatorname{Gamma}(a,b)\), known \(a>0\), and positive observations, let \(T=\sum_i x_i>0\).</p>
+<p>Ignoring data-only terms,</p><div class="equation">\[\ell(b)=-na\log b-T/b+C,\quad \ell'(b)=\frac{T-nab}{b^2}.\]</div>
 <p>The derivative is positive below \(T/(na)\) and negative above it, proving a unique global maximum:</p><div class="equation">\[\hat b=\frac{T}{na}=\frac{\bar x}{a}.\]</div>
-<p>At that point \(\ell''(\hat b)=-na/\hat b^2<0\); also \(\ell(b)\to-\infty\) at \(0^+\) and \(+\infty\). The exponential case \(a=1\) gives \(\hat b=\bar x\); the final-exam density with \(a=2\) gives \(\hat b=\bar x/2\).</p></section>
+<p>At that point \(\ell''(\hat b)=-na/\hat b^2<0\); also \(\ell(b)\to-\infty\) at \(0^+\) and \(+\infty\). The exponential case \(a=1\) gives \(\hat b=\bar x\); the known-shape model with \(a=2\) gives \(\hat b=\bar x/2\).</p></section>
 <section><h2 id="binomial">3. Binomial boundary data</h2>
 <p>If \(X_i\sim\operatorname{Bin}(m,p)\), known \(m\), and \(T=\sum_i x_i\), then \(\ell(p)=T\log p+(nm-T)\log(1-p)+C\).</p>
 <p>For \(0<T<nm\), the score equation gives \(\hat p=T/(nm)\), and strict concavity proves global optimality. If \(T=0\), likelihood decreases on \(0<p<1\); if \(T=nm\), it increases there.</p>

@@ -38,7 +38,7 @@ const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       path: output, format: 'Letter', printBackground: true, preferCSSPageSize: true,
       displayHeaderFooter: true, tagged: true, outline: true,
       headerTemplate: '<div style="font:8px Arial;color:#60706b;width:100%;margin:0 68px;">NUMBERS WITH DAN · MATHEMATICAL STATISTICS</div>',
-      footerTemplate: '<div style="font:9px Arial;color:#60706b;width:100%;margin:0 68px;display:flex;justify-content:space-between;"><span>Study edition · October 2026</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+      footerTemplate: '<div style="font:9px Arial;color:#60706b;width:100%;margin:0 68px;display:flex;justify-content:space-between;"><span>Study edition · December 2026</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     });
     console.log(JSON.stringify({output, bytes:fs.statSync(output).size, audit}, null, 2));
   } finally { await browser.close(); }

@@ -8,7 +8,7 @@
 <p>For the sales example, \(E(Y)=\int_0^2 y(y/2)dy=4/3\). Thus \(E(X)=E(Y/2)=2/3\), without finding the marginal density of sales.</p></section>
 <section><h2 id="variance">3. Total variance separates two sources of uncertainty</h2>
 <div class="result"><p>If \(E(X^2)<\infty\),</p><div class="equation">\[\operatorname{Var}(X)=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}[E(X\mid Y)].\]</div></div>
-<p>Derive it using conditional second moments:</p><div class="equation">\[\begin{aligned}E[v(Y)]&=E(X^2)-E[m(Y)^2],\\\operatorname{Var}[m(Y)]&=E[m(Y)^2]-[E(X)]^2.\end{aligned}\]</div>
+<p>Derive it using conditional second moments:</p><div class="equation">\[\begin{aligned}E[v(Y)]&=E(X^2)-E[m(Y)^2],\\[6pt]\operatorname{Var}[m(Y)]&=E[m(Y)^2]-[E(X)]^2.\end{aligned}\]</div>
 <p>Add the lines and the intermediate term cancels. The first component is average within-group variation; the second is variation between group means. Both are nonnegative. Conditioning can reduce expected residual variance even though a particular conditional variance can exceed the unconditional one.</p>
 <p>The related total-covariance identity, for finite second moments, is</p><div class="equation">\[\operatorname{Cov}(X,Z)=E[\operatorname{Cov}(X,Z\mid Y)]+\operatorname{Cov}(E[X\mid Y],E[Z\mid Y]).\]</div></section>
 <section><h2 id="mixture">4. Random success probabilities create extra variation</h2>

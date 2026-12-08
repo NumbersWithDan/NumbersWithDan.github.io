@@ -8,7 +8,7 @@
 <p>The limits depend on the support. Sketching the region is often more valuable than beginning with an antiderivative. A triangular support produces coordinate-dependent limits; it cannot be treated as a rectangle.</p>
 <div class="example"><h3>Example: uniform density on a triangle</h3><p>Let \(f_{X,Y}(x,y)=2\) for \(0<x<y<1\). The support has area \(1/2\), so the density is normalized. Vertical and horizontal slices give</p><div class="equation">\[f_X(x)=\int_x^1 2\,dy=2(1-x),\quad f_Y(y)=\int_0^y2\,dx=2y,\qquad 0<x,y<1.\]</div><p>For \(P(X<Y/2)\), the integration region has \(0<y<1\) and \(0<x<y/2\). Its probability is \(\int_0^1\int_0^{y/2}2\,dx\,dy=1/2\).</p></div></section>
 <section><h2 id="conditional">3. A conditional distribution is a normalized slice</h2>
-<div class="equation">\[p_{X\mid Y}(x\mid y)=\frac{p_{X,Y}(x,y)}{p_Y(y)}\quad[p_Y(y)>0],\qquad f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}\quad[f_Y(y)>0].\]</div>
+<div class="equation">\[\begin{gathered}p_{X\mid Y}(x\mid y)=\frac{p_{X,Y}(x,y)}{p_Y(y)}\\[8pt][p_Y(y)>0]\\[8pt]f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}\\[8pt][f_Y(y)>0].\end{gathered}\]</div>
 <p>For the triangle example, \(f_{X\mid Y}(x\mid y)=1/y\) on \(0<x<y\). Thus \(X\mid Y=y\sim U(0,y)\). With \(y=.8\), \(P(X<.2\mid Y=.8)=.2/.8=.25\).</p>
 <p>For continuous \(Y\), the event \(\{Y=y\}\) has probability zero. The conditional-density formula defines a regular conditional law through densities; it is not a direct application of a positive-event ratio \(P(A\cap B)/P(B)\). Values where \(f_Y(y)=0\) need not have a uniquely specified conditional law.</p></section>
 <section><h2 id="expectations">4. Compute functions from the joint law</h2>
