@@ -5,6 +5,10 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (curriculum) {
   'use strict';
   const KEY = 'fractal-roadmap-progress-v1';
+  let activeKey = KEY;
+  const subscribers = new Set();
+  function setAccount(id) { activeKey = id ? KEY + ':account:' + id : KEY; }
+  function subscribe(fn) { subscribers.add(fn); return () => subscribers.delete(fn); }
   const GOALS = Object.assign(Object.create(null),Object.fromEntries(curriculum.cities.flatMap(c => c.goals).map(g => [g.id, g])));
   const CITIES = Object.assign(Object.create(null),Object.fromEntries(curriculum.cities.map(c => [c.id,c])));
   const REQUIRED = curriculum.required;
@@ -20,10 +24,16 @@
     return v;
   }
   function read(storage) {
-    const raw = storage.getItem(KEY);
+    const raw = storage.getItem(activeKey);
     return raw ? validate(JSON.parse(raw)) : {schemaVersion: 2, version: 2, completedMilestones: {}};
   }
-  function save(storage, state) { validate(state); storage.setItem(KEY, JSON.stringify(state)); return state; }
+  function save(storage, state) {
+    validate(state);
+    const before=read(storage);
+    storage.setItem(activeKey, JSON.stringify(state));
+    subscribers.forEach(fn => fn(state,before,activeKey));
+    return state;
+  }
   function ready(state) {
     const done = state.fractalStudy?.completedMilestones || {};
     return REQUIRED.filter(id => done[id] !== true && GOALS[id].requires.every(p => done[p] === true));
@@ -109,5 +119,5 @@
     merged.studyImportBackups = [...(local.studyImportBackups || []), ...(incoming.studyImportBackups || []), {at: new Date().toISOString(), local: withoutBackups(local), incoming: withoutBackups(incoming)}];
     return save(storage, merged); // Quota errors leave the previous entry intact.
   }
-  return {KEY, REQUIRED, GOALS, CITIES, read, save, ready, next, focus, cityProgress, mark, markTopic, note, importJSON};
+  return {KEY, REQUIRED, GOALS, CITIES, read, save, ready, next, focus, cityProgress, mark, markTopic, note, importJSON, setAccount, subscribe};
 });

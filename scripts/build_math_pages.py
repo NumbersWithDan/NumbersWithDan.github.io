@@ -11,6 +11,7 @@ import hashlib
 from build_fractal_curriculum import write_data
 from render_fractal_topics import render as render_topics
 from render_graduate_library import render as render_library
+from render_reading_library import collect as collect_readings, render as render_readings, ALIASES as RESOURCE_ALIASES
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / 'assets/data/math-study/legacy-catalog.json').read_text(encoding='utf-8'))
@@ -100,22 +101,30 @@ def graduate():
 <details class="study-card" id="legacy-stages"><summary>Original stage index · reference only</summary><p>The old stages are preserved as an index, not a required study order.</p><ul>{stages}</ul></details>'''
 
 
+ACCOUNT = '''<section class="study-card account-panel" aria-labelledby="account-heading"><h2 id="account-heading">Your study account</h2><p id="account-status" role="status" aria-live="polite">Progress is saved in this browser.</p><div class="study-actions"><button type="button" id="account-login">Sign in with GitHub</button><button type="button" id="account-logout" hidden>Sign out</button><button type="button" id="account-sync" hidden>Sync now</button></div><div id="account-migration" hidden><p>Your account and this browser’s guest progress are separate. Add the existing guest progress to your account? Conflicting edits will be shown for review.</p><button type="button" id="account-adopt">Add this browser’s progress</button><button type="button" id="account-skip">Keep account progress only</button></div><div id="account-conflicts" aria-live="polite"></div></section>'''
+
 TOOLS = '''<section class="study-card" aria-labelledby="progress-heading"><h2 id="progress-heading">Your progress</h2><p>Saved in this browser on this address. Existing tracker entries stay intact; core topic completion follows your saved learning outcomes.</p><div class="study-tools"><button class="button alt" id="export-progress" type="button">Export JSON</button><label class="button alt" for="import-file">Import JSON file</label><input type="file" id="import-file" accept="application/json,.json"><details><summary>View or paste JSON backup</summary><p>Imports merge with existing progress. Existing notes take priority on conflicts; full local and imported snapshots are kept in the exported backup.</p><label for="progress-json">Progress JSON</label><textarea id="progress-json" spellcheck="false"></textarea><button class="button alt" id="show-json" type="button">Show current JSON</button> <button class="button alt" id="import-json" type="button">Merge pasted JSON</button></details></div><p id="progress-status" class="study-status" role="status" aria-live="polite"></p></section>'''
 
 
 def page(title, subtitle, body, kind):
     graduate_page = kind == 'graduate'
+    for resource in CATALOG['resources']:
+        resource_id=RESOURCE_ALIASES.get(resource['id'],resource['id'])
+        body=body.replace('href="'+e(resource['url'])+'"','href="#reading-'+resource_id+'"')
+    body=body.replace('href="https://richardhammack.github.io/BookOfProof/"','href="#reading-proof"')
+    for resource in READING_BOOKS:
+        body=body.replace('href="'+e(resource['url'])+'"','href="#reading-'+resource['id']+'"')
     def asset(path):
         digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
         return '../' + path + '?v=' + digest
-    styles = ['assets/css/main.css','assets/css/theme.css','assets/css/math-study.css']
+    styles = ['assets/css/main.css','assets/css/theme.css','assets/css/math-study.css','assets/css/math-account.css']
     if not graduate_page:
         styles.append('assets/css/fractal-atlas.css')
     else:
         styles.append('assets/css/graduate-library.css')
     head_assets = ''.join(f'<link rel="stylesheet" href="{asset(path)}">' for path in styles)
     head_assets += f'<script src="{asset("assets/js/theme.js")}"></script>'
-    head_assets += ''.join(f'<script src="{asset(path)}" defer></script>' for path in ['assets/js/fractal-curriculum.js','assets/js/math-progress.js','assets/js/math-study.js'])
+    head_assets += ''.join(f'<script src="{asset(path)}" defer></script>' for path in ['assets/js/fractal-curriculum.js','assets/js/reading-catalog.js','assets/js/math-progress.js','assets/js/math-study.js','assets/js/math-reading.js','assets/js/math-sync-core.js','assets/js/supabase-config.js','assets/js/math-account.js'])
     if graduate_page:
         head_assets += f'<script src="{asset("assets/js/graduate-library.js")}" defer></script>'
     return f'''<!DOCTYPE html>
@@ -123,14 +132,21 @@ def page(title, subtitle, body, kind):
 <link rel="icon" href="../fractal-roadmap/favicon.ico">{head_assets}</head>
 <body class="study-page{' fractal-atlas' if not graduate_page else ''}" data-study-page="{kind}"><a class="skip-link" href="#study-main">Skip to study content</a><nav id="nav" aria-label="Main navigation"><ul><li><a href="../academics/index.html">Academics</a></li><li{' class="current"' if not graduate_page else ''}><a href="../fractal-roadmap/"{' aria-current="page"' if not graduate_page else ''}>Fractal roadmap</a></li><li{' class="current"' if graduate_page else ''}><a href="../academics/graduate-math.html"{' aria-current="page"' if graduate_page else ''}>Graduate math</a></li></ul></nav>
 <main id="study-main" class="study-shell"><header class="study-heading"><div class="section-label">{'The study path' if not graduate_page else 'The reference shelf'} · Mathematics</div><h1>{e(title)}</h1><p>{e(subtitle)}</p></header>
+{ACCOUNT}
 {body}
+{READING_SHELF}
 {TOOLS}<noscript><p>Study content is available without JavaScript. Enable JavaScript for progress, Up next updates, and JSON import/export.</p></noscript>
 <footer class="study-footer"><a href="../index.html">Numbers With Dan</a><a href="../fractal-roadmap/">Fractal Research Roadmap</a><a href="../academics/graduate-math.html">Graduate Math & Opportunities</a></footer></main></body></html>
 '''
 
 
 def main():
+    global READING_SHELF, READING_BOOKS
     data = write_data()
+    books=collect_readings(data,CATALOG)
+    READING_BOOKS=books
+    (ROOT/'assets/js/reading-catalog.js').write_text('window.MathReadingCatalog = '+json.dumps(books,ensure_ascii=False)+';\n',encoding='utf-8')
+    READING_SHELF=render_readings(books)
     lessons = render_topics(data)
     (ROOT / 'fractal-roadmap/index.html').write_text(page('Fractal Research Roadmap', 'A connected journey from undergraduate foundations to research in analysis on fractals.', lessons, 'fractal'), encoding='utf-8')
     (ROOT / 'academics/graduate-math.html').write_text(page('Graduate Math & Opportunities', 'Explore pure math, useful resources, and research directions at your own pace.', render_library(CATALOG, topic_details, graduate()), 'graduate'), encoding='utf-8')

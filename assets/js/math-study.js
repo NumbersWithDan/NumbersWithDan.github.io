@@ -68,7 +68,7 @@
       $('#next-city').textContent = 'Recommended self-study';
       $('.next-reading').hidden = false;
       $('#next-resource-title').textContent = source.title;
-      $('#next-resource-title').href = source.url;
+      $('#next-resource-title').href = '#reading-'+source.id;
       $('#next-resource-meta').textContent = source.author + ' · ' + source.kind + ' · ' + source.access;
       $('#next-link').href = '#' + city.id + '-study';
       $('#next-link').textContent = 'View study guide';
@@ -207,6 +207,7 @@
   window.addEventListener('pageshow', render);
   window.addEventListener('hashchange', openHash);
   $('#next-link')?.addEventListener('click', () => { if (location.hash === $('#next-link').hash) openHash(); });
+  window.addEventListener('math-progress-updated',render);
   render(); openHash();
   fetch('../assets/data/math-study/legacy-catalog.json').then(r => { if (!r.ok) throw new Error('Catalogue unavailable'); return r.json(); }).then(data => {
     catalog = data; render();

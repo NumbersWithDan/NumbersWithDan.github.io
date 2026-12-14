@@ -1,0 +1,24 @@
+const {PGlite}=require(process.argv[2]||'@electric-sql/pglite');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+(async()=>{
+ const db=new PGlite();
+ await db.exec(`create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated; insert into auth.users values('11111111-1111-1111-1111-111111111111'),('22222222-2222-2222-2222-222222222222');`);
+ await db.exec(fs.readFileSync('supabase/migrations/202612140001_math_progress.sql','utf8'));
+ await db.exec(`set role authenticated; set request.jwt.claim.sub='11111111-1111-1111-1111-111111111111';`);
+ const commit=async(path,value,expected)=> (await db.query('select public.math_progress_commit($1,$2::jsonb,false,$3) as result',[JSON.stringify(path),JSON.stringify(value),expected])).rows[0].result;
+ assert.equal((await commit(['nodeNotes','test'],'first',0)).applied,true);
+ assert.equal((await commit(['nodeNotes','test'],'stale',0)).applied,false);
+ assert.equal((await commit(['nodeNotes','test'],'second',1)).revision,2);
+ assert.equal((await db.query('select * from public.math_progress_history')).rows.length,2);
+ await assert.rejects(db.query("insert into public.math_progress_entries(user_id,path,value) values('22222222-2222-2222-2222-222222222222','[]','null')"));
+ await assert.rejects(commit(['__proto__','polluted'],true,0));
+ await db.exec(`set request.jwt.claim.sub='22222222-2222-2222-2222-222222222222';`);
+ assert.equal((await db.query('select * from public.math_progress_entries')).rows.length,0);
+ assert.equal((await db.query('select * from public.math_progress_history')).rows.length,0);
+ assert.equal((await commit(['nodeNotes','test'],'other account',0)).applied,true);
+ await db.exec('reset role; set role anon;');
+ await assert.rejects(db.query('select * from public.math_progress_entries'));
+ await assert.rejects(commit(['nodeNotes','test'],'anonymous',0));
+ await db.close();console.log('SQL migration passed: owner-only reads, anonymous denial, RPC-only writes, conflicts, revision history and path validation.');
+})().catch(error=>{console.error(error);process.exitCode=1});

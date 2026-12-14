@@ -255,3 +255,7 @@ Rebuild with `python scripts/build_math_pages.py`.
 ## Graduate reference library
 
 `render_graduate_library.py` organizes all 20 preserved catalogue nodes into ten subject collections and 30 expandable subsections. Edit its `AREAS` for concepts, scoped references, and exploration prompts. `graduate-library.css` and `graduate-library.js` provide the responsive collection cards and accent-insensitive multiword search. Search never changes progress. All 177 original checks, notes, resource anchors, projects, Lean levels, and stage IDs remain available. New open references are linked from their supporting subjects. No graduate topic gates the fractal roadmap.
+
+## Shared reading resources and account sync
+
+`render_reading_library.py` assembles stable resource identities and scoped assignments into one shelf on each math page. `study_guides.py` remains the authored source for assigned readings and includes the two physical Jay Cummings books as alternatives. `math-reading.js` saves page numbering, edition, section, notes and independent reading status in `readingResources`; these fields never complete outcomes. `math-account.js` connects the shared progress API to Supabase through the tested `math-sync-core.js` revision queue. See `supabase/README.md` for provisioning and live verification. Run `node --test scripts/test_math_sync.cjs scripts/test_math_progress.cjs`. No cloud project is configured by default.

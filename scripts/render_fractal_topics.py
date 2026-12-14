@@ -12,7 +12,7 @@ def e(value):
 
 def resource_link(resource, label=None, css=''):
     css_attr=f' class="{e(css)}"' if css else ''
-    return f'<a href="{e(resource["url"])}" target="_blank" rel="noopener noreferrer"{css_attr}>{e(label or resource["title"])}</a>'
+    return f'<a href="#reading-{e(resource["id"])}"{css_attr}>{e(label or resource["title"])}</a>'
 
 
 def resource_meta(resource):

@@ -6,6 +6,8 @@ def R(title, author, url, kind, access):
 
 
 RESOURCES = {
+    'cummings-proof': R('Proofs: A Long-Form Mathematics Textbook', 'Jay Cummings', 'https://longformmath.com/proofs-book/', 'Physical textbook', 'Your physical copy · author companion site, selected solutions and lectures'),
+    'cummings-analysis': R('Real Analysis: A Long-Form Mathematics Textbook', 'Jay Cummings', 'https://longformmath.com/real-analysis-book/', 'Physical textbook', 'Your physical copy · author companion site and selected supporting material'),
     'proof': R('Book of Proof, third edition', 'Richard Hammack', 'https://richardhammack.github.io/BookOfProof/index.html', 'Textbook', 'Free author PDF and individual chapters'),
     'linear': R('Linear Algebra Done Right, fourth edition', 'Sheldon Axler', 'https://linear.axler.net/', 'Textbook', 'Free author PDF and accessible HTML'),
     'linear-video': R('Linear Algebra Done Right: accompanying videos', 'Sheldon Axler', 'https://linear.axler.net/LADRvideos.html', 'Video lectures', 'Free; choose the fourth-edition collection'),
@@ -113,6 +115,15 @@ GUIDES = {
 
 
 def attach_guides(topics):
+    # A single identity is shared by every use of a source. Existing goal IDs stay intact.
+    for key, resource in RESOURCES.items():
+        resource['id'] = key
+    for key in ('cummings-proof', 'cummings-analysis'):
+        if key not in GUIDES['city-trailhead']['extras']:
+            GUIDES['city-trailhead']['extras'].append(key)
+    for key in ('city-topology', 'city-measure'):
+        if 'cummings-analysis' not in GUIDES[key]['extras']:
+            GUIDES[key]['extras'].append('cummings-analysis')
     for topic in topics:
         guide=GUIDES[topic['id']]
         topic['name']=guide['name']

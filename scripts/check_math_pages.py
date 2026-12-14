@@ -88,3 +88,14 @@ for topic in curriculum['cities']:
     covered=[g for unit in topic['study']['units'] for g in unit['outcomes']]
     assert set(covered)=={g['id'] for g in topic['goals']}, 'Incomplete scoped reading plan'
 print(f'Both routes: valid IDs and local links; {len(expected)} original milestones, {len(goals)} learning outcomes, and every catalogue anchor retained.')
+
+# Shared reading identities must exist on both pages; assignments keep stable IDs.
+from render_reading_library import collect
+books=collect(curriculum,catalog)
+assert len({b["id"] for b in books})==len(books)
+for page in pages.values():
+    for book in books:
+        assert "reading-"+book["id"] in page.ids
+    assert "account-login" in page.ids and "reading-search" in page.ids
+assert {"cummings-proof","cummings-analysis","strichartz"} <= {b["id"] for b in books}
+print(f"Shared reading shelf: {len(books)} unique resources, including both physical Cummings books.")
